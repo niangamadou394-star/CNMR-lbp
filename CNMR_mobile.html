@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Espace CNMR – La Banque Postale</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f5f7;color:#1a1a2e;font-size:15px}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+/* ── HEADER ── */
+.top-bar{background:#FFCD00;height:5px}
+header{background:#003189;color:#fff;padding:1.25rem 1rem}
+.header-label{font-size:0.65rem;letter-spacing:.15em;text-transform:uppercase;color:#FFCD00;font-weight:700;margin-bottom:4px}
+header h1{font-size:1.4rem;font-family:Georgia,serif;font-weight:700;margin-bottom:1.25rem;line-height:1.2}
+.team-box{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:.9rem 1rem;display:flex;flex-wrap:wrap;gap:1rem}
+.team-col .col-label{font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;color:#FFCD00;font-weight:700;margin-bottom:4px}
+.team-col .col-name{font-size:.95rem;font-weight:700;color:#fff}
+.team-col .col-sub{font-size:.65rem;color:rgba(255,255,255,.6);margin-top:2px}
+.adc-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.adc-chip{display:flex;align-items:center;gap:6px}
+.adc-chip .av{width:26px;height:26px;border-radius:50%;background:#FFCD00;color:#001f5c;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.6rem;border:2px solid #003189;flex-shrink:0}
+.adc-chip span{font-size:.85rem;font-weight:700;color:#fff}
+.sep{width:1px;background:rgba(255,255,255,.2);align-self:stretch}
+
+/* ── TABS ── */
+.tabs-bar{background:#fff;border-bottom:1px solid #dde1ec;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,49,137,.07)}
+.tabs-inner{display:flex;max-width:1100px;margin:0 auto;padding:0 1rem}
+.tab-btn{padding:.85rem 1rem;font-size:.88rem;font-weight:400;color:#5a6282;border-bottom:3px solid transparent;display:flex;align-items:center;gap:7px;transition:all .15s;flex:1;justify-content:center}
+.tab-btn.active{font-weight:700;color:#003189;border-bottom-color:#003189}
+.tab-count{border-radius:100px;padding:1px 7px;font-size:.68rem;font-weight:700;background:#dde1ec;color:#5a6282;transition:all .15s}
+.tab-btn.active .tab-count{background:#003189;color:#fff}
+
+/* ── FILTERS ── */
+.filters{background:#fff;border-bottom:1px solid #dde1ec;padding:.8rem 1rem;position:sticky;top:47px;z-index:19}
+.filter-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:.35rem}
+.filter-row:last-child{margin-bottom:0}
+.filter-label{font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:#5a6282;font-weight:700;min-width:36px}
+.pill{display:inline-flex;align-items:center;padding:4px 12px;border-radius:100px;font-size:.74rem;border:1.5px solid #dde1ec;background:#fff;color:#5a6282;font-weight:400;margin:2px 3px 2px 0;transition:all .15s}
+.pill.active-blue{border-color:#003189;background:#003189;color:#fff;font-weight:700}
+.pill.active-yellow{border-color:#003189;background:#FFCD00;color:#001f5c;font-weight:700}
+
+/* ── BADGE COUNT ── */
+.badge-count{display:inline-block;background:#FFCD00;color:#001f5c;border-radius:100px;padding:4px 14px;font-weight:800;font-size:.82rem;animation:pulseY 2.5s infinite}
+@keyframes pulseY{0%,100%{box-shadow:0 0 0 0 rgba(255,205,0,.45)}50%{box-shadow:0 0 0 8px rgba(255,205,0,0)}}
+.reset-btn{background:none;border:1px solid #dde1ec;border-radius:100px;padding:4px 12px;font-size:.73rem;color:#5a6282}
+
+/* ── GRID ── */
+.main-content{max-width:1100px;margin:0 auto;padding:1.5rem 1rem}
+.top-row{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+
+/* ── CARD ── */
+.card{background:#fff;border:1px solid #dde1ec;border-radius:10px;padding:1.2rem;cursor:pointer;display:flex;flex-direction:column;gap:.6rem;transition:transform .18s,box-shadow .18s,border-color .18s;border-top-width:4px}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,49,137,.12)}
+.card-head{display:flex;justify-content:space-between;align-items:center}
+.card-emoji{font-size:1.7rem;line-height:1}
+.card-title{font-size:.94rem;font-weight:700;color:#1a1a2e;line-height:1.35;font-family:Georgia,serif}
+.card-desc{font-size:.74rem;color:#5a6282;line-height:1.55;flex-grow:1}
+.card-footer{display:flex;align-items:center;justify-content:space-between;padding-top:.6rem;border-top:1px solid #dde1ec}
+.av-sm{width:24px;height:24px;border-radius:50%;background:#e8edf8;color:#003189;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.52rem;border:1.5px solid #dde1ec;flex-shrink:0}
+.adc-name{font-size:.74rem;color:#003189;font-weight:700}
+.see-btn{font-size:.73rem;font-weight:700;background:#e8edf8;color:#003189;padding:3px 10px;border-radius:100px;transition:all .18s}
+.card:hover .see-btn{background:#003189;color:#fff}
+
+/* ── BADGE thème/cat ── */
+.badge{border-radius:100px;padding:2px 8px;font-size:.6rem;font-weight:700;letter-spacing:.04em;white-space:nowrap;display:inline-block}
+.duration{font-size:.68rem;color:#5a6282;font-weight:600}
+
+/* ── EMPTY ── */
+.empty{text-align:center;padding:4rem 1rem;color:#5a6282}
+.empty .empty-icon{font-size:2.5rem;margin-bottom:.75rem}
+
+/* ── DETAIL ── */
+.detail-back{display:flex;align-items:center;gap:6px;color:#003189;font-size:.85rem;font-weight:700;padding:0 0 1.5rem;background:none;border:none;cursor:pointer}
+.detail-card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 4px 24px rgba(0,49,137,.1);border:1px solid #dde1ec}
+.detail-header{padding:1.75rem 1.5rem;position:relative;overflow:hidden}
+.detail-header .deco{position:absolute;top:-30px;right:-30px;width:130px;height:130px;border-radius:50%;background:#FFCD00;opacity:.1}
+.detail-emoji{font-size:2.2rem;margin-bottom:.75rem}
+.detail-title{font-size:1.5rem;color:#fff;font-weight:700;font-family:Georgia,serif;margin:.6rem 0 .9rem;line-height:1.2}
+.detail-meta{display:flex;gap:1.25rem;flex-wrap:wrap}
+.detail-meta .dm{font-size:.82rem;font-weight:700}
+.detail-body{padding:1.5rem}
+.section{padding:1.25rem 0;border-bottom:1px solid #dde1ec}
+.section:last-child{border-bottom:none}
+.section-label{display:flex;align-items:center;gap:7px;margin-bottom:.55rem}
+.section-label span.ico{font-size:.95rem}
+.section-label span.txt{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.section p{margin:0;line-height:1.75;color:#1a1a2e;font-size:.92rem;font-family:Georgia,serif}
+.section ul{padding-left:1.2rem;margin:0}
+.section ul li{margin-bottom:.55rem;line-height:1.65;color:#1a1a2e;font-size:.9rem;font-family:Georgia,serif}
+.accroche-box{border-radius:8px;padding:.9rem 1.1rem;margin-top:0}
+.accroche-box p{font-style:italic}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  header h1{font-size:1.2rem}
+  .grid{grid-template-columns:1fr}
+  .team-box{flex-direction:column;gap:.75rem}
+  .sep{display:none}
+  .tabs-inner{padding:0}
+  .tab-btn{font-size:.78rem;padding:.75rem .5rem}
+}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+// ── DATA ─────────────────────────────────────────────────────────────────────
+
+const ADCs = [
+  {id:"atika",name:"Atika",initials:"AT"},
+  {id:"magalie",name:"Magalie",initials:"MA"},
+  {id:"catherine",name:"Catherine",initials:"CA"},
+  {id:"delphine",name:"Delphine",initials:"DE"},
+];
+
+const ANIM_THEMES = ["Conquête client","Fidélisation","Épargne","Assurance","Crédit","Satisfaction client","Montée en compétences","Challenge collectif"];
+const TC = {
+  "Conquête client":"#003189","Fidélisation":"#0057b8","Épargne":"#00843d",
+  "Assurance":"#c75000","Crédit":"#7b2d8b","Satisfaction client":"#b5920a",
+  "Montée en compétences":"#1a7a6e","Challenge collectif":"#c0392b"
+};
+
+const animations = [
+  {id:1,emoji:"⚡",titre:"Le Sprint Commercial",theme:"Conquête client",adcId:"atika",duree:"1 semaine",
+   objectif:"Augmenter massivement les prises de contact clients et les RDV fixés sur une courte période.",
+   importance:"La conquête client est le moteur n°1 de la croissance de l'agence. Un sprint court crée une dynamique d'urgence collective et galvanise l'équipe.",
+   regles:"1 pt par appel abouti · 3 pts par RDV fixé. Décompte chaque vendredi à 17h. Tableau de suivi visible de tous.",
+   recompenses:"🥇 Bon cadeau 50€ · 🥈 After-work offert · 🥉 Accessoire bureau. Bonus collectif : pizza party si objectif global atteint."},
+  {id:2,emoji:"🎤",titre:"Mon Pitch en 2 minutes",theme:"Conquête client",adcId:"delphine",duree:"1 journée",
+   objectif:"Affûter le discours commercial de chaque conseiller pour rendre l'approche client plus percutante.",
+   importance:"Un bon pitch fait la différence entre un RDV et un refus. Cette animation améliore la confiance en soi et standardise les pratiques vers le haut.",
+   regles:"Pitch de 2 min sur un produit ou situation client. Vote anonyme : clarté, conviction, pertinence. Feedback ADC à chaque pitch.",
+   recompenses:"🥇 Bon cadeau 20€ + référent pitch du mois. Tous : certificat de participation."},
+  {id:3,emoji:"🎯",titre:"Chasseur de Leads",theme:"Conquête client",adcId:"magalie",duree:"2 semaines",
+   objectif:"Identifier et qualifier un maximum de leads froids dans le portefeuille non actif.",
+   importance:"Le portefeuille endormi est une mine d'or inexploitée. Cette animation crée le réflexe de prospecter en interne.",
+   regles:"Lead qualifié (fiche + besoin identifié) = 2 pts. RDV généré depuis un lead = 5 pts. Reporting quotidien à l'ADC.",
+   recompenses:"🥇 Bon cadeau 40€. Équipe : si 50+ leads qualifiés, bonus collectif surprise."},
+  {id:4,emoji:"📞",titre:"La Semaine des Appels Sortants",theme:"Conquête client",adcId:"catherine",duree:"1 semaine",
+   objectif:"Créer un réflexe d'appels sortants quotidiens et mesurer l'impact direct sur le flux de RDV.",
+   importance:"Les conseillers proactifs génèrent 3x plus de RDV. Cette animation installe une habitude durable.",
+   regles:"Objectif : 10 appels sortants minimum/jour. RDV fixé = 3 pts. Classement mis à jour chaque matin.",
+   recompenses:"🥇 Journée off + bon cadeau 30€. Top appelant : tableau d'honneur."},
+  {id:5,emoji:"🔄",titre:"Réactiver & Reconquérir",theme:"Fidélisation",adcId:"catherine",duree:"2 semaines",
+   objectif:"Relancer les clients inactifs ou en risque de départ en reprenant contact.",
+   importance:"Fidéliser coûte 5x moins cher que conquérir. Réactiver un client endormi = revenus immédiats.",
+   regles:"Contact abouti = 1pt · RDV planifié = 3pts · Client réactivé = 7pts. Liste fournie par l'ADC.",
+   recompenses:"🥇 Bon cadeau 35€. Bonus collectif si 20+ clients réactivés."},
+  {id:6,emoji:"🔗",titre:"Multi-Détention Challenge",theme:"Fidélisation",adcId:"delphine",duree:"1 mois",
+   objectif:"Augmenter le taux de multi-détention en proposant un 2e ou 3e produit aux clients mono-équipés.",
+   importance:"Un client multi-équipé est 4x moins susceptible de partir. C'est le levier de fidélisation le plus puissant.",
+   regles:"Nouveau produit ouvert à un client déjà équipé = 3 pts. Bonus x2 si passage à 3+ produits.",
+   recompenses:"🥇 Bon cadeau 45€ + trophée. Équipe : déjeuner offert si objectif collectif atteint."},
+  {id:7,emoji:"🎂",titre:"Opération Anniversaire Client",theme:"Fidélisation",adcId:"atika",duree:"1 mois",
+   objectif:"Contacter les clients dont c'est l'anniversaire pour créer un moment de relation chaleureux.",
+   importance:"Un appel d'anniversaire est inattendu et mémorable. Il renforce l'attachement émotionnel.",
+   regles:"Appel anniversaire = 1 pt · Bilan réalisé = 3 pts · Nouveau produit ouvert = 5 pts.",
+   recompenses:"🥇 Bon cadeau 25€ + mention spéciale en réunion mensuelle."},
+  {id:8,emoji:"💰",titre:"Challenge Épargne de Mai",theme:"Épargne",adcId:"magalie",duree:"1 mois",
+   objectif:"Accroître la collecte sur les produits d'épargne en ciblant les clients sous-équipés.",
+   importance:"L'épargne est un pilier de la relation bancaire durable.",
+   regles:"Livret A=1pt · LDD=2pts · PEL=3pts · Assurance-vie=5pts. Résultats communiqués chaque lundi.",
+   recompenses:"🥇 Télétravail bonus + carte cadeau 30€ · 🥈 Carte cadeau 20€. Équipe : si +20% vs N-1, sortie team."},
+  {id:9,emoji:"🏗️",titre:"Épargne Projet : Détecte & Place",theme:"Épargne",adcId:"atika",duree:"2 semaines",
+   objectif:"Identifier les projets de vie des clients et proposer le produit d'épargne adapté.",
+   importance:"Un client qui épargne pour un projet reste dans la banque jusqu'à sa réalisation.",
+   regles:"Projet détecté en fiche = 1 pt. Produit ouvert en lien avec un projet = 4 pts.",
+   recompenses:"🥇 Bon cadeau 35€. Meilleur détecteur : titre affiché en agence."},
+  {id:10,emoji:"⚔️",titre:"Battle Épargne",theme:"Épargne",adcId:"catherine",duree:"3 semaines",
+   objectif:"Créer une émulation entre conseillers sur la collecte épargne avec un format bracket compétitif.",
+   importance:"La compétition saine stimule la performance. Un tableau visible crée une pression positive.",
+   regles:"Format bracket : 4 duels sem.1 · 2 demi-finales sem.2 · Grande finale sem.3.",
+   recompenses:"🥇 Champion : bon cadeau 60€ + trophée. 🥈 Finaliste : bon cadeau 25€."},
+  {id:11,emoji:"🛡️",titre:"Tournoi Assurance",theme:"Assurance",adcId:"atika",duree:"3 semaines",
+   objectif:"Développer les ventes d'assurance (habitation, auto, prévoyance) auprès de la clientèle existante.",
+   importance:"L'assurance renforce la multi-détention et protège le client.",
+   regles:"Poules de 2. Celui avec le plus de contrats avance. Finale sem.3.",
+   recompenses:"🥇 Trophée + bon cadeau 80€ + mise en avant CNMR. 🥈 Bon cadeau 40€."},
+  {id:12,emoji:"🔒",titre:"Semaine 100% Assurance",theme:"Assurance",adcId:"magalie",duree:"1 semaine",
+   objectif:"Intégrer systématiquement l'assurance dans chaque entretien client.",
+   importance:"L'assurance est trop souvent oubliée. Une semaine dédiée crée le réflexe.",
+   regles:"Entretien avec mention assurance = 1 pt (CRM). Contrat signé = 5 pts.",
+   recompenses:"🥇 Bon cadeau 35€. Équipe à 100% de couverture : bonus collectif."},
+  {id:13,emoji:"❤️",titre:"Opération Prévoyance",theme:"Assurance",adcId:"delphine",duree:"2 semaines",
+   objectif:"Sensibiliser les clients aux risques et augmenter les souscriptions prévoyance.",
+   importance:"La prévoyance est le sujet le plus impactant. Un conseiller qui ose ce sujet crée une relation unique.",
+   regles:"Entretien prévoyance = 2 pts. Contrat souscrit = 6 pts.",
+   recompenses:"🥇 Bon cadeau 40€ + formation avancée. Équipe : journée cohésion."},
+  {id:14,emoji:"🏠",titre:"Défi Crédit 30 jours",theme:"Crédit",adcId:"magalie",duree:"1 mois",
+   objectif:"Booster les dossiers de crédit immobilier et consommation instruits et financés.",
+   importance:"Le crédit est un moment clé de la vie du client.",
+   regles:"Dossier instruit=2pts · Financé=5pts · Bonus x2 pour crédit immo.",
+   recompenses:"🥇 Journée off + bon cadeau 60€ · 🥈 Bon cadeau 30€. Objectif collectif : repas d'équipe."},
+  {id:15,emoji:"🛒",titre:"Détection Crédit Conso",theme:"Crédit",adcId:"catherine",duree:"2 semaines",
+   objectif:"Détecter et proposer le crédit conso lors des entretiens (travaux, auto, équipement).",
+   importance:"Le crédit conso est sous-exploité. Un réflexe de détection peut doubler les volumes.",
+   regles:"Besoin détecté CRM=1pt · Dossier instruit=3pts · Financé=7pts.",
+   recompenses:"🥇 Bon cadeau 40€. Top détecteur : titre + mention reporting."},
+  {id:16,emoji:"🏁",titre:"Race to 10 — Crédits",theme:"Crédit",adcId:"atika",duree:"1 mois",
+   objectif:"Le premier conseiller à atteindre 10 dossiers instruits remporte le défi.",
+   importance:"Le format course crée une tension positive permanente.",
+   regles:"Compteur public affiché en agence. Dossier instruit = +1. Arbitrage ADC.",
+   recompenses:"🥇 Premier à 10 : bon cadeau 70€ + formation au choix. 🥈 Bon cadeau 30€."},
+  {id:17,emoji:"⭐",titre:"Opération Satisfaction +",theme:"Satisfaction client",adcId:"delphine",duree:"2 semaines",
+   objectif:"Améliorer les scores NPS en encourageant des comportements orientés expérience client.",
+   importance:"Une agence avec un haut NPS attire et retient naturellement les clients.",
+   regles:"Suivi score hebdomadaire. Partage d'un geste remarquable en briefing chaque semaine.",
+   recompenses:"🥇 Tableau d'honneur + bon cadeau 25€. Bonus collectif si NPS +5 pts."},
+  {id:18,emoji:"🌟",titre:"Le Geste Wow",theme:"Satisfaction client",adcId:"atika",duree:"1 mois",
+   objectif:"Encourager au moins un geste inattendu par semaine créant une expérience mémorable.",
+   importance:"Les clients se souviennent des émotions, pas des transactions.",
+   regles:"Geste documenté (client + description + réaction) = 3 pts. Vote équipe chaque semaine.",
+   recompenses:"🥇 Geste de la semaine : carte à gratter. Top du mois : bon cadeau 30€."},
+  {id:19,emoji:"🎖️",titre:"Zéro Réclamation",theme:"Satisfaction client",adcId:"magalie",duree:"1 mois",
+   objectif:"Réduire les réclamations en adoptant des gestes préventifs au quotidien.",
+   importance:"Chaque réclamation coûte du temps et abîme la relation. Prévenir vaut mieux que guérir.",
+   regles:"Bilan hebdomadaire des réclamations. Semaine sans réclamation = bonus collectif.",
+   recompenses:"Semaine sans réclamation : 1 crédit bonus. Mois sans réclamation : sortie équipe."},
+  {id:20,emoji:"❓",titre:"Quiz Produit Express",theme:"Montée en compétences",adcId:"catherine",duree:"30 min",
+   objectif:"Renforcer la connaissance produits de façon ludique et mémorable.",
+   importance:"Un conseiller bien formé inspire confiance.",
+   regles:"10 questions produits. 30 secondes/question. 1 pt par bonne réponse.",
+   recompenses:"🥇 Cadeau mystère. Tous : bon café offert le lendemain."},
+  {id:21,emoji:"🥊",titre:"L'Atelier Objection",theme:"Montée en compétences",adcId:"delphine",duree:"1h30",
+   objectif:"Entraîner les conseillers à répondre aux 10 objections clients les plus fréquentes.",
+   importance:"Les objections mal gérées font rater des ventes.",
+   regles:"Jeu de rôle en binôme. Rotation des rôles. Feedback ADC et groupe.",
+   recompenses:"Meilleure réponse : bon cadeau 15€. Tous : fiche récap objections plastifiée."},
+  {id:22,emoji:"🔁",titre:"Je Te Forme, Tu Me Formes",theme:"Montée en compétences",adcId:"atika",duree:"1 mois",
+   objectif:"Chaque conseiller devient formateur d'un collègue sur un produit ou technique qu'il maîtrise.",
+   importance:"Enseigner est la meilleure façon d'apprendre.",
+   regles:"Mini-formation de 15 min préparée par chaque conseiller. Évaluation par l'apprenant.",
+   recompenses:"Meilleure mini-formation : bon cadeau 20€. Tous : attestation."},
+  {id:23,emoji:"📂",titre:"Le Cas Client de la Semaine",theme:"Montée en compétences",adcId:"magalie",duree:"Récurrent",
+   objectif:"Analyser chaque semaine un cas client réel ou fictif pour développer le diagnostic.",
+   importance:"Un conseiller qui a 'déjà vu' le cas est plus efficace.",
+   regles:"L'ADC présente un cas chaque lundi. Chaque conseiller propose sa solution. Discussion collective.",
+   recompenses:"Meilleure analyse : mention spéciale. Cumul mensuel : bon cadeau 20€."},
+  {id:24,emoji:"🤝",titre:"Objectif Commun : On Gagne Ensemble",theme:"Challenge collectif",adcId:"catherine",duree:"1 mois",
+   objectif:"Fédérer toute l'équipe autour d'un objectif commercial collectif unique.",
+   importance:"Un objectif collectif crée de l'entraide et responsabilise chacun envers le groupe.",
+   regles:"Objectif chiffré fixé en début de mois. Thermomètre visible en agence. Point quotidien 5 min.",
+   recompenses:"Objectif atteint : sortie équipe. Dépassé de 10% : budget doublé."},
+  {id:25,emoji:"🎨",titre:"La Semaine Thématique",theme:"Challenge collectif",adcId:"delphine",duree:"1 semaine",
+   objectif:"Concentrer toute l'énergie sur un seul thème pendant 5 jours.",
+   importance:"La focalisation produit des résultats. Quand tout le monde pousse ensemble, l'impact est décuplé.",
+   regles:"Thème choisi en avance. Tous les entretiens incluent le thème. Score collectif mis à jour chaque soir.",
+   recompenses:"Objectif collectif : déjeuner payé. Meilleur score individuel : bon cadeau 30€."},
+  {id:26,emoji:"🏆",titre:"Le Grand Prix CNMR",theme:"Challenge collectif",adcId:"atika",duree:"1 trimestre",
+   objectif:"Animation phare du trimestre : classement général combinant tous les indicateurs clés.",
+   importance:"Un challenge longue durée donne du sens à la performance quotidienne.",
+   regles:"Score composite : RDV 30% + Produits 30% + Satisfaction 20% + Crédit/Épargne 20%.",
+   recompenses:"🥇 Voyage/week-end 200€. 🥈 Bon cadeau 80€. 🥉 Bon cadeau 40€."},
+  {id:27,emoji:"🔐",titre:"Escape Room Produit",theme:"Challenge collectif",adcId:"magalie",duree:"1h",
+   objectif:"Faire résoudre à l'équipe des énigmes basées sur les produits LBP.",
+   importance:"Apprendre en s'amusant renforce compétences et cohésion d'équipe.",
+   regles:"Équipes de 3-4. Énigmes préparées par l'ADC. Chrono. Gagne celui qui finit premier avec le plus de bonnes réponses.",
+   recompenses:"Équipe gagnante : bon cadeau 20€/personne. Tous : snacks offerts."},
+  {id:28,emoji:"👥",titre:"Parrainage Interne",theme:"Challenge collectif",adcId:"catherine",duree:"1 mois",
+   objectif:"Chaque conseiller expérimenté parraine un junior avec des objectifs communs.",
+   importance:"Le parrainage crée une transmission naturelle des bonnes pratiques.",
+   regles:"Binômes définis par l'ADC. Objectif partagé. Point hebdomadaire. Bilan mensuel.",
+   recompenses:"Binôme ayant atteint son objectif : bon cadeau 25€ chacun. Meilleur binôme : dîner offert."},
+];
+
+const RES_CATS = ["Fiches produits","Guides de vente","Fiches objections","Scripts & Emails"];
+const RC = {"Fiches produits":"#003189","Guides de vente":"#00843d","Fiches objections":"#c75000","Scripts & Emails":"#7b2d8b"};
+
+const ressources = [
+  {id:"r1",cat:"Fiches produits",emoji:"💳",titre:"Livret A",
+   resume:"Produit d'épargne réglementé le plus connu de France. Taux fixé par l'État, disponibilité immédiate, exonération fiscale totale.",
+   points:["Taux réglementé et garanti par l'État","Disponibilité immédiate : retraits sans délai","Plafond : 22 950 € pour un particulier","Exonéré d'impôt et de prélèvements sociaux","Ouverture dès 1 €"],
+   accroche:"'Votre épargne est disponible à tout moment et totalement défiscalisée — c'est la sécurité absolue.'"},
+  {id:"r2",cat:"Fiches produits",emoji:"🌱",titre:"LDD Solidaire",
+   resume:"Finance les PME et la transition énergétique. Mêmes avantages fiscaux que le Livret A.",
+   points:["Taux identique au Livret A","Plafond : 12 000 €","Financement de l'économie verte","Exonéré d'impôt et de prélèvements sociaux","Compatible avec Livret A"],
+   accroche:"'En plus de faire fructifier votre épargne, vous participez concrètement à la transition écologique.'"},
+  {id:"r3",cat:"Fiches produits",emoji:"🏡",titre:"PEL – Plan Épargne Logement",
+   resume:"Permet de se constituer une épargne en vue d'un projet immobilier avec un taux garanti.",
+   points:["Taux garanti à l'ouverture","Durée : 4 ans minimum","Versements réguliers obligatoires","Droit à prêt immobilier associé","Plafond : 61 200 €"],
+   accroche:"'Vous préparez votre achat immobilier avec un taux bloqué dès aujourd'hui — quelle que soit l'évolution des marchés.'"},
+  {id:"r4",cat:"Fiches produits",emoji:"📈",titre:"Assurance-Vie",
+   resume:"Produit d'épargne moyen/long terme alliant rendement, fiscalité avantageuse et transmission de patrimoine.",
+   points:["Fonds euros sécurisés + unités de compte","Fiscalité allégée après 8 ans","Transmission hors succession jusqu'à 152 500 €","Disponibilité des fonds possible","Adapté à tous les projets de vie"],
+   accroche:"'C'est l'outil le plus complet pour faire travailler votre épargne, préparer votre retraite et protéger vos proches.'"},
+  {id:"r5",cat:"Fiches produits",emoji:"🛡️",titre:"Assurance Habitation",
+   resume:"Couverture multirisque habitation protégeant le logement et les biens contre les sinistres courants.",
+   points:["Incendie, dégâts des eaux, vol","Responsabilité civile incluse","Assistance 24h/24","Formules modulables","Souscription rapide en agence"],
+   accroche:"'Un sinistre peut arriver à tout moment — être bien couvert, c'est avoir l'esprit libre au quotidien.'"},
+  {id:"r6",cat:"Fiches produits",emoji:"🚗",titre:"Assurance Auto",
+   resume:"Assurance auto adaptée à tous les profils, de la couverture minimale au tous risques.",
+   points:["Formules au tiers, intermédiaire, tous risques","Assistance 0 km","Protection du conducteur","Bonus/malus transparent","Gestion des sinistres simplifiée"],
+   accroche:"'Votre véhicule est au cœur de votre quotidien — protégez-le avec une formule taillée pour vous.'"},
+  {id:"r7",cat:"Fiches produits",emoji:"❤️",titre:"Prévoyance",
+   resume:"Couvre les risques liés à la vie : décès, invalidité, incapacité de travail, dépendance.",
+   points:["Capital décès versé aux bénéficiaires","Indemnités journalières en cas d'arrêt","Rente invalidité","Garantie dépendance","Déductible des impôts dans certains cas"],
+   accroche:"'Si demain vous ne pouvez plus travailler, votre famille sera protégée — c'est ça, la vraie sécurité.'"},
+  {id:"r8",cat:"Fiches produits",emoji:"🏦",titre:"Crédit Immobilier",
+   resume:"Financement de l'acquisition d'un bien immobilier (résidence principale, secondaire ou investissement locatif).",
+   points:["Taux fixe ou variable","Durée jusqu'à 25 ans","Assurance emprunteur incluse","Modulation des échéances possible","Accompagnement dédié de A à Z"],
+   accroche:"'Votre projet immobilier, c'est souvent le plus grand de votre vie — nous vous accompagnons à chaque étape.'"},
+  {id:"r9",cat:"Guides de vente",emoji:"🗺️",titre:"La méthode SONCASE",
+   resume:"Outil clé pour identifier les motivations d'achat d'un client et adapter son discours.",
+   points:["S = Sécurité : rassurer, garantir","O = Orgueil : valoriser, personnaliser","N = Nouveauté : innover, modernité","C = Confort : simplicité, praticité","A = Argent : rentabilité, économies","S = Sympathie : relation, confiance","E = Environnement : éthique, durable"],
+   accroche:"Écoute le client 80% du temps. Pose des questions ouvertes. Identifie son moteur principal AVANT de proposer."},
+  {id:"r10",cat:"Guides de vente",emoji:"🔄",titre:"Le cycle de vente en 5 étapes",
+   resume:"Structure universelle pour conduire un entretien commercial de la prise de contact jusqu'à la conclusion.",
+   points:["1. Accueil & mise en confiance (2 min)","2. Découverte des besoins — questions ouvertes (5-10 min)","3. Présentation de la solution adaptée (5 min)","4. Traitement des objections (3-5 min)","5. Conclusion & engagement (2 min)"],
+   accroche:"Ne jamais sauter l'étape découverte. Un client qui parle achète plus facilement qu'un client qui écoute."},
+  {id:"r11",cat:"Guides de vente",emoji:"🎯",titre:"La détection multi-équipement",
+   resume:"Technique pour identifier systématiquement les besoins complémentaires lors de chaque entretien client.",
+   points:["Poser la question bilan à chaque RDV","Cartographier les produits détenus","Identifier les 'trous' dans l'équipement","Proposer 1 produit complémentaire par entretien","Tracer la proposition en CRM même si refus"],
+   accroche:"'En regardant votre situation, je vois que vous n'avez pas encore… est-ce que vous avez pensé à couvrir ce risque ?'"},
+  {id:"r12",cat:"Guides de vente",emoji:"⏰",titre:"Créer l'urgence positivement",
+   resume:"Techniques pour amener le client à prendre une décision sans pression excessive.",
+   points:["Taux : 'Ce taux est valable jusqu'à fin du mois'","Disponibilité : 'Nous avons peu de créneaux cette semaine'","Événement de vie : 'Votre enfant entre à l'université en septembre'","Offre promotionnelle limitée","Rappeler le coût de l'inaction"],
+   accroche:"L'urgence doit être réelle — ne jamais inventer une contrainte artificielle."},
+  {id:"r13",cat:"Fiches objections",emoji:"💬",titre:"'Je vais réfléchir'",
+   resume:"L'objection la plus fréquente. Souvent un prétexte cachant une vraie objection non exprimée.",
+   points:["Accueillir : 'C'est tout à fait normal'","Creuser : 'Sur quel point souhaitez-vous réfléchir ?'","Reformuler la valeur et les bénéfices","Proposer une alternative : 'On peut commencer par...'","Fixer une date de suivi précise"],
+   accroche:"Ne jamais laisser partir le client sans avoir identifié ce qui bloque réellement."},
+  {id:"r14",cat:"Fiches objections",emoji:"💸",titre:"'C'est trop cher'",
+   resume:"Objection prix — souvent liée à une incompréhension de la valeur plus qu'au prix réel.",
+   points:["Ne pas baisser le prix immédiatement","Ramener au quotidien : 'Soit X€/mois'","Rappeler le coût du risque non couvert","Comparer à la concurrence avec des faits","Proposer une formule de départ adaptée"],
+   accroche:"'Par rapport à ce que ça vous protège / rapporte, c'est en réalité très accessible — voici pourquoi...'"},
+  {id:"r15",cat:"Fiches objections",emoji:"🏦",titre:"'Je suis avec une autre banque'",
+   resume:"Objection de fidélité ou d'inertie. Le client ne voit pas l'intérêt de changer ou d'ajouter.",
+   points:["Valoriser la complémentarité : 'Pas besoin de tout changer'","Mettre en avant un avantage spécifique LBP","Proposer un produit sans engagement fort","Semer : tracer la conversation en CRM","Recontacter dans 3 mois"],
+   accroche:"'Je ne vous demande pas de quitter votre banque. Juste de voir si on peut faire mieux sur ce point précis.'"},
+  {id:"r16",cat:"Fiches objections",emoji:"🕐",titre:"'Je n'ai pas le temps'",
+   resume:"Objection de timing. Le client n'est pas en mode réceptif.",
+   points:["Respecter : 'Je comprends tout à fait'","Proposer un RDV court et daté : '15 minutes suffisent'","Envoyer une synthèse par email en amont","Rappeler l'enjeu : 'Ça peut vous faire économiser X'","Ne pas insister — noter et relancer"],
+   accroche:"'Pas de problème. Je vous propose 15 min jeudi — je prépare tout à l'avance pour gagner du temps.'"},
+  {id:"r17",cat:"Fiches objections",emoji:"🤔",titre:"'Je dois en parler à mon conjoint'",
+   resume:"Objection de co-décision. Souvent légitime — à traiter en incluant le co-décideur.",
+   points:["Valider : 'C'est une décision importante, c'est normal'","Proposer un RDV commun","Fournir un document à partager","Identifier le rôle de chacun dans la décision","Fixer le prochain contact"],
+   accroche:"'Je peux vous préparer un récapitulatif clair — et pourquoi pas vous recevoir tous les deux ?'"},
+  {id:"r18",cat:"Fiches objections",emoji:"📉",titre:"'Les placements c'est risqué'",
+   resume:"Objection risque sur les produits d'épargne. Souvent liée à une mauvaise expérience passée.",
+   points:["Valider la prudence : 'C'est un bon réflexe'","Distinguer fonds euros (sécurisés) et UC (risquées)","Adapter au profil de risque du client","Expliquer la diversification","Rappeler l'inflation comme risque de l'inaction"],
+   accroche:"'Il existe des solutions totalement sécurisées. Le vrai risque, c'est parfois de ne rien faire face à l'inflation.'"},
+  {id:"r19",cat:"Scripts & Emails",emoji:"📱",titre:"Script appel sortant — RDV bilan",
+   resume:"Script pour prendre un rendez-vous bilan avec un client existant par téléphone.",
+   points:["Accroche : 'Bonjour M./Mme [Nom], c'est [Prénom] de La Banque Postale.'","Motif : 'Je vous appelle pour faire le point avec vous.'","Valeur : 'En 20-30 min, on peut s'assurer que tout est optimisé.'","Proposition : 'Seriez-vous disponible mardi à 10h ou jeudi à 14h ?'","Confirmation + envoi SMS de rappel"],
+   accroche:"Ton chaleureux et non intrusif. Objectif : obtenir le RDV, pas vendre au téléphone."},
+  {id:"r20",cat:"Scripts & Emails",emoji:"📧",titre:"Email de relance après RDV",
+   resume:"Email à envoyer dans les 24h après un entretien pour maintenir la dynamique.",
+   points:["Objet : 'Suite à notre échange d'aujourd'hui — [Prénom]'","Intro : Remercier + rappeler le projet discuté","Récapitulatif : 1-2 points clés de l'entretien","Proposition : Joindre document / simulation","Call to action : Confirmer par retour de mail ou téléphone"],
+   accroche:"Envoyer dans les 2h après le RDV. Court, clair, personnalisé. Jamais un modèle générique."},
+  {id:"r21",cat:"Scripts & Emails",emoji:"🔔",titre:"Script de relance téléphonique",
+   resume:"Script pour relancer un client qui n'a pas donné suite après une proposition.",
+   points:["Intro : 'Je me permets de vous rappeler suite à notre entretien du [date].'","Rappel : 'Vous réfléchissiez à [sujet] — avez-vous pu y penser ?'","Lever le frein : 'Y a-t-il un point que je peux éclaircir ?'","Alternative : 'Quand seriez-vous disponible ?'","Clôture : fixer une date ou une action précise"],
+   accroche:"Ne pas commencer par 'Je vous rappelle pour savoir si...' — apporter quelque chose de nouveau."},
+  {id:"r22",cat:"Scripts & Emails",emoji:"🎉",titre:"Email d'anniversaire client",
+   resume:"Email personnalisé à envoyer le jour de l'anniversaire du client.",
+   points:["Objet : 'Joyeux anniversaire, [Prénom] 🎂'","Intro : Message chaleureux de l'équipe LBP","Personnalisation : mentionner un projet si connu","Valeur : 'C'est aussi l'occasion de faire le point si vous le souhaitez.'","Ton : chaleureux, humain, sans objectif commercial apparent"],
+   accroche:"Cet email ne doit PAS ressembler à un email commercial. La chaleur passe avant la vente."},
+  {id:"r23",cat:"Scripts & Emails",emoji:"🤝",titre:"Script accueil nouveau client",
+   resume:"Script pour accueillir chaleureusement un nouveau client et poser les bases d'une relation durable.",
+   points:["Accueil : 'Bonjour et bienvenue ! C'est votre première visite ?'","Présentation : 'Je suis [Prénom], votre interlocuteur privilégié.'","Découverte : 'Pour bien vous accompagner, quelques questions ?'","Bilan express : situation, projets, besoins immédiats","Engagement : 'Je vous propose qu'on se revoit dans [délai] pour un bilan complet.'"],
+   accroche:"Le premier contact détermine toute la relation. 5 minutes de plus à l'accueil évitent des mois de relation froide."},
+];
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+let state = {
+  onglet: "animations",
+  animTheme: null,
+  animAdc: null,
+  selAnim: null,
+  resCategorie: null,
+  selRes: null,
+};
+
+function getAdc(id){ return ADCs.find(a=>a.id===id); }
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+function render(){
+  document.getElementById("app").innerHTML = buildApp();
+  bindEvents();
+}
+
+function buildApp(){
+  return `
+    <div class="top-bar"></div>
+    ${buildHeader()}
+    ${buildTabs()}
+    ${state.onglet==="animations" ? buildAnimations() : buildRessources()}
+    <footer style="background:#003189;color:rgba(255,255,255,.45);text-align:center;padding:1rem;font-size:.7rem;margin-top:2rem">
+      <span style="color:#FFCD00;font-weight:700">La Banque Postale</span> · CNMR Clermont-Ferrand · ${animations.length} animations · ${ressources.length} ressources
+    </footer>
+  `;
+}
+
+function buildHeader(){
+  const adcHtml = ADCs.map(a=>`
+    <div class="adc-chip">
+      <div class="av">${a.initials}</div>
+      <span>${a.name}</span>
+    </div>`).join("");
+  return `
+    <header>
+      <div class="header-label">La Banque Postale · CNMR Clermont-Ferrand</div>
+      <h1>Espace ADC — Outils & Animations</h1>
+      <div class="team-box">
+        <div class="team-col">
+          <div class="col-label">Responsable</div>
+          <div class="col-name">Adil MAJBOUR</div>
+        </div>
+        <div class="sep"></div>
+        <div class="team-col">
+          <div class="col-label">Animatrices Développement des Compétences</div>
+          <div class="adc-list">${adcHtml}</div>
+        </div>
+        <div class="sep"></div>
+        <div class="team-col">
+          <div class="col-label">Alternant ADC</div>
+          <div class="col-name">Amadou NIANG</div>
+          <div class="col-sub">Sous la responsabilité d'Adil MAJBOUR</div>
+        </div>
+      </div>
+    </header>`;
+}
+
+function buildTabs(){
+  return `
+    <div class="tabs-bar">
+      <div class="tabs-inner">
+        <button class="tab-btn ${state.onglet==="animations"?"active":""}" data-tab="animations">
+          🎯 Animations <span class="tab-count">${animations.length}</span>
+        </button>
+        <button class="tab-btn ${state.onglet==="ressources"?"active":""}" data-tab="ressources">
+          📚 Ressources <span class="tab-count">${ressources.length}</span>
+        </button>
+      </div>
+    </div>`;
+}
+
+// ── ANIMATIONS ────────────────────────────────────────────────────────────────
+function buildAnimations(){
+  if(state.selAnim) return buildAnimDetail(state.selAnim);
+  const filtered = animations.filter(a=>{
+    if(state.animTheme && a.theme!==state.animTheme) return false;
+    if(state.animAdc && a.adcId!==state.animAdc) return false;
+    return true;
+  });
+  const adcPills = ADCs.map(a=>`
+    <button class="pill ${state.animAdc===a.id?"active-yellow":""}" data-filter-adc="${a.id}">${a.name}</button>`).join("");
+  const themePills = ANIM_THEMES.map(t=>`
+    <button class="pill ${state.animTheme===t?"active-blue":""}" data-filter-theme="${encodeURIComponent(t)}">${t}</button>`).join("");
+  const cards = filtered.map(a=>buildAnimCard(a)).join("");
+  const empty = filtered.length===0 ? `<div class="empty"><div class="empty-icon">🔍</div><p style="font-weight:600">Aucune animation ne correspond aux filtres.</p></div>` : "";
+  const reset = (state.animTheme||state.animAdc) ? `<button class="reset-btn" id="resetAnim">Réinitialiser ✕</button>` : "";
+  return `
+    <div class="filters">
+      <div class="filter-row">
+        <span class="filter-label">ADC</span>
+        <button class="pill ${!state.animAdc?"active-blue":""}" data-filter-adc="">Toutes</button>
+        ${adcPills}
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">Thème</span>
+        <button class="pill ${!state.animTheme?"active-blue":""}" data-filter-theme="">Tous</button>
+        ${themePills}
+      </div>
+    </div>
+    <div class="main-content">
+      <div class="top-row">
+        <span class="badge-count">${filtered.length} animation${filtered.length!==1?"s":""}</span>
+        ${reset}
+      </div>
+      <div class="grid">${cards}</div>
+      ${empty}
+    </div>`;
+}
+
+function buildAnimCard(a){
+  const adc = getAdc(a.adcId);
+  const tc = TC[a.theme]||"#003189";
+  const badge = `<span class="badge" style="background:${tc}18;color:${tc};border:1px solid ${tc}40">${a.theme}</span>`;
+  return `
+    <div class="card" style="border-top-color:${tc}" data-anim-id="${a.id}">
+      <div class="card-head">${badge}<span class="duration">⏱ ${a.duree}</span></div>
+      <div class="card-emoji">${a.emoji}</div>
+      <div class="card-title">${a.titre}</div>
+      <div class="card-desc">${a.objectif.slice(0,85)}…</div>
+      <div class="card-footer">
+        <div style="display:flex;align-items:center;gap:6px">
+          <div class="av-sm">${adc.initials}</div>
+          <span class="adc-name">${adc.name}</span>
+        </div>
+        <span class="see-btn">Voir →</span>
+      </div>
+    </div>`;
+}
+
+function buildAnimDetail(a){
+  const adc = getAdc(a.adcId);
+  const tc = TC[a.theme]||"#003189";
+  const badge = `<span class="badge" style="background:${tc}40;color:#fff;border:1px solid rgba(255,255,255,.3)">${a.theme}</span>`;
+  return `
+    <div class="main-content">
+      <button class="detail-back" id="backAnim">← Retour au catalogue</button>
+      <div class="detail-card">
+        <div class="detail-header" style="background:${tc}">
+          <div class="deco"></div>
+          <div class="detail-emoji">${a.emoji}</div>
+          ${badge}
+          <div class="detail-title">${a.titre}</div>
+          <div class="detail-meta">
+            <span class="dm" style="color:#FFCD00">⏱ ${a.duree}</span>
+            <span class="dm" style="color:rgba(255,255,255,.8);display:flex;align-items:center;gap:6px">
+              <span style="width:20px;height:20px;border-radius:50%;background:#FFCD00;color:#001f5c;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.52rem">${adc.initials}</span>
+              ADC : <strong style="color:#FFCD00">${adc.name}</strong>
+            </span>
+          </div>
+        </div>
+        <div class="detail-body">
+          ${buildSection("🎯","Objectif",`<p>${a.objectif}</p>`,tc)}
+          ${buildSection("💡","Pourquoi cette animation ?",`<p>${a.importance}</p>`,tc)}
+          ${buildSection("📋","Règles du jeu",`<p>${a.regles}</p>`,tc)}
+          ${buildSection("🏆","Récompenses",`<p>${a.recompenses}</p>`,tc,true)}
+        </div>
+      </div>
+    </div>`;
+}
+
+// ── RESSOURCES ────────────────────────────────────────────────────────────────
+function buildRessources(){
+  if(state.selRes) return buildResDetail(state.selRes);
+  const filtered = ressources.filter(r=>!state.resCategorie || r.cat===state.resCategorie);
+  const catPills = RES_CATS.map(c=>`
+    <button class="pill ${state.resCategorie===c?"active-blue":""}" data-filter-cat="${encodeURIComponent(c)}">${c}</button>`).join("");
+  const cards = filtered.map(r=>buildResCard(r)).join("");
+  const empty = filtered.length===0 ? `<div class="empty"><div class="empty-icon">🔍</div><p style="font-weight:600">Aucune ressource ne correspond.</p></div>` : "";
+  const reset = state.resCategorie ? `<button class="reset-btn" id="resetRes">Réinitialiser ✕</button>` : "";
+  return `
+    <div class="filters">
+      <div class="filter-row">
+        <span class="filter-label">Catégorie</span>
+        <button class="pill ${!state.resCategorie?"active-blue":""}" data-filter-cat="">Toutes</button>
+        ${catPills}
+      </div>
+    </div>
+    <div class="main-content">
+      <div class="top-row">
+        <span class="badge-count">${filtered.length} ressource${filtered.length!==1?"s":""}</span>
+        ${reset}
+      </div>
+      <div class="grid">${cards}</div>
+      ${empty}
+    </div>`;
+}
+
+function buildResCard(r){
+  const c = RC[r.cat]||"#003189";
+  const badge = `<span class="badge" style="background:${c}18;color:${c};border:1px solid ${c}40">${r.cat}</span>`;
+  return `
+    <div class="card" style="border-top-color:${c}" data-res-id="${r.id}">
+      ${badge}
+      <div class="card-emoji">${r.emoji}</div>
+      <div class="card-title">${r.titre}</div>
+      <div class="card-desc">${r.resume.slice(0,90)}…</div>
+      <div class="card-footer" style="justify-content:flex-end">
+        <span class="see-btn" style="background:${c}18;color:${c}">Consulter →</span>
+      </div>
+    </div>`;
+}
+
+function buildResDetail(r){
+  const c = RC[r.cat]||"#003189";
+  const badge = `<span class="badge" style="background:rgba(255,255,255,.25);color:#fff;border:1px solid rgba(255,255,255,.4)">${r.cat}</span>`;
+  const pointsHtml = `<ul>${r.points.map(p=>`<li>${p}</li>`).join("")}</ul>`;
+  return `
+    <div class="main-content">
+      <button class="detail-back" id="backRes">← Retour aux ressources</button>
+      <div class="detail-card">
+        <div class="detail-header" style="background:${c}">
+          <div class="deco"></div>
+          <div class="detail-emoji">${r.emoji}</div>
+          ${badge}
+          <div class="detail-title">${r.titre}</div>
+          <p style="color:rgba(255,255,255,.8);font-size:.88rem;line-height:1.6;margin:0">${r.resume}</p>
+        </div>
+        <div class="detail-body">
+          ${buildSection("📌","Points clés",pointsHtml,c)}
+          ${buildSection("💬","Accroche / À retenir",`<div class="accroche-box" style="background:${c}12;border:1px solid ${c}30;border-radius:8px;padding:.9rem 1.1rem"><p style="font-style:italic;line-height:1.75">${r.accroche}</p></div>`,c,true)}
+        </div>
+      </div>
+    </div>`;
+}
+
+function buildSection(icon,label,content,color,last=false){
+  return `
+    <div class="section" style="${last?"border-bottom:none":""}">
+      <div class="section-label">
+        <span class="ico">${icon}</span>
+        <span class="txt" style="color:${color}">${label}</span>
+      </div>
+      ${content}
+    </div>`;
+}
+
+// ── EVENTS ────────────────────────────────────────────────────────────────────
+function bindEvents(){
+  // Tabs
+  document.querySelectorAll("[data-tab]").forEach(btn=>{
+    btn.addEventListener("click",()=>{ state.onglet=btn.dataset.tab; state.selAnim=null; state.selRes=null; render(); });
+  });
+  // Filtres animations
+  document.querySelectorAll("[data-filter-adc]").forEach(btn=>{
+    btn.addEventListener("click",()=>{ state.animAdc=btn.dataset.filterAdc||null; render(); });
+  });
+  document.querySelectorAll("[data-filter-theme]").forEach(btn=>{
+    btn.addEventListener("click",()=>{ state.animTheme=btn.dataset.filterTheme?decodeURIComponent(btn.dataset.filterTheme):null; render(); });
+  });
+  // Filtres ressources
+  document.querySelectorAll("[data-filter-cat]").forEach(btn=>{
+    btn.addEventListener("click",()=>{ state.resCategorie=btn.dataset.filterCat?decodeURIComponent(btn.dataset.filterCat):null; render(); });
+  });
+  // Reset
+  const rA=document.getElementById("resetAnim");
+  if(rA) rA.addEventListener("click",()=>{ state.animTheme=null; state.animAdc=null; render(); });
+  const rR=document.getElementById("resetRes");
+  if(rR) rR.addEventListener("click",()=>{ state.resCategorie=null; render(); });
+  // Cards animations
+  document.querySelectorAll("[data-anim-id]").forEach(card=>{
+    card.addEventListener("click",()=>{ state.selAnim=animations.find(a=>a.id===parseInt(card.dataset.animId)); render(); window.scrollTo(0,0); });
+  });
+  // Cards ressources
+  document.querySelectorAll("[data-res-id]").forEach(card=>{
+    card.addEventListener("click",()=>{ state.selRes=ressources.find(r=>r.id===card.dataset.resId); render(); window.scrollTo(0,0); });
+  });
+  // Back
+  const bA=document.getElementById("backAnim");
+  if(bA) bA.addEventListener("click",()=>{ state.selAnim=null; render(); window.scrollTo(0,0); });
+  const bR=document.getElementById("backRes");
+  if(bR) bR.addEventListener("click",()=>{ state.selRes=null; render(); window.scrollTo(0,0); });
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
