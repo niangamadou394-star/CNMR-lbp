@@ -972,7 +972,7 @@ totem.position.x=2.45;lp.position.y=1.8;
 const col1=workstation(.95,2.05,.2,{skin:0xf0cfae,hair:0x5a3a22,hairStyle:"long",top:0xf4f2ee,collar:true,bottom:0x1d2433,female:true,headset:true});
 const col2=workstation(-3.7,1.95,-.5,{skin:0xeac3a0,hair:0x3a2618,hairStyle:"short",top:0x3d5f8c,bottom:0x2b3245,beard:true,headset:true});
 // collègue qui passe avec son café
-const walker=makeHuman({skin:0xe6bf98,hair:0x2a1a12,hairStyle:"bun",top:0xd8b48e,bottom:0x2b3245,shoes:0x5a3d22,female:true});
+const walker=makeHuman({skin:0x5e3820,hair:0x0c0907,hairStyle:"braids",top:0xd8b48e,bottom:0x2b3245,shoes:0x5a3d22,female:true});
 walker.g.visible=false;
 const wcup=new THREE.Group();walker.arms[1].hd.add(wcup);Cy(.04,.034,.1,0xffffff,0,-.02,-.03,wcup);Cy(.035,.035,.004,0x4a2c17,0,.03,-.03,wcup);
 let walkT=4,walkDir=1,walkPh=0;
@@ -1036,7 +1036,7 @@ function beard(head,col){const m=Mt(col,{roughness:1,transparent:true,opacity:.9
 const P={};
 function buildPerson(style){
   if(P.root)scene.remove(P.root);
-  const S=style==="f"?{skin:0x4e2c18,hair:0x070504,jacket:0xcfa37b,shirt:0xcfa37b,lips:0x5a2e28}:{skin:0xd9a982,hair:0x3a2618,jacket:0x1d2a44,shirt:0xffffff,lips:0x9e5c55};
+  const S=style==="f"?{skin:0xdea582,hair:0x3e2616,jacket:0xcfa37b,shirt:0xcfa37b,lips:0xb0645c}:{skin:0xd9a982,hair:0x3a2618,jacket:0x1d2a44,shirt:0xffffff,lips:0x9e5c55};
   P.iris=[];const root=new THREE.Group();root.position.set(0,0,.62);scene.add(root);P.root=root;
   // jambes
   RB(.36,.14,.42,.05,0x2b3245,0,.53,-.12,root);Cy(.062,.056,.42,0x2b3245,-.1,.27,-.32,root);Cy(.062,.056,.42,0x2b3245,.1,.27,-.32,root);
@@ -1076,7 +1076,9 @@ function buildPerson(style){
   const hm=Mt(S.hair,{roughness:.6});
   const cap=new THREE.Mesh(new THREE.SphereGeometry(.134,32,20,0,Math.PI*2,0,Math.PI*.5),hm);cap.position.set(0,.04,.012);cap.scale.set(1.03,1.12,1.05);cap.rotation.x=.38;head.add(cap);
   if(style==="f"){
-    P.braids=braids(head,S.hair);
+    const bk=mesh(new THREE.CylinderGeometry(.142,.126,.34,28,1,true,Math.PI*.26,Math.PI*1.48),hm.clone(),0,-.12,.025,head);bk.material.side=THREE.DoubleSide;bk.rotation.y=Math.PI;
+    for(const sd of[-1,1]){const lk=Sp(.034,hm,sd*.112,-.06,-.03,head);lk.scale.set(.45,2.7,.75);lk.rotation.z=sd*.06}
+    P.braids=null;
     Sp(.012,0xffd27a,-.128,-.045,-.01,head);Sp(.012,0xffd27a,.128,-.045,-.01,head);// boucles d'oreille
   }else{
     const fr=Sp(.06,hm,.02,.118,-.075,head);fr.scale.set(1.5,.4,.7);fr.rotation.z=-.2;
