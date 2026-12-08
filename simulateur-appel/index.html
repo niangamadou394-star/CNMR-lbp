@@ -968,10 +968,10 @@ function workstation(x,z,ry,person){
 // reculer le mur du fond pour laisser la place aux collègues
 scene.children.forEach(o=>{if(o.position.z>=1.9)o.position.z+=.7});
 totem.position.x=2.45;lp.position.y=1.8;
-const col1=workstation(.95,2.05,.2,{skin:0x4a2c1a,hair:0x0c0a09,hairStyle:"afro",top:0xf4f2ee,collar:true,bottom:0x1d2433,female:true,headset:true});
+const col1=workstation(.95,2.05,.2,{skin:0xf0cfae,hair:0x5a3a22,hairStyle:"long",top:0xf4f2ee,collar:true,bottom:0x1d2433,female:true,headset:true});
 const col2=workstation(-3.7,1.95,-.5,{skin:0xeac3a0,hair:0x3a2618,hairStyle:"short",top:0x3d5f8c,bottom:0x2b3245,beard:true,headset:true});
 // collègue qui passe avec son café
-const walker=makeHuman({skin:0x5e3820,hair:0x0c0907,hairStyle:"braids",top:0xd8b48e,bottom:0x2b3245,shoes:0x5a3d22,female:true});
+const walker=makeHuman({skin:0xe6bf98,hair:0x2a1a12,hairStyle:"bun",top:0xd8b48e,bottom:0x2b3245,shoes:0x5a3d22,female:true});
 walker.g.visible=false;
 const wcup=new THREE.Group();walker.arms[1].hd.add(wcup);Cy(.04,.034,.1,0xffffff,0,-.02,-.03,wcup);Cy(.035,.035,.004,0x4a2c17,0,.03,-.03,wcup);
 let walkT=4,walkDir=1,walkPh=0;
@@ -1727,7 +1727,7 @@ function scr2Of(){return sc2}
 [[0xff9fc2,-.2,.6,.2],[0x9fe0c9,-.14,.62,-.15]].forEach(([c,x,y,r])=>{const pi=B(.05,.05,.002,c,x,y,.014,mon);pi.rotation.z=r});
 
 /* --- troisième personne qui circule, avec une tablette --- */
-const walker3=makeHuman({skin:0x4a2c1a,hair:0x0c0a09,hairStyle:"afro",top:0xffffff,collar:true,bottom:0x1d2433,female:true,shoes:0x2b3245});
+const walker3=makeHuman({skin:0xf3d3b5,hair:0x8a4b2a,hairStyle:"long",top:0xffffff,collar:true,bottom:0x1d2433,female:true,shoes:0x2b3245});
 walker3.g.visible=false;{const tb=new THREE.Group();walker3.arms[0].hd.add(tb);RB(.18,.012,.25,.01,0x1d2433,0,-.02,-.06,tb);tb.rotation.set(-.3,0,0)}
 const W3={H:walker3,t:16,dir:1,ph:0,z:1.38,speed:.68};
 
