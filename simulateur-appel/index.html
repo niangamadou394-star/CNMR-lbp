@@ -275,6 +275,8 @@ details{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}details
 .err{border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}.err:last-child{border:0}.err .ko{color:var(--bad)}.err .okk{color:var(--ok)}.err small{color:var(--mut)}
 .tools #crmBtn[aria-pressed=true]{background:var(--blue);color:#fff}
 @media(max-width:820px){#crm{left:6px;right:6px;width:auto;top:52px}body.crmOpen #toast{left:6px;width:calc(100vw - 172px)}.tools button{padding:0 8px}.tools #crmBtn,.tools #pauseBtn{font-size:0;gap:0}.tools svg{width:18px;height:18px}}
+
+#kPnb{display:none!important}
 </style>
 </head>
 <body>
@@ -611,8 +613,8 @@ async function runCall(c){
        {t:"Super, quelqu'un vous rappellera.",q:1,conf:60,note:-1,coach:"Trop vague : donnez une date, une heure et confirmez par écrit."}]:[
        {t:`Parfait. Je vous récapitule ce que nous avons vu ensemble, et je vous envoie les documents pour que vous puissiez les lire tranquillement avant de vous engager.`,q:2,conf:100,coach:"Récapitulatif et signature : le devoir de conseil est respecté."},
        {t:"C'est bon, je m'occupe de tout, vous verrez les détails plus tard.",q:1,conf:30,note:-1,coach:"Sans récapitulatif, le devoir de conseil n'est pas respecté et le client risque d'être surpris."}]);
-      SFX.cash();fx3d("cash",c.rdv?"Rendez-vous !":"Vendu !");burst("+"+c.pnb+" € de PNB","#0a3d91");cur.sold=1;cur.pnb=c.pnb;cur.product=c.product;kpis();
-      coach(2,`${c.rdv?"Rendez-vous pris":"Vente conclue"} : ${c.product}.`,[[`PNB +${c.pnb} €`,true]]);
+      SFX.cash();fx3d("cash",c.rdv?"Rendez-vous !":"Vendu !");burst(c.rdv?"Rendez-vous pris !":"Vente conclue !","#0a3d91");cur.sold=1;cur.pnb=c.pnb;cur.product=c.product;kpis();
+      coach(2,`${c.rdv?"Rendez-vous pris":"Vente conclue"} : ${c.product}.`,[[c.rdv?"Rendez-vous":"Vente",true]]);
     }else if(out==="hes"){
       await say("cli",c.hes);
       const k=await play(8,"Le client hésite",[
@@ -673,7 +675,7 @@ function survey(){
       <div class="scale" id="scale">${Array.from({length:11},(_,i)=>`<span>${i}</span>`).join("")}</div>
       <div id="after" class="hidden"><span class="chip" style="background:${cat[1]};color:#fff;font-size:14px;padding:2px 10px">${cat[0]}</span><span class="stars">${STARS(n>=9?3:n>=7?2:n>=5?1:0)}</span><div class="verb">« ${verb} »</div></div></div></div>
      <div id="rest" class="hidden">
-      <div class="impact"><div><small>NPS de la semaine</small><b>${fmt(prevN)} → ${fmt(newN)}</b></div><div><small>PNB de l'appel</small><b>${euro(rec.pnb)}</b></div><div><small>Conformité de l'appel</small><b>${confAvg} %</b></div><div><small>Rebond</small><b>${rec.reb===2?"Approche besoin":rec.reb===1?"Approche produit":"Manqué"}</b></div></div>
+      <div class="impact"><div><small>NPS de la semaine</small><b>${fmt(prevN)} → ${fmt(newN)}</b></div><div><small>Conformité de l'appel</small><b>${confAvg} %</b></div><div><small>Rebond</small><b>${rec.reb===2?"Approche besoin":rec.reb===1?"Approche produit":"Manqué"}</b></div></div>
       <h3 style="margin:16px 0 0;color:var(--blue)">Grille de l'appel</h3><table class="grid">${rows}</table>
       <div class="row"><button class="primary" id="nx">${done.length<week.length?"Appel suivant":"Voir le bilan de la semaine"}</button></div></div>`;
     $("veil").classList.remove("hidden");$("modal").scrollTop=0;
@@ -690,7 +692,7 @@ function weekEnd(){
   const LBL={reformulation:"Reformulation courte de la demande",qrsens:"Donner du sens au questionnement renforcé",synthese:"Synthèse de fin d'appel",accueil:"Phase accueillir",reponse:"Qualité de la réponse",attente:"Annonce de la mise en attente",reprise:"Reprise avec le nom du client",pression:"Approche besoin plutôt que pression",fin:"Remerciement avec le nom",note:"Ne jamais solliciter une note",enquete0:"Annonce de l'enquête"};
   const top=Object.entries(issues).sort((a,b)=>b[1]-a[1]).slice(0,3);
   $("modal").innerHTML=`<h2>Bilan de la semaine : NPS ${fmt(nps)}</h2><p class="lead" style="margin:0 0 6px"><b style="color:#b56a07">Score : ${Math.round(score)} points</b>${bestTxt()}</p><p class="lead">${nps>=50?"Excellente semaine : vos clients vous recommandent.":nps>=20?"Bonne semaine, avec encore des points à travailler.":nps>=0?"Semaine moyenne : quelques réflexes de la méthode font la différence.":"Semaine difficile : la posture et la méthode pèsent directement sur le NPS."}</p>
-   <div class="impact"><div><small>PNB généré</small><b>${euro(pnb)}</b></div><div><small>Ventes et rendez-vous</small><b>${sold}</b></div><div><small>Opportunités manquées</small><b>${missed}</b></div><div><small>Conformité</small><b>${cv} %</b></div></div>
+   <div class="impact"><div><small>Ventes et rendez-vous</small><b>${sold}</b></div><div><small>Opportunités manquées</small><b>${missed}</b></div><div><small>Conformité</small><b>${cv} %</b></div></div>
    <h3 style="margin:16px 0 0;color:var(--blue)">Classement NPS de l'équipe</h3><ol class="rank">${rank.map(([n,v])=>`<li class="${n==="Vous"?"me":""}"><span>${n==="Vous"?name+" (vous)":n}</span><span>${fmt(v)}</span></li>`).join("")}</ol>
    <h3 style="margin:16px 0 0;color:var(--blue)">Vos appels</h3><table class="grid">${done.map(d=>`<tr><td><span class="dot" style="background:${d.note>=9?"#16a06f":d.note>=7?"#e3880f":"#dc3b31"}"></span>${d.civ} ${d.nom}</td><td>Note ${d.note}/10 · ${d.cat}${d.sold?" · "+d.product:""}${d.missed?" · rebond manqué":""}</td></tr>`).join("")}</table>
    ${top.length?`<h3 style="margin:16px 0 0;color:var(--blue)">Vos axes de progrès</h3><ul>${top.map(([k])=>`<li>${LBL[k]}</li>`).join("")}</ul>`:`<p><b>Aucun écart à la méthode cette semaine. Bravo !</b></p>`}
@@ -1482,7 +1484,7 @@ function weekEnd2(){
  const isTop=board[0]===me;const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
  $("modal").innerHTML=`<h2>Bilan de la semaine</h2><p class="rankt">${title}</p>
   <p class="lead"><b style="color:var(--ink);font-size:20px">${Math.round(score)} points</b> · NPS ${fmt(nps)} · difficulté ${DIFF[DK].label}${isTop&&board.length>1?" · <b style='color:var(--ok)'>Nouveau record !</b>":""}</p>
-  <div class="impact"><div><small>NPS</small><b>${fmt(nps)}</b></div><div><small>Conformité</small><b>${cv} %</b></div><div><small>Meilleure série</small><b>${G.maxCombo}</b></div>${V?`<div><small>Ventes et RDV</small><b>${sold}</b></div><div><small>PNB fictif</small><b>${euro(pnb)}</b></div><div><small>Indices</small><b>${G.clues}/${G.cluesTot}</b></div>`:""}</div>
+  <div class="impact"><div><small>NPS</small><b>${fmt(nps)}</b></div><div><small>Conformité</small><b>${cv} %</b></div><div><small>Meilleure série</small><b>${G.maxCombo}</b></div>${V?`<div><small>Ventes et RDV</small><b>${sold}</b></div><div><small>Indices</small><b>${G.clues}/${G.cluesTot}</b></div>`:""}</div>
   <h3>Badges</h3><div class="badges">${B.map(([ic,t,d,on])=>`<div class="badge ${on?"on":""}"><span class="bi">${ic}</span><span><b>${t}</b><small>${d}</small></span></div>`).join("")}</div>
   <h3>Classement NPS de l'équipe</h3><ol class="rank">${rank.map(([n,v])=>`<li class="${n==="Vous"?"me":""}"><span>${n==="Vous"?esc(name)+" (vous)":n}</span><span>${fmt(v)}</span></li>`).join("")}</ol>
   <h3>Vos appels</h3><table class="grid">${done.map(d=>`<tr><td><span class="dot" style="background:${d.note>=9?"#16a06f":d.note>=7?"#e3880f":"#dc3b31"}"></span>${d.civ} ${d.nom}</td><td>Note ${d.note}/10 · ${d.cat}${d.sold?" · "+d.product:""}${d.missed?" · rebond manqué":""}</td></tr>`).join("")}</table>
