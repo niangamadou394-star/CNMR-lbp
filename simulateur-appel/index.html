@@ -566,7 +566,7 @@ async function runCall(c){
    {t:`Merci. Depuis votre dernier contact le ${c.last}, votre situation personnelle ou professionnelle a-t-elle changé ?`,q:2,conf:100,coach:c.kycInfo?"Question complète avec la date. Et la réponse du client vous donne une information précieuse pour la suite !":"Question complète, avec la date du dernier contact."},
    {t:"Avant de continuer, rien de spécial n'a changé chez vous depuis la dernière fois, que ce soit au travail ou à la maison ?",q:1,conf:40,coach:"Trop vague : il faut citer la date du dernier contact et parler de situation personnelle ou professionnelle."},
    {t:"(Passer directement à la demande)",q:0,conf:0,sys:"Vous passez directement à la demande, sans mise à jour KYC.",coach:"Mise à jour KYC oubliée : c'est une obligation réglementaire, et vous ratez peut-être une information utile."}]);
-  if(kyc.q===2){await say("cli",c.kycFull);if(c.kycInfo)cur.kycNote={caf:"congé parental",demenagement:"mutation à Lyon",plafond:"prime perçue"}[c.id];await say("adv",c.kycInfo?"Merci de me le préciser, je mets votre dossier à jour tout de suite.":"Très bien, merci pour ces précisions.")}else if(kyc.q===1)await say("cli","Non, rien.");{const parts=[].concat(c.demande);const rf=await play(11,"Reformuler la demande",[{t:c.refo,q:2,coach:"Reformulation courte et claire : vous montrez que vous avez compris, et le client peut vous corriger si besoin."},{t:`Vous m'avez dit : « ${parts[1]} » Et vous m'avez dit aussi : « ${parts[2]||parts[0]} »`,q:1,note:-1,issue:"reformulation",coach:"Reformulation perroquet : répéter mot pour mot n'apporte rien. Résumez la demande en quelques mots."},{t:"(Passer directement à la réponse)",q:0,note:-1,issue:"reformulation",sys:"Vous passez directement à la réponse, sans reformuler.",coach:"Sans reformulation, vous risquez de mal comprendre la demande et de passer à côté de solutions."}]);if(rf.q===2)await say("cli",c.refoCli);else if(rf.q===1)await say("cli","Euh... oui, c'est ce que je viens de vous dire.");}if(c.engage)await qr(c);else{cur.grid[12]=null;stepper();}
+  cur.kycOK=kyc.q===2;if(kyc.q===2){await say("cli",c.kycFull);if(c.kycInfo)cur.kycNote={caf:"congé parental",demenagement:"mutation à Lyon",plafond:"prime perçue"}[c.id];await say("adv",c.kycInfo?"Merci de me le préciser, je mets votre dossier à jour tout de suite.":"Très bien, merci pour ces précisions.")}else if(kyc.q===1)await say("cli","Non, rien.");{const parts=[].concat(c.demande);const rf=await play(11,"Reformuler la demande",[{t:c.refo,q:2,coach:"Reformulation courte et claire : vous montrez que vous avez compris, et le client peut vous corriger si besoin."},{t:`Vous m'avez dit : « ${parts[1]} » Et vous m'avez dit aussi : « ${parts[2]||parts[0]} »`,q:1,note:-1,issue:"reformulation",coach:"Reformulation perroquet : répéter mot pour mot n'apporte rien. Résumez la demande en quelques mots."},{t:"(Passer directement à la réponse)",q:0,note:-1,issue:"reformulation",sys:"Vous passez directement à la réponse, sans reformuler.",coach:"Sans reformulation, vous risquez de mal comprendre la demande et de passer à côté de solutions."}]);if(rf.q===2)await say("cli",c.refoCli);else if(rf.q===1)await say("cli","Euh... oui, c'est ce que je viens de vous dire.");}if(c.engage)await qr(c);else{cur.grid[12]=null;stepper();}
 
   // 4. Répondre
   const r=await play(3,"Répondre à la demande",c.rep.map(([t,q,_,co])=>({t,q,note:[-4,-2,0][q],issue:q<2?"reponse":null,coach:co})));
@@ -1263,7 +1263,7 @@ const METHOD=[
  ["Sécuriser","« Avant de regarder votre demande ensemble, j'ai besoin de quelques éléments pour sécuriser notre échange » : adresse mail, numéro de téléphone et adresse postale."],
  ["Mise à jour KYC","« Depuis votre dernier contact le [date], votre situation personnelle ou professionnelle a-t-elle changé ? »"],
  ["Reformuler","Reformuler la demande en quelques mots, sans répéter mot pour mot : « Si je comprends bien, vous... C'est bien ça ? »"],
- ["Questionnement renforcé","Avant toute opération engageante ou vente, donner du sens (« Pour bien traiter votre demande, j'ai besoin de quelques questions de sécurité ») puis demander : le lieu de naissance, la date de fin de validité de la pièce d'identité et celle de la carte bancaire."],
+ ["Questionnement renforcé","Avant toute opération engageante ou vente, donner du sens (« Pour bien traiter votre demande, j'ai besoin de quelques questions de sécurité ») puis demander : le lieu de naissance, la date de fin de validité de la pièce d'identité et celle de la carte bancaire. Deux cas : certaines opérations demandent seulement le QR, même si le KYC n'est pas à jour ; d'autres, comme un changement d'adresse, exigent d'abord un socle KYC à jour, puis le QR."],
  ["Répondre","Écouter, vérifier avec le client, puis répondre simplement."],
  ["Mise en attente","Toujours l'annoncer, avec la raison, et demander l'accord du client."],
  ["Reprise","Reprendre avec le nom du client et le remercier de sa patience."],
@@ -1296,10 +1296,13 @@ async function holdGame(){
 }
 async function qr(c){
   if(cur.qrDone)return;
+  if(c.kycReq&&!cur.kycOK){cur.conf.push(0);cur.issues.push("kycreq");kpis();
+   coach(0,"Cette opération exige un socle KYC à jour : il fallait d'abord faire la mise à jour KYC complète, puis le questionnement renforcé.",[["Conformité 0 %",false]]);
+   G.mistakes.push({call:cur.civ+" "+cur.nom,step:"KYC avant le questionnement renforcé",you:"Questionnement renforcé sans socle KYC à jour",best:"Mettre à jour le KYC, puis faire le questionnement renforcé",why:"Certaines opérations, comme un changement d'adresse, exigent un KYC à jour avant le QR."})}
   const o=await play(12,"Questionnement renforcé avant l'opération",[
    {t:"Pour bien traiter votre demande, j'ai besoin de vous poser quelques questions de sécurité. Quel est votre lieu de naissance ? Pouvez-vous me donner la date de fin de validité de votre pièce d'identité, puis celle de votre carte bancaire ?",q:2,conf:100,coach:"Questionnement renforcé complet, et vous donnez du sens : le client comprend que c'est pour sa sécurité."},
    {t:"Quel est votre lieu de naissance ? La date de validité de votre pièce d'identité ? Et celle de votre carte bancaire ?",q:1,conf:70,note:-1,issue:"qrsens",coach:"Les trois questions sont là, mais sans explication : le client se sent interrogé. Donnez du sens : « Pour bien traiter votre demande, j'ai besoin de quelques questions de sécurité »."},
-   {t:"(Faire l'opération sans questionnement renforcé)",q:0,conf:0,sys:"Vous réalisez l'opération sans questionnement renforcé.",coach:"Opération engageante sans questionnement renforcé : c'est un risque de fraude et un manquement à la procédure."}]);
+   {t:"(Faire l'opération sans questionnement renforcé)",q:0,conf:0,sys:"Vous réalisez l'opération sans questionnement renforcé.",coach:"Opération engageante sans questionnement renforcé : c'est un risque de fraude et un manquement à la procédure. Même avec une excellente prise en charge, l'appel perd des points."}]);
   cur.qrDone=true;
   if(o.q>0){await say("cli",c.qrCli||(cur.civ==="Madame"?"Je suis née à Clermont-Ferrand. Ma carte d'identité est valable jusqu'en 2031, et ma carte bancaire jusqu'à fin 2028.":"Je suis né à Clermont-Ferrand. Ma carte d'identité est valable jusqu'en 2031, et ma carte bancaire jusqu'à fin 2028."));await say("adv","Merci beaucoup, c'est parfait.")}
 }
@@ -1354,7 +1357,7 @@ frais:{prenom:"Karim",diff:null,fiche:{ne:"21/09/1979 à Lyon",mail:"k.benali@ma
   ops:[["04/12","Commission d'intervention","-8,00 €"],["03/12","Commission d'intervention","-8,00 €"],["03/12","Prélèvement crédit auto","-289,00 €"],["01/12","Paiement CB Brico Dômes","-142,80 €"]],
   histo:["20/09/2025 : réclamation frais","02/02/2025 : souscription assurance auto"]},
  choices:["Une dispute avec un voisin","Une émission de radio","Un aspirateur"]},
-demenagement:{prenom:"Linh",diff:null,fiche:{ne:"11/11/1994 à Paris",mail:"linh.nguyen@mail.fr",tel:"06 11 22 33 44",adr:"25 rue Blatin, 63000 Clermont-Ferrand",situ:"Ingénieure, célibataire",ci:"Passeport valable jusqu'en 2031",cb:"Visa Premier, expire 02/2029",
+demenagement:{prenom:"Linh",diff:null,kycReq:true,fiche:{ne:"11/11/1994 à Paris",mail:"linh.nguyen@mail.fr",tel:"06 11 22 33 44",adr:"25 rue Blatin, 63000 Clermont-Ferrand",situ:"Ingénieure, célibataire",ci:"Passeport valable jusqu'en 2031",cb:"Visa Premier, expire 02/2029",
   comptes:[["Compte courant","3 905,60 €"],["Livret A","22 950,00 €"]],
   ops:[["06/12","Paiement CB Location utilitaire","-119,00 €"],["05/12","Prélèvement assurance habitation (autre assureur)","-18,40 €"],["01/12","Salaire","+2 980,00 €"],["28/11","Paiement CB Cartons & Co","-46,50 €"]],
   histo:["08/01/2026 : augmentation plafond carte","12/06/2025 : ouverture Livret A"]},
@@ -1365,7 +1368,7 @@ plafond:{prenom:"Marc",diff:"mail",identLine:"Oui, oui : mpetit63@mail.fr, 06 55
   ops:[["29/11","Virement prime annuelle","+12 000,00 €"],["28/11","Salaire","+2 750,00 €"],["25/11","Paiement CB Hypermarché","-184,30 €"],["20/11","Prélèvement cantine scolaire","-96,00 €"]],
   histo:["15/04/2026 : demande de RIB","10/01/2026 : opposition chéquier perdu"]},
  hunt:{tab:"comptes",line:0,txt:"Un indice se cache dans les comptes du client. Trouvez-le !"}}};
-CALLS.forEach(c=>{const f=FICHES[c.id];if(!f)return;c.prenom=f.prenom;c.fiche=JSON.parse(JSON.stringify(f.fiche));c.fiche.last=c.last;c.diff=f.diff;c.hunt=f.hunt;c.newMail=f.newMail;if(f.choices)c.signal.choices=f.choices;if(f.identLine)c.ident=f.identLine});
+CALLS.forEach(c=>{const f=FICHES[c.id];if(!f)return;c.prenom=f.prenom;c.fiche=JSON.parse(JSON.stringify(f.fiche));c.fiche.last=c.last;c.diff=f.diff;c.hunt=f.hunt;c.newMail=f.newMail;c.kycReq=!!f.kycReq;if(f.choices)c.signal.choices=f.choices;if(f.identLine)c.ident=f.identLine});
 
 /* ---------- Fiche client (panneau) ---------- */
 function openCRM(tab){if(tab)crmTab=tab;document.body.classList.add("crmOpen");$("crm").classList.remove("hidden");$("crmBtn").setAttribute("aria-pressed","true");renderCRM()}
@@ -1476,7 +1479,7 @@ function weekEnd2(){
   [BI.leaf,"Zen","Monsieur Benali, client agacé, vous met 9 ou 10",!!ben&&ben.note>=9],[BI.zap,"Éclair","Moins de 7 secondes par réponse en moyenne",avgT<7],[BI.flame,"Inarrêtable","Série de 15 bonnes réponses",G.maxCombo>=15],
   [BI.eye,"Œil de lynx","Écart de fiche client repéré",G.idTot>0&&G.idSpot===G.idTot],[BI.star,"Fan club","Tous les clients promoteurs",done.every(d=>d.note>=9)]].filter(b=>V||!b[4]);
  const issues={};done.forEach(d=>d.issues.forEach(i=>issues[i]=(issues[i]||0)+1));
- const LBL={reformulation:"Reformulation courte de la demande",qrsens:"Donner du sens au questionnement renforcé",synthese:"Synthèse de fin d'appel",accueil:"Phase accueillir",reponse:"Qualité de la réponse",attente:"Annonce de la mise en attente",reprise:"Reprise avec le nom du client",pression:"Approche besoin plutôt que pression",fin:"Remerciement avec le nom",note:"Ne jamais solliciter une note",enquete0:"Annonce de l'enquête"};
+ const LBL={reformulation:"Reformulation courte de la demande",qrsens:"Donner du sens au questionnement renforcé",synthese:"Synthèse de fin d'appel",accueil:"Phase accueillir",reponse:"Qualité de la réponse",attente:"Annonce de la mise en attente",reprise:"Reprise avec le nom du client",pression:"Approche besoin plutôt que pression",fin:"Remerciement avec le nom",note:"Ne jamais solliciter une note",kycreq:"KYC à jour avant une opération qui l'exige",enquete0:"Annonce de l'enquête"};
  const top=Object.entries(issues).sort((a,b)=>b[1]-a[1]).slice(0,3).filter(([k])=>LBL[k]);
  let board=[];try{board=JSON.parse(localStorage.getItem("lbp-sim-board")||"[]")}catch(e){}
  const me={n:name,s:Math.round(score),d:DIFF[DK].label};board.push(me);board.sort((a,b)=>b.s-a.s);board=board.slice(0,5);
