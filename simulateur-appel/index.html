@@ -937,12 +937,13 @@ function makeHuman(o){
     const ld=Sp(.019,skin,sd*.041,.028,-.102,head,14,10);ld.scale.set(1.3,.42,.62);
     const br=RB(.04,.0055,.007,.0025,o.hair,sd*.043,.052,-.113,head);br.rotation.z=sd*-.12;const la=RB(.036,.0032,.005,.0015,0x111111,sd*.041,.025,-.116,head);la.rotation.z=sd*.06}
   faceParts(head,o.skin,o.female?0x7a3a34:0x8a5048);
-  const cap=new THREE.Mesh(new THREE.SphereGeometry(.126,28,16,0,Math.PI*2,0,Math.PI*.52),hair);cap.position.set(0,.035,.01);cap.scale.set(1.03,1.12,1.06);cap.rotation.x=.36;head.add(cap);
+  if(o.hairStyle!=="bald"){const cap=new THREE.Mesh(new THREE.SphereGeometry(.126,28,16,0,Math.PI*2,0,Math.PI*.52),hair);cap.position.set(0,.035,.01);cap.scale.set(1.03,1.12,1.06);cap.rotation.x=.36;head.add(cap);}
   if(o.hairStyle==="long"){const bk=mesh(new THREE.CylinderGeometry(.12,.1,.26,20,1,true,Math.PI*.2,Math.PI*1.6),hair,0,-.09,.02,head);bk.material.side=THREE.DoubleSide;bk.rotation.y=Math.PI;
     for(const sd of[-1,1]){const lk=Sp(.03,hair,sd*.105,-.03,-.03,head);lk.scale.set(.45,2.2,.7)}}
   else if(o.hairStyle==="bun"){Sp(.055,hair,0,.07,.12,head)}
   else if(o.hairStyle==="braids"){H.braids=braids(head,o.hair,34,.4)}
   else if(o.hairStyle==="afro"){afro(head,o.hair)}
+  else if(o.hairStyle==="bald"){}
   else{for(let k=0;k<5;k++){const tf=Sp(.035,hair,-.05+k*.025,.12,-.03+(k%2)*.03,head);tf.scale.set(1,.5,1)}}
   if(o.glasses)glasses(head);if(o.beard)beard(head,o.hair);
   if(o.headset){const hb=new THREE.Mesh(new THREE.TorusGeometry(.132,.009,8,24,Math.PI),Mt(0x1d2433));hb.position.y=.03;head.add(hb);Cy(.032,.032,.03,0x1d2433,-.132,0,0,head).rotation.z=Math.PI/2;Cy(.032,.032,.03,0x1d2433,.132,0,0,head).rotation.z=Math.PI/2;
@@ -1659,7 +1660,7 @@ async function sip(D){
 let colDrinkT=9;
 
 /* --- deuxième collègue qui circule, avec un dossier --- */
-const walker2=makeHuman({skin:0xe8c4a0,hair:0x2a1a12,hairStyle:"short",top:0xffffff,jacket:0x1d2a44,collar:true,bottom:0x2b3245,shoes:0x1d1d22,glasses:true,beard:true});
+const walker2=makeHuman({skin:0xe8c4a0,hair:0x2a1a12,hairStyle:"bald",top:0xffffff,jacket:0x1d2a44,collar:true,bottom:0x2b3245,shoes:0x1d1d22,glasses:true,beard:true});
 walker2.g.visible=false;
 {const f=new THREE.Group();walker2.arms[0].hd.add(f);B(.24,.32,.025,0x0a3d91,0,-.05,-.04,f);B(.22,.3,.02,0xffffff,0,-.05,-.02,f);f.rotation.set(-.2,0,.1);walker2.folder=f}
 const W2={H:walker2,t:7,dir:-1,ph:0,z:1.62,speed:.75};
