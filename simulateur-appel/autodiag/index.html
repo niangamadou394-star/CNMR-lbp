@@ -36,15 +36,15 @@ thead th button{border:0;background:none;cursor:pointer;width:44px;height:44px;b
 thead th button small{font-size:10px;font-weight:400;color:var(--mut)}
 thead th button:hover{background:var(--bg)}
 thead th.cur button{background:var(--ink);color:#fff}thead th.cur button small{color:#cfd5dd}
-td.lab{text-align:left;padding:0 10px 0 14px;height:40px;white-space:nowrap;border-bottom:1px solid var(--line)}
+td.lab{text-align:left;padding:0 10px 0 14px;height:46px;white-space:nowrap;border-bottom:1px solid var(--line)}
 td.lab b{display:inline-block;width:22px;color:#a3a9b3;font-weight:400;font-size:13px}
 tr.it:hover td{background:#fafbfc}
-td.c{border-bottom:1px solid var(--line);width:52px}
+td.c{border-bottom:1px solid var(--line);width:56px}
 td.c.cur{background:#f3f6fa}
 tr.it:hover td.c.cur{background:#eaf0f7}
-.dot{width:26px;height:26px;border-radius:50%;border:1.5px solid #cdd2d9;display:inline-grid;place-items:center;cursor:pointer;background:#fff;color:transparent;font-weight:700;font-size:15px;transition:transform .12s,background .12s;padding:0}
-.dot:hover{border-color:#8f97a3;transform:scale(1.08)}
-.dot.on{border-color:transparent;color:#fff}
+.dot{--c:#5b6573;width:32px;height:32px;border-radius:50%;border:2.5px solid var(--c);display:inline-grid;place-items:center;cursor:pointer;background:color-mix(in srgb,var(--c) 10%,#fff);color:transparent;font-weight:700;font-size:17px;transition:transform .12s,background .12s;padding:0}
+.dot:hover{transform:scale(1.12);background:color-mix(in srgb,var(--c) 22%,#fff)}
+.dot.on{background:var(--c);color:#fff;box-shadow:0 2px 6px color-mix(in srgb,var(--c) 45%,transparent)}
 .dot:focus-visible{outline:3px solid #14202f;outline-offset:2px}
 tr.sec td{height:36px;cursor:pointer;user-select:none}
 tr.sec td.lab{font-weight:700;letter-spacing:.06em;font-size:14px;border-bottom:0}
@@ -174,11 +174,11 @@ function draw(){
   const done=S.calls[cur].c.slice(s.o,s.o+s.i.length).filter(Boolean).length;
   h+=`<tr class="sec ${s.k}" data-sec="${si}" title="Cocher ou décocher toute l'étape pour l'appel ${cur+1}"><td class="lab">${s.t}<small>${done}/${s.i.length}</small><span class="hint">tout cocher</span></td>${K.map(k=>`<td class="c ${cc(k)}"></td>`).join("")}</tr>`;
   s.i.forEach((t,j)=>{const i=s.o+j,rr=r++;
-   h+=`<tr class="it"><td class="lab"><b>${i+1}</b>${t}</td>${K.map(k=>{const on=S.calls[k].c[i];return `<td class="c ${cc(k)}"><button class="dot ${on?"on":""}" style="${on?`background:${s.col}`:""}" data-k="${k}" data-i="${i}" data-r="${rr}" aria-pressed="${on}" aria-label="${t}, appel ${k+1}">✓</button></td>`}).join("")}</tr>`});
+   h+=`<tr class="it"><td class="lab"><b>${i+1}</b>${t}</td>${K.map(k=>{const on=S.calls[k].c[i];return `<td class="c ${cc(k)}"><button class="dot ${on?"on":""}" style="--c:${s.col}" data-k="${k}" data-i="${i}" data-r="${rr}" aria-pressed="${on}" aria-label="${t}, appel ${k+1}">✓</button></td>`}).join("")}</tr>`});
  });
  h+=`<tr class="sec mal"><td class="lab">MALUS</td>${K.map(k=>`<td class="c ${cc(k)}"></td>`).join("")}</tr>`;
  MAL.forEach(([t,p],m)=>{const rr=r++;
-  h+=`<tr class="it"><td class="lab"><b></b>${t} <span style="color:var(--mal);font-weight:700">-${p}</span></td>${K.map(k=>{const on=S.calls[k].m[m];return `<td class="c ${cc(k)}"><button class="dot ${on?"on":""}" style="${on?"background:var(--mal)":""}" data-k="${k}" data-m="${m}" data-r="${rr}" aria-pressed="${on}" aria-label="${t}, appel ${k+1}">-</button></td>`}).join("")}</tr>`});
+  h+=`<tr class="it"><td class="lab"><b></b>${t} <span style="color:var(--mal);font-weight:700">-${p}</span></td>${K.map(k=>{const on=S.calls[k].m[m];return `<td class="c ${cc(k)}"><button class="dot ${on?"on":""}" style="--c:var(--mal)" data-k="${k}" data-m="${m}" data-r="${rr}" aria-pressed="${on}" aria-label="${t}, appel ${k+1}">-</button></td>`}).join("")}</tr>`});
  h+=`<tr class="tot"><td class="lab">Nombre de cases cochées</td>${K.map(k=>`<td class="c ${cc(k)}">${cnt(k)}</td>`).join("")}</tr>`;
  h+=`<tr class="note tot"><td class="lab" style="border-bottom:0">Note</td>${K.map(k=>`<td class="c ${cc(k)}" style="border-bottom:0">${used(k)?`<span class="pill ${cls(score(k))}">${(Math.round(score(k)*10)/10).toLocaleString("fr-FR")}%</span>`:""}</td>`).join("")}</tr></tbody>`;
  $("tbl").innerHTML=h;
