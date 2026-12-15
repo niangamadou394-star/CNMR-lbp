@@ -81,6 +81,7 @@ tr.note td{border-bottom:0;height:46px}
 .acts button.pri{background:var(--ink);color:#fff}
 .acts button:hover{filter:brightness(.96)}
 #msg{font-size:13px;color:#1d6b43;padding:0 20px 14px;min-height:1em;margin:0}
+#msg button{border:0;background:none;color:var(--ink);font-weight:700;text-decoration:underline;cursor:pointer;padding:0 0 0 6px;font-size:13px}
 .box{background:var(--box);border-radius:16px;padding:16px 18px;font-size:14px;line-height:1.5}
 .box ol{margin:0 0 10px;padding-left:18px}
 .box p{margin:0}.box u{font-weight:700}
@@ -250,7 +251,14 @@ function fillPrint(){
 let oldTitle=document.title;
 addEventListener("beforeprint",()=>{const d=fillPrint();oldTitle=document.title;
  document.title="Autodiag"+(S.cons?" - "+S.cons:"")+" - "+d.toLocaleDateString("fr-FR").replace(/\//g,"-")});
-addEventListener("afterprint",()=>{document.title=oldTitle});
+let undoT=null;
+addEventListener("afterprint",()=>{document.title=oldTitle;
+ if(!S.calls.some((_,k)=>used(k)))return;
+ const backup=JSON.stringify(S);S=fresh();$("cons").value="";draw();
+ $("msg").innerHTML='Feuille imprimée, grille vidée.<button id="undo">Annuler</button>';
+ $("undo").onclick=()=>{S=JSON.parse(backup);clearTimeout(undoT);$("msg").textContent="Grille restaurée.";draw()};
+ clearTimeout(undoT);undoT=setTimeout(()=>{if($("undo"))$("msg").textContent="Grille vidée pour la prochaine personne."},20000);
+});
 $("prt").onclick=()=>{fillPrint();try{window.print()}catch(e){}};
 $("clr").onclick=()=>{S.calls[S.cur]=blank();$("msg").textContent="Appel n°"+(S.cur+1)+" vidé.";draw()};
 let armed=false;$("rst").onclick=()=>{if(!armed){armed=true;$("rst").textContent="Confirmer";setTimeout(()=>{armed=false;$("rst").textContent="Nouvelle grille"},4000);return}
