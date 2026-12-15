@@ -46,12 +46,10 @@ tr.it:hover td.c.cur{background:#eaf0f7}
 .dot:hover{transform:scale(1.12);background:color-mix(in srgb,var(--c) 22%,#fff)}
 .dot.on{background:var(--c);color:#fff;box-shadow:0 2px 6px color-mix(in srgb,var(--c) 45%,transparent)}
 .dot:focus-visible{outline:3px solid #14202f;outline-offset:2px}
-tr.sec td{height:36px;cursor:pointer;user-select:none}
+tr.sec td{height:36px}
 tr.sec td.lab{font-weight:700;letter-spacing:.06em;font-size:14px;border-bottom:0}
 tr.sec td.lab small{font-weight:400;letter-spacing:0;font-size:12px;opacity:.8;margin-left:10px}
 tr.sec td.c{border-bottom:0}
-tr.sec .hint{font-size:12px;font-weight:400;letter-spacing:0;opacity:0;margin-left:10px;transition:opacity .15s}
-tr.sec:hover .hint{opacity:.85}
 tr.sec.acc td{background:var(--acc);color:#fff}
 tr.sec.sol td{background:var(--solbg)}
 tr.sec.reb td{background:var(--rebbg)}
@@ -111,7 +109,7 @@ tr.note td{border-bottom:0;height:46px}
 
 <div class="wrap">
 <header>
- <div><h1>AUTO<span>DIAG</span></h1><p>Cliquez sur les ronds pour cocher. Un clic sur une étape coche toute l'étape pour l'appel sélectionné.</p></div>
+ <div><h1>AUTO<span>DIAG</span></h1><p>Cliquez sur les ronds pour cocher.</p></div>
  <label class="cons">Conseiller<input id="cons" placeholder="Prénom et nom" autocomplete="off"></label>
 </header>
 
@@ -172,7 +170,7 @@ function draw(){
  let r=0;
  SECS.forEach((s,si)=>{
   const done=S.calls[cur].c.slice(s.o,s.o+s.i.length).filter(Boolean).length;
-  h+=`<tr class="sec ${s.k}" data-sec="${si}" title="Cocher ou décocher toute l'étape pour l'appel ${cur+1}"><td class="lab">${s.t}<small>${done}/${s.i.length}</small><span class="hint">tout cocher</span></td>${K.map(k=>`<td class="c ${cc(k)}"></td>`).join("")}</tr>`;
+  h+=`<tr class="sec ${s.k}" data-sec="${si}"><td class="lab">${s.t}<small>${done}/${s.i.length}</small></td>${K.map(k=>`<td class="c ${cc(k)}"></td>`).join("")}</tr>`;
   s.i.forEach((t,j)=>{const i=s.o+j,rr=r++;
    h+=`<tr class="it"><td class="lab"><b>${i+1}</b>${t}</td>${K.map(k=>{const on=S.calls[k].c[i];return `<td class="c ${cc(k)}"><button class="dot ${on?"on":""}" style="--c:${s.col}" data-k="${k}" data-i="${i}" data-r="${rr}" aria-pressed="${on}" aria-label="${t}, appel ${k+1}">✓</button></td>`}).join("")}</tr>`});
  });
@@ -204,7 +202,6 @@ function toggle(b){
 document.addEventListener("click",e=>{
  const sel=e.target.closest("[data-sel]");if(sel){S.cur=+sel.dataset.sel;draw();return}
  const d=e.target.closest(".dot");if(d){toggle(d);return}
- const sec=e.target.closest("tr[data-sec]");if(sec){const s=SECS[+sec.dataset.sec],a=S.calls[S.cur].c,all=a.slice(s.o,s.o+s.i.length).every(Boolean);for(let j=0;j<s.i.length;j++)a[s.o+j]=!all;draw()}
 });
 $("tbl").addEventListener("keydown",e=>{
  const d=e.target.closest(".dot");if(!d)return;
