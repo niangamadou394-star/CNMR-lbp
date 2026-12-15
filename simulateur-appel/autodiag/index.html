@@ -87,6 +87,14 @@ tr.note td{border-bottom:0;height:46px}
 .box ol{margin:0 0 10px;padding-left:18px}
 .box p{margin:0}.box u{font-weight:700}
 .foot{text-align:center;color:#c4262b;font-size:13px;margin-top:22px}
+.guide{padding:4px 6px 0}
+.guide h3{margin:0 0 10px;font-size:17px;letter-spacing:.02em}
+.guide ol{margin:0;padding:0;list-style:none;counter-reset:g}
+.guide li{counter-increment:g;position:relative;padding:0 0 11px 34px;font-size:14px;line-height:1.4;color:#2b3442}
+.guide li::before{content:counter(g);position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font:700 13px/24px "Barlow Condensed",sans-serif;text-align:center}
+.guide b{color:var(--ink)}
+.guide p{margin:4px 0 0;font-size:13px;color:var(--mut);line-height:1.45}
+@media print{.guide{display:none}}
 .mbar{display:none}
 .calls{display:none;gap:6px;overflow-x:auto;padding:12px 14px;border-bottom:1px solid var(--line)}
 .calls button{flex:0 0 auto;border:0;border-radius:10px;background:var(--bg);min-height:44px;padding:4px 12px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -166,6 +174,18 @@ tr.note td{border-bottom:0;height:46px}
    <div class="acts"><button id="clr">Vider l'appel</button><button id="rst">Nouvelle grille</button><button class="pri" id="prt">Imprimer</button><button class="pri" id="pdf">Enregistrer en PDF</button></div>
    <p id="msg" aria-live="polite"></p>
   </div>
+ <section class="guide" aria-label="Mode d'emploi">
+  <h3>Mode d'emploi</h3>
+  <ol>
+   <li>Écrivez votre nom dans <b>Conseiller</b>, en haut.</li>
+   <li>Choisissez l'appel en cliquant sur son <b>numéro</b> (1 à 10).</li>
+   <li>Pendant l'écoute, cliquez sur le <b>rond</b> de chaque indicateur réalisé. Un second clic le décoche.</li>
+   <li>Si le QR n'est pas appliqué ou la synthèse pas faite, cochez le <b>malus</b> : -10 et -5 points sur la note.</li>
+   <li>La note se calcule seule : cases cochées sur 16, moins les malus.</li>
+   <li>À la fin, <b>Imprimer</b> ou <b>Enregistrer en PDF</b>, puis <b>Nouvelle grille</b> pour laisser une feuille vierge.</li>
+  </ol>
+  <p>Les cases restent tant que l'onglet est ouvert. En le fermant, tout s'efface : pensez à enregistrer avant.</p>
+ </section>
  </aside>
 </div>
 <p class="foot">C2 - Restreint</p>
