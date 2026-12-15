@@ -22,16 +22,8 @@ header{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 28px;margin-bot
 header h1{margin:0;font-size:34px;letter-spacing:.04em;font-weight:700}
 header h1 span{color:var(--bar)}
 header p{margin:2px 0 0;color:var(--mut);font-size:14px}
-.me{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:15px}
-.me span{font-weight:700}
-.me button{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--card);cursor:pointer;font-weight:700;box-shadow:0 1px 2px rgba(20,32,47,.1)}
-.gate{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
-.gate form{background:var(--card);border-radius:18px;padding:30px 26px;width:min(100%,420px);box-shadow:0 1px 2px rgba(20,32,47,.06),0 12px 32px rgba(20,32,47,.08)}
-.gate h2{margin:0 0 4px;font-size:30px;letter-spacing:.04em}.gate h2 span{color:var(--bar)}
-.gate p{margin:0 0 20px;color:var(--mut);font-size:14px}
-.gate label{font-size:13px;color:var(--mut);display:block;margin-bottom:4px}
-.gate input{width:100%;font-size:17px;border:1.5px solid #d7dbe1;border-radius:10px;padding:12px}
-.gate button{width:100%;margin-top:14px;border:0;border-radius:10px;min-height:48px;background:var(--bar);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+.cons{margin-left:auto;display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mut)}
+.cons input{font-size:16px;border:0;background:var(--card);border-radius:10px;padding:10px 12px;width:240px;max-width:100%;box-shadow:0 1px 2px rgba(20,32,47,.08)}
 .main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
 .card{background:var(--card);border-radius:16px;box-shadow:0 1px 2px rgba(20,32,47,.06),0 8px 24px rgba(20,32,47,.05)}
 .gridcard{overflow:hidden}
@@ -102,7 +94,7 @@ tr.note td{border-bottom:0;height:46px}
 .calls button[aria-pressed=true]{background:var(--ink);color:#fff}.calls button[aria-pressed=true] small{color:#cfd5dd}
 @media (max-width:980px){.main{grid-template-columns:1fr}.side{position:static}}
 @media (max-width:700px){
- header h1{font-size:28px}.me{margin-left:0}
+ header h1{font-size:28px}.cons{margin-left:0;width:100%}.cons input{width:100%}
  table{min-width:0}
  td.c:not(.cur),thead th.c:not(.cur){display:none}
  thead{display:none}
@@ -120,7 +112,7 @@ tr.note td{border-bottom:0;height:46px}
 <div class="wrap">
 <header>
  <div><h1>AUTO<span>DIAG</span></h1><p>Cliquez sur les ronds pour cocher. Un clic sur une étape coche toute l'étape pour l'appel sélectionné.</p></div>
- <div class="me">Grille de <span id="meName"></span><button id="switch">Changer de personne</button></div>
+ <label class="cons">Conseiller<input id="cons" placeholder="Prénom et nom" autocomplete="off"></label>
 </header>
 
 <div class="main">
@@ -148,12 +140,6 @@ tr.note td{border-bottom:0;height:46px}
 </div>
 <p class="foot">C2 - Restreint</p>
 </div>
-<div class="gate" id="gate"><form id="gateF">
- <h2>AUTO<span>DIAG</span></h2>
- <p>Chaque conseiller a sa propre grille. Entrez votre nom pour ouvrir la vôtre.</p>
- <label for="gName">Prénom et nom</label><input id="gName" autocomplete="off" required>
- <button type="submit">Ouvrir ma grille</button>
-</form></div>
 <div class="mbar"><span id="mWho">Appel n°1</span><b class="num" id="mPct">0,00%</b></div>
 
 <script>
@@ -170,12 +156,9 @@ const IND=SECS.flatMap(s=>s.i),COL=SECS.flatMap(s=>s.i.map(()=>s.col));
 const MAL=[["QR non appliqué",10],["Synthèse non réalisée",5]];
 const N=10,blank=()=>({c:Array(16).fill(false),m:[false,false]});
 const fresh=()=>({cons:"",cur:0,calls:Array.from({length:N},blank)});
-let S=fresh(),KEY=null;
-const keyOf=n=>"autodiag-v3:"+n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
-function openFor(name){S=fresh();S.cons=name;KEY=keyOf(name);
- try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&d.calls&&d.calls.length===N){S=d;S.cons=name}}catch(e){}
- $("meName").textContent=name;$("gate").hidden=true;$("msg").textContent="";draw()}
-const save=()=>{if(!KEY)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let S=fresh();
+try{const d=JSON.parse(sessionStorage.getItem("autodiag-tab")||"null");if(d&&d.calls&&d.calls.length===N)S=d}catch(e){}
+const save=()=>{try{sessionStorage.setItem("autodiag-tab",JSON.stringify(S))}catch(e){}};
 const cnt=k=>S.calls[k].c.filter(Boolean).length;
 const used=k=>S.calls[k].c.some(Boolean)||S.calls[k].m.some(Boolean);
 const score=k=>{const a=S.calls[k];return Math.max(0,cnt(k)/16*100-(a.m[0]?10:0)-(a.m[1]?5:0))};
@@ -209,6 +192,7 @@ function draw(){
  $("mals").innerHTML=MAL.map(([t,p],m)=>a.m[m]?`<div class="line m"><span>${t}</span><b>-${p} pts</b></div>`:"").join("");
  const miss=IND.filter((_,i)=>!a.c[i]);
  $("todo").innerHTML=used(cur)&&miss.length?`<h3>À travailler</h3><ul>${miss.slice(0,4).map(t=>`<li>${t}</li>`).join("")}${miss.length>4?`<li>et ${miss.length-4} autre${miss.length>5?"s":""}</li>`:""}</ul>`:"";
+ if(document.activeElement!==$("cons"))$("cons").value=S.cons;
  if(focusRC){const b=document.querySelector(`.dot[data-r="${focusRC[0]}"][data-k="${focusRC[1]}"]`);if(b)b.focus({preventScroll:true});focusRC=null}
  save();
 }
@@ -229,8 +213,7 @@ $("tbl").addEventListener("keydown",e=>{
  const t=document.querySelector(`.dot[data-r="${r}"][data-k="${k}"]`);
  if(t&&t.offsetParent){if(mv[1]){S.cur=k;focusRC=[r,k];draw()}else t.focus()}
 });
-$("gateF").onsubmit=e=>{e.preventDefault();const n=$("gName").value.trim();if(n)openFor(n)};
-$("switch").onclick=()=>{save();KEY=null;S=fresh();draw();$("gName").value="";$("gate").hidden=false;$("gName").focus()};
+$("cons").oninput=e=>{S.cons=e.target.value.trim();draw()};
 $("cpAll").onclick=()=>{
  const rows=[["Appel n°",...S.calls.map((_,k)=>k+1)].join("\t")];
  SECS.forEach(s=>{rows.push(s.t);s.i.forEach((t,j)=>rows.push([t,...S.calls.map(a=>a.c[s.o+j]?1:"")].join("\t")))});
@@ -241,8 +224,8 @@ $("cpAll").onclick=()=>{
 };
 $("clr").onclick=()=>{S.calls[S.cur]=blank();$("msg").textContent="Appel n°"+(S.cur+1)+" vidé.";draw()};
 let armed=false;$("rst").onclick=()=>{if(!armed){armed=true;$("rst").textContent="Confirmer";setTimeout(()=>{armed=false;$("rst").textContent="Nouvelle grille"},4000);return}
- armed=false;$("rst").textContent="Nouvelle grille";const nm=S.cons;S=fresh();S.cons=nm;$("msg").textContent="Grille vidée.";draw()};
-draw();try{$("gName").focus()}catch(e){}
+ armed=false;$("rst").textContent="Nouvelle grille";S=fresh();$("cons").value="";$("msg").textContent="Grille vidée.";draw()};
+draw();
 }
 </script>
 
