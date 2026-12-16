@@ -87,13 +87,12 @@ tr.note td{border-bottom:0;height:46px}
 .box ol{margin:0 0 10px;padding-left:18px}
 .box p{margin:0}.box u{font-weight:700}
 .foot{text-align:center;color:#c4262b;font-size:13px;margin-top:22px}
-.guide{margin:0 0 18px}
-.guide summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;background:var(--ink);color:#fff;font-weight:700;border-radius:10px;padding:0 16px;min-height:42px;user-select:none}
+.guide{margin:0;border-top:1px solid var(--line)}
+.guide summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;font-weight:700;padding:0 20px;min-height:48px;user-select:none}
 .guide summary::-webkit-details-marker{display:none}
-.guide summary::after{content:"";width:7px;height:7px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.guide summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg) translateY(-2px);transition:transform .2s}
 .guide[open] summary::after{transform:rotate(-135deg) translate(-2px,-1px)}
-.gbody{background:var(--card);border-radius:16px;padding:20px 22px 16px;margin-top:10px;box-shadow:0 1px 2px rgba(20,32,47,.06),0 8px 24px rgba(20,32,47,.05)}
-.guide ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:4px 26px}
+.gbody{padding:4px 20px 16px}
 .guide ol{margin:0;padding:0;list-style:none;counter-reset:g}
 .guide li{counter-increment:g;position:relative;padding:0 0 11px 34px;font-size:14px;line-height:1.4;color:#2b3442}
 .guide li::before{content:counter(g);position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font:700 13px/24px "Barlow Condensed",sans-serif;text-align:center}
@@ -159,20 +158,6 @@ tr.note td{border-bottom:0;height:46px}
  <div><h1>AUTO<span>DIAG</span></h1><p>Cliquez sur les ronds pour cocher.</p></div>
  <label class="cons">Conseiller<input id="cons" placeholder="Prénom et nom" autocomplete="off"></label>
 </header>
-<details class="guide" id="guide">
- <summary>Mode d'emploi</summary>
- <div class="gbody">
-  <ol>
-   <li>Écrivez votre nom dans <b>Conseiller</b>, en haut.</li>
-   <li>Choisissez l'appel en cliquant sur son <b>numéro</b> (1 à 10).</li>
-   <li>Pendant l'écoute, cliquez sur le <b>rond</b> de chaque indicateur réalisé. Un second clic le décoche.</li>
-   <li>Si le QR n'est pas appliqué ou la synthèse pas faite, cochez le <b>malus</b> : -10 et -5 points sur la note.</li>
-   <li>La note se calcule seule : cases cochées sur 16, moins les malus.</li>
-   <li>À la fin, <b>Imprimer</b> ou <b>Enregistrer en PDF</b>, puis <b>Nouvelle grille</b> pour laisser une feuille vierge.</li>
-  </ol>
-  <p>Les cases restent tant que l'onglet est ouvert. En le fermant, tout s'efface : pensez à enregistrer avant.</p>
- </div>
-</details>
 
 <div class="pr"><h1>AUTO<span>DIAG</span></h1><div>Conseiller : <b id="pName"></b><br>Date : <b id="pDate"></b> · Appels écoutés : <b id="pNb"></b> · Note moyenne : <b id="pAvg"></b></div></div>
 <div class="main">
@@ -195,6 +180,20 @@ tr.note td{border-bottom:0;height:46px}
    </div>
    <div class="acts"><button id="clr">Vider l'appel</button><button id="rst">Nouvelle grille</button><button class="pri" id="prt">Imprimer</button><button class="pri" id="pdf">Enregistrer en PDF</button></div>
    <p id="msg" aria-live="polite"></p>
+   <details class="guide" id="guide">
+ <summary>Mode d'emploi</summary>
+ <div class="gbody">
+  <ol>
+   <li>Écrivez votre nom dans <b>Conseiller</b>, en haut.</li>
+   <li>Choisissez l'appel en cliquant sur son <b>numéro</b> (1 à 10).</li>
+   <li>Pendant l'écoute, cliquez sur le <b>rond</b> de chaque indicateur réalisé. Un second clic le décoche.</li>
+   <li>Si le QR n'est pas appliqué ou la synthèse pas faite, cochez le <b>malus</b> : -10 et -5 points sur la note.</li>
+   <li>La note se calcule seule : cases cochées sur 16, moins les malus.</li>
+   <li>À la fin, <b>Imprimer</b> ou <b>Enregistrer en PDF</b>, puis <b>Nouvelle grille</b> pour laisser une feuille vierge.</li>
+  </ol>
+  <p>Les cases restent tant que l'onglet est ouvert. En le fermant, tout s'efface : pensez à enregistrer avant.</p>
+ </div>
+</details>
   </div>
  </aside>
 </div>
