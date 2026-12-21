@@ -70,14 +70,15 @@ tr.tot td{height:40px;font-size:14px;color:var(--mut)}
 tr.tot td.lab{color:var(--ink);font-weight:700;border-bottom:1px solid var(--line)}
 tr.tot td.c{font-family:"Barlow Condensed",sans-serif;font-size:19px;color:var(--ink);font-weight:700}
 tr.note td{border-bottom:0;height:46px}
-thead tr.eu th{height:44px;padding:0 2px;border-bottom:1px solid var(--line);background:#fbf7ee}
+thead tr.eu th{height:56px;padding:0 2px;border-bottom:1px solid var(--line);background:#fbf7ee}
 thead tr.eu th.lab{color:var(--ink);font-weight:700;padding-left:18px}
-.eui{width:100%;max-width:56px;box-sizing:border-box;border:1.5px solid #e2d6b8;border-radius:8px;background:#fff;text-align:center;font:600 11.5px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.02em;padding:7px 1px;font-variant-numeric:tabular-nums}
+.eui{display:block;margin:0 auto;width:100%;max-width:58px;height:46px;box-sizing:border-box;border:1.5px solid #e2d6b8;border-radius:8px;background:#fff;text-align:center;font:700 15px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;padding:4px 1px;resize:none;overflow:hidden;word-break:break-all;font-variant-numeric:tabular-nums;color:var(--ink)}
 .eui:focus{outline:none;border-color:var(--ink)}
 thead tr.eu th.cur .eui{border-color:var(--ink)}
 .fld{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut);margin-top:12px}
 .fld input,.fld textarea{font-family:inherit;font-size:15px;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;width:100%;box-sizing:border-box}
 .fld textarea{min-height:84px;resize:vertical;line-height:1.4;font-size:14px}
+#euS{font-size:20px;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .fld input:focus,.fld textarea:focus{outline:none;border-color:var(--ink)}
 .cm-dot{display:block;width:6px;height:6px;border-radius:50%;background:var(--bar);margin:2px auto 0}
 .prcm{display:none}
@@ -120,12 +121,12 @@ body.view #recap,body.one #recap{display:block}
  body.one #recap,body.view #recap{display:block}
  .rc{box-shadow:none;border-radius:0;padding:0;max-width:none}
  .rc-acts,#rcMsg{display:none!important}
- .rc-top h1{font-size:22px}.rc-top{padding-bottom:6px}
- .rc-info{margin:8px 0;gap:4px 14px}.rc-info b{font-size:13px}
- .rc-score{padding:8px 14px;margin-bottom:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rc-score .num{font-size:30px}.rc-score span{font-size:11px;line-height:1.3}
- .rc-sec{margin-top:5px;break-inside:avoid}.rc-sec h3{padding:3px 8px;font-size:11px}
- .rc-row{padding:2.5px 8px;font-size:11px;gap:8px}.rc-row i{width:14px;height:14px;font-size:9px;border-width:1.5px}.rc-row em{font-size:10px}
- .rc-cm{margin-top:8px;padding:8px 12px;font-size:11.5px;break-inside:avoid}.rc-foot{margin-top:8px;font-size:10px}
+ .rc-top h1{font-size:28px}.rc-top p{font-size:14px}.rc-top{padding-bottom:7px}
+ .rc-info{margin:10px 0;gap:4px 14px}.rc-info div{font-size:12.5px}.rc-info b{font-size:16px}
+ .rc-score{padding:10px 16px;margin-bottom:8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rc-score .num{font-size:40px}.rc-score span{font-size:13px;line-height:1.35}
+ .rc-sec{margin-top:6px;break-inside:avoid}.rc-sec h3{padding:5px 9px;font-size:14px}
+ .rc-row{padding:4px 9px;font-size:14.5px;gap:9px}.rc-row i{width:18px;height:18px;font-size:10px;border-width:1.5px}.rc-row em{font-size:12.5px}
+ .rc-cm{margin-top:12px;padding:12px 14px;font-size:15px;break-inside:avoid}.rc-cm b{font-size:12px}.rc-foot{margin-top:8px;font-size:11px}
 }
 
 .pill{display:inline-block;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:15px;padding:3px 6px;border-radius:7px;min-width:44px}
@@ -213,7 +214,7 @@ body.view #recap,body.one #recap{display:block}
  .dot{width:17px;height:17px;border-width:1.5px;font-size:9px;transform:none!important;box-shadow:none!important}
  tr.tot td{height:20px;font-size:11px}tr.tot td.c{font-size:13px}tr.note td{height:24px}
  .pill{font-size:11px;padding:1px 4px;min-width:0}
- .eui{border:0;width:100%;font-size:10px;padding:0;background:none}thead tr.eu th{height:20px;background:none}
+ .eui{border:0;width:100%;max-width:none;height:auto;font-size:13px;font-weight:700;padding:0;background:none}thead tr.eu th{height:26px;background:none}
  .prcm{display:block;margin-top:8px;font-size:11px;line-height:1.45}.prcm h3{margin:0 0 3px;font-size:12px}.prcm p{margin:0 0 3px}
  .foot{margin-top:6px;font-size:10px}
 }
@@ -313,7 +314,7 @@ let focusRC=null;
 
 function draw(){
  const cur=S.cur,K=[...Array(N).keys()],cc=k=>k===cur?"cur":"";
- let h=`<thead><tr class="eu"><th class="lab">N° Eurêka</th>${K.map(k=>`<th class="c ${cc(k)}"><input class="eui" data-eu="${k}" value="${esc(S.calls[k].eu)}" inputmode="numeric" autocomplete="off" aria-label="Numéro Eurêka, appel ${k+1}" title="${esc(S.calls[k].eu)||"N° Eurêka"}"></th>`).join("")}</tr><tr><th class="lab">Appel n°</th>${K.map(k=>`<th class="c ${cc(k)}"><button data-sel="${k}" title="Afficher l'appel ${k+1}">${k+1}<small>${used(k)?Math.round(score(k))+"%":"·"}</small>${S.calls[k].cm?'<i class="cm-dot" title="Commentaire"></i>':""}</button></th>`).join("")}</tr></thead><tbody>`;
+ let h=`<thead><tr class="eu"><th class="lab">N° Eurêka</th>${K.map(k=>`<th class="c ${cc(k)}"><textarea class="eui" rows="2" data-eu="${k}" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Numéro Eurêka, appel ${k+1}" title="${esc(S.calls[k].eu)||"N° Eurêka"}">${esc(S.calls[k].eu)}</textarea></th>`).join("")}</tr><tr><th class="lab">Appel n°</th>${K.map(k=>`<th class="c ${cc(k)}"><button data-sel="${k}" title="Afficher l'appel ${k+1}">${k+1}<small>${used(k)?Math.round(score(k))+"%":"·"}</small>${S.calls[k].cm?'<i class="cm-dot" title="Commentaire"></i>':""}</button></th>`).join("")}</tr></thead><tbody>`;
  let r=0;
  SECS.forEach((s,si)=>{
   const done=S.calls[cur].c.slice(s.o,s.o+s.i.length).filter(Boolean).length;
@@ -353,6 +354,8 @@ document.addEventListener("click",e=>{
  const sel=e.target.closest("[data-sel]");if(sel){S.cur=+sel.dataset.sel;draw();return}
  const d=e.target.closest(".dot");if(d){toggle(d);return}
 });
+function fitEu(t){let f=15;t.style.fontSize=f+"px";while(t.scrollHeight>t.clientHeight+1&&f>10){f-=.5;t.style.fontSize=f+"px"}}
+const fitAll=()=>document.querySelectorAll(".eui").forEach(fitEu);
 $("tbl").addEventListener("keydown",e=>{
  const d=e.target.closest(".dot");if(!d)return;
  const mv={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(!mv)return;
@@ -362,8 +365,9 @@ $("tbl").addEventListener("keydown",e=>{
 });
 $("cons").oninput=e=>{S.cons=e.target.value.trim();draw()};
 $("tbl").addEventListener("input",e=>{const t=e.target;if(!t.dataset||t.dataset.eu===undefined)return;
- const k=+t.dataset.eu;S.calls[k].eu=t.value.trim();t.title=t.value.trim()||"N° Eurêka";if(k===S.cur)$("euS").value=S.calls[k].eu;save()});
+ if(/\s/.test(t.value))t.value=t.value.replace(/\s+/g,"");fitEu(t);const k=+t.dataset.eu;S.calls[k].eu=t.value.trim();t.title=t.value.trim()||"N° Eurêka";if(k===S.cur)$("euS").value=S.calls[k].eu;save()});
 $("tbl").addEventListener("focusin",e=>{const t=e.target;if(t.dataset&&t.dataset.eu!==undefined&&+t.dataset.eu!==S.cur){S.cur=+t.dataset.eu;const pos=t.selectionStart;draw();const n=document.querySelector(`.eui[data-eu="${S.cur}"]`);if(n){n.focus({preventScroll:true});try{n.setSelectionRange(pos,pos)}catch(_){}}}});
+$("tbl").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("eui")){e.preventDefault();e.target.blur()}});
 $("euS").oninput=e=>{S.calls[S.cur].eu=e.target.value.trim();const g=document.querySelector(`.eui[data-eu="${S.cur}"]`);if(g)g.value=S.calls[S.cur].eu;save()};
 $("cmS").oninput=e=>{const k=S.cur;S.calls[k].cm=e.target.value;save();
  const btn=document.querySelector(`thead button[data-sel="${k}"]`);if(btn){const d=btn.querySelector(".cm-dot");if(S.calls[k].cm&&!d)btn.insertAdjacentHTML("beforeend",'<i class="cm-dot" title="Commentaire"></i>');if(!S.calls[k].cm&&d)d.remove()}};
@@ -405,7 +409,7 @@ function makePDF(){
  let y=22;const cx=k=>X0+LW+CW*k+CW/2;
  doc.setFillColor(251,247,238);doc.rect(X0,y,W,6.4,"F");
  doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(...INK);doc.text("N° Eurêka",X0+3,y+4.3);
- doc.setFont("helvetica","normal");for(let k=0;k<N;k++){const e=S.calls[k].eu;if(!e)continue;let fs=8;doc.setFontSize(fs);while(doc.getTextWidth(e)>CW-1.5&&fs>5){fs-=.5;doc.setFontSize(fs)}doc.text(e,cx(k),y+4.3,{align:"center"})}
+ doc.setFont("helvetica","normal");for(let k=0;k<N;k++){const e=S.calls[k].eu;if(!e)continue;doc.setFont("helvetica","bold");let fs=10.5;doc.setFontSize(fs);while(doc.getTextWidth(e)>CW-1.5&&fs>6){fs-=.5;doc.setFontSize(fs)}doc.text(e,cx(k),y+4.3,{align:"center"})}
  doc.setDrawColor(...LINE);doc.setLineWidth(.2);doc.line(X0,y+6.4,X0+W,y+6.4);y+=6.4;
  doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(...MUT);doc.text("Appel n°",X0+3,y+4.6);
  doc.setFont("helvetica","bold");doc.setTextColor(...INK);for(let k=0;k<N;k++)doc.text(String(k+1),cx(k),y+4.6,{align:"center"});
@@ -436,11 +440,11 @@ function makePDF(){
  const cms=S.calls.map((c,k)=>[k,c]).filter(([,c])=>c.cm.trim());
  if(cms.length){y+=3;
   const head=()=>{doc.setFont("helvetica","bold");doc.setFontSize(10);doc.setTextColor(...INK);doc.text("Commentaires",X0,y+3);y+=6};
-  doc.setFontSize(8.5);const need=6+cms.reduce((t,[k,c])=>t+doc.splitTextToSize(c.cm.trim(),W-45).length*4.4+1.2,0);
+  doc.setFontSize(8.5);const need=6+cms.reduce((t,[k,c])=>t+doc.splitTextToSize(c.cm.trim(),W-55).length*5+1.2,0);
   if(y+need>201){foot();doc.addPage();y=14}head();
-  cms.forEach(([k,c])=>{const lab=`Appel n°${k+1}${c.eu?" (Eurêka "+c.eu+")":""} : `;doc.setFontSize(8.5);doc.setFont("helvetica","bold");const lw=doc.getTextWidth(lab);
+  cms.forEach(([k,c])=>{const lab=`Appel n°${k+1}${c.eu?" (Eurêka "+c.eu+")":""} : `;doc.setFontSize(10);doc.setFont("helvetica","bold");const lw=doc.getTextWidth(lab);
    doc.setFont("helvetica","normal");const lines=doc.splitTextToSize(c.cm.trim(),W-lw);
-   lines.forEach((ln,i)=>{if(y>200){foot();doc.addPage();y=14}if(i===0){doc.setFont("helvetica","bold");doc.setTextColor(...INK);doc.text(lab,X0,y+3);doc.setFont("helvetica","normal")}doc.setTextColor(57,66,79);doc.text(ln,X0+lw,y+3);y+=4.4});y+=1.2})}
+   lines.forEach((ln,i)=>{if(y>200){foot();doc.addPage();y=14}if(i===0){doc.setFont("helvetica","bold");doc.setTextColor(...INK);doc.text(lab,X0,y+3);doc.setFont("helvetica","normal")}doc.setTextColor(57,66,79);doc.text(ln,X0+lw,y+3);y+=5});y+=1.2})}
  foot();
  return {doc,name:"Autodiag"+(S.cons?" - "+S.cons:"")+" - "+ds.replace(/\//g,"-")+".pdf"};
 }
@@ -479,31 +483,32 @@ function recapHTML(r){
 const fname=r=>"Autodiag"+(r.cons?" - "+r.cons:"")+" - Appel "+r.n+(r.eu?" - Eureka "+r.eu:"")+" - "+r.d.replace(/\//g,"-");
 function pdfOne(r){
  const J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null;
- const doc=new J({unit:"mm",format:"a4"}),X=16,W=178,INK=[20,32,47],BAR=[196,70,43],MUT=[107,115,128],LINE=[225,228,233];let y=20;
- doc.setFont("helvetica","bold");doc.setFontSize(22);doc.setTextColor(...INK);doc.text("AUTO",X,y);const aw=doc.getTextWidth("AUTO");doc.setTextColor(...BAR);doc.text("DIAG",X+aw,y);
- doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(...MUT);doc.text("Fiche d'écoute · Appel n°"+r.n,X+W,y,{align:"right"});
- doc.setDrawColor(...BAR);doc.setLineWidth(.6);doc.line(X,y+3,X+W,y+3);y+=11;
+ const doc=new J({unit:"mm",format:"a4"}),X=14,W=182,INK=[20,32,47],BAR=[196,70,43],MUT=[107,115,128],LINE=[225,228,233];let y=19;
+ doc.setFont("helvetica","bold");doc.setFontSize(26);doc.setTextColor(...INK);doc.text("AUTO",X,y);const aw=doc.getTextWidth("AUTO");doc.setTextColor(...BAR);doc.text("DIAG",X+aw,y);
+ doc.setFont("helvetica","normal");doc.setFontSize(12);doc.setTextColor(...MUT);doc.text("Fiche d'écoute · Appel n°"+r.n,X+W,y,{align:"right"});
+ doc.setDrawColor(...BAR);doc.setLineWidth(.7);doc.line(X,y+3.5,X+W,y+3.5);y+=12;
  const info=[["Conseiller",r.cons||"Non renseigné"],["N° Eurêka",r.eu||"Non renseigné"],["Date de l'écoute",r.d],["Indicateurs réalisés",r.c.filter(Boolean).length+" / 16"]];
- info.forEach(([l,v],i)=>{const x=X+i*(W/4);doc.setFontSize(8.5);doc.setTextColor(...MUT);doc.setFont("helvetica","normal");doc.text(l,x,y);doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(...INK);doc.text(doc.splitTextToSize(v,W/4-3)[0],x,y+5.5)});
- y+=11;const v=rScore(r);
- doc.setFillColor(...BAR);doc.roundedRect(X,y,W,20,3,3,"F");doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(26);doc.text(fr(v),X+6,y+13.5);
- doc.setFont("helvetica","normal");doc.setFontSize(9.5);const sub=["Note de l'appel",fr(r.c.filter(Boolean).length/16*100)+" sur 16 indicateurs"];if(r.m[0])sub.push("Malus QR non appliqué : -10");if(r.m[1])sub.push("Malus synthèse non réalisée : -5");
- sub.forEach((t,i)=>doc.text(t,X+70,y+5.5+i*4.2));y+=26;
+ info.forEach(([l,v],i)=>{const x=X+i*(W/4);doc.setFontSize(10);doc.setTextColor(...MUT);doc.setFont("helvetica","normal");doc.text(l,x,y);doc.setFont("helvetica","bold");let f=i===1?15:13.5;doc.setFontSize(f);while(doc.getTextWidth(v)>W/4-3&&f>9){f-=.5;doc.setFontSize(f)}doc.setTextColor(...INK);doc.text(doc.splitTextToSize(v,W/4-3)[0],x,y+6.8)});
+ y+=12;const v=rScore(r);
+ doc.setFillColor(...BAR);doc.roundedRect(X,y,W,24,3,3,"F");doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(34);doc.text(fr(v),X+7,y+16.5);
+ doc.setFont("helvetica","normal");doc.setFontSize(11.5);const sub=["Note de l'appel",fr(r.c.filter(Boolean).length/16*100)+" sur 16 indicateurs"];if(r.m[0])sub.push("Malus QR non appliqué : -10");if(r.m[1])sub.push("Malus synthèse non réalisée : -5");
+ const sy=y+12-(sub.length-1)*2.6+1.5;sub.forEach((t,i)=>doc.text(t,X+82,sy+i*5.2));y+=29;
  const SB={acc:["#1f5fae","#ffffff"],sol:["#fbe3cc","#14202f"],reb:["#f7dceb","#14202f"],con:["#3a92dc","#ffffff"],rem:["#d6efe1","#14202f"]};
- const head=(t,bg,fg,right)=>{doc.setFillColor(...bg);doc.rect(X,y,W,6,"F");doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(...fg);doc.text(t,X+3,y+4.2);if(right)doc.text(right,X+W-3,y+4.2,{align:"right"});y+=6};
- const row=(t,ok,col,lab,labCol)=>{const c=col;if(ok){doc.setFillColor(...c);doc.circle(X+5,y+3,1.9,"F");doc.setDrawColor(255,255,255);doc.setLineWidth(.4);doc.line(X+4.1,y+3.05,X+4.75,y+3.7);doc.line(X+4.75,y+3.7,X+6,y+2.3)}else{doc.setDrawColor(...c);doc.setLineWidth(.35);doc.setFillColor(...MIX(c,.1));doc.circle(X+5,y+3,1.9,"FD")}
-  doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(...INK);doc.text(t,X+10,y+4.1);doc.setFont("helvetica",ok?"bold":"normal");doc.setFontSize(8.5);doc.setTextColor(...labCol);doc.text(lab,X+W-3,y+4.1,{align:"right"});
-  doc.setDrawColor(...LINE);doc.setLineWidth(.2);doc.line(X,y+6,X+W,y+6);y+=6};
+ const HH=7.4,RH=7;
+ const head=(t,bg,fg,right)=>{doc.setFillColor(...bg);doc.rect(X,y,W,HH,"F");doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(...fg);doc.text(t,X+3,y+5.1);if(right)doc.text(right,X+W-3,y+5.1,{align:"right"});y+=HH};
+ const row=(t,ok,col,lab,labCol)=>{const c=col,cx=X+5.5,cy=y+RH/2;if(ok){doc.setFillColor(...c);doc.circle(cx,cy,2.4,"F");doc.setDrawColor(255,255,255);doc.setLineWidth(.5);doc.line(cx-1.15,cy+.05,cx-.3,cy+.9);doc.line(cx-.3,cy+.9,cx+1.25,cy-.9)}else{doc.setDrawColor(...c);doc.setLineWidth(.4);doc.setFillColor(...MIX(c,.1));doc.circle(cx,cy,2.4,"FD")}
+  doc.setFont("helvetica","normal");doc.setFontSize(11.5);doc.setTextColor(...INK);doc.text(t,X+11,y+4.9);doc.setFont("helvetica",ok?"bold":"normal");doc.setFontSize(10.5);doc.setTextColor(...labCol);doc.text(lab,X+W-3,y+4.9,{align:"right"});
+  doc.setDrawColor(...LINE);doc.setLineWidth(.2);doc.line(X,y+RH,X+W,y+RH);y+=RH};
  SECS.forEach(s=>{const done=r.c.slice(s.o,s.o+s.i.length).filter(Boolean).length;head(s.t,HEX(SB[s.k][0]),HEX(SB[s.k][1]),done+"/"+s.i.length);
-  s.i.forEach((t,j)=>{const ok=r.c[s.o+j];row((s.o+j+1)+". "+t,ok,HEX(s.col),ok?"Réalisé":"Non réalisé",ok?[29,107,67]:MUT)});y+=1.5});
+  s.i.forEach((t,j)=>{const ok=r.c[s.o+j];row((s.o+j+1)+". "+t,ok,HEX(s.col),ok?"Réalisé":"Non réalisé",ok?[29,107,67]:MUT)});y+=1.2});
  head("MALUS",[212,42,60],[255,255,255]);MAL.forEach(([t,p],m)=>row(t,r.m[m],[212,42,60],r.m[m]?"-"+p+" points":"Non",r.m[m]?[212,42,60]:MUT));
- y+=5;doc.setFont("helvetica","normal");doc.setFontSize(9.5);const lines=doc.splitTextToSize(r.cm||"Aucun commentaire.",W-8);
- let i=0;const boxStart=()=>{const n=Math.min(lines.length-i,Math.floor((280-y-12)/4.6));return n};
- doc.setFillColor(251,247,238);let n=boxStart();if(n<1){doc.addPage();y=18;n=boxStart()}
- doc.roundedRect(X,y,W,10+n*4.6,2,2,"F");doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(...INK);doc.text("COMMENTAIRE",X+4,y+6);
- doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(57,66,79);let yy=y+11;for(let q=0;q<n;q++,i++){doc.text(lines[i],X+4,yy);yy+=4.6}y=yy+2;
- while(i<lines.length){doc.addPage();y=18;n=boxStart();doc.setFillColor(251,247,238);doc.roundedRect(X,y,W,6+n*4.6,2,2,"F");yy=y+7;doc.setTextColor(57,66,79);for(let q=0;q<n;q++,i++){doc.text(lines[i],X+4,yy);yy+=4.6}}
- const pc=doc.getNumberOfPages();for(let pg=1;pg<=pc;pg++){doc.setPage(pg);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(196,38,43);doc.text("C2 - Restreint",105,290,{align:"center"})}
+ const LH=5.4;y+=4;doc.setFont("helvetica","normal");doc.setFontSize(11.5);const lines=doc.splitTextToSize(r.cm||"Aucun commentaire.",W-10);
+ let i=0;const room=top=>Math.min(lines.length-i,Math.floor((283-y-top)/LH));
+ doc.setFillColor(251,247,238);let n=room(12);if(n<1){doc.addPage();y=18;n=room(12)}
+ doc.roundedRect(X,y,W,12+n*LH,2,2,"F");doc.setFont("helvetica","bold");doc.setFontSize(10);doc.setTextColor(...INK);doc.text("COMMENTAIRE",X+5,y+6.5);
+ doc.setFont("helvetica","normal");doc.setFontSize(11.5);doc.setTextColor(57,66,79);let yy=y+12.5;for(let q=0;q<n;q++,i++){doc.text(lines[i],X+5,yy);yy+=LH}y=yy+2;
+ while(i<lines.length){doc.addPage();y=18;n=room(8);doc.setFillColor(251,247,238);doc.roundedRect(X,y,W,8+n*LH,2,2,"F");yy=y+7.5;doc.setFont("helvetica","normal");doc.setFontSize(11.5);doc.setTextColor(57,66,79);for(let q=0;q<n;q++,i++){doc.text(lines[i],X+5,yy);yy+=LH}}
+ const pc=doc.getNumberOfPages();for(let pg=1;pg<=pc;pg++){doc.setPage(pg);doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(196,38,43);doc.text("C2 - Restreint",105,291,{align:"center"})}
  return{doc,name:fname(r)+".pdf"};
 }
 let pStyle=null;
@@ -540,6 +545,7 @@ function route(){
  document.title=fname(r);bindView(r);scrollTo(0,0);
 }
 addEventListener("hashchange",route);route();
+const _draw=draw;draw=function(){_draw();fitAll()};fitAll();if(document.fonts)document.fonts.ready.then(fitAll);
 draw();
 const hdr=document.querySelector("header"),setH=()=>document.documentElement.style.setProperty("--hh",hdr.offsetHeight+"px");setH();try{new ResizeObserver(setH).observe(hdr)}catch(e){addEventListener("resize",setH)}
 }
