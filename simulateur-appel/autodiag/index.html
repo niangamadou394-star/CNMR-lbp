@@ -18,7 +18,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 Carlito,Calibri,"Segoe UI",Arial,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 40px}
 .num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
 button,input{font:inherit;color:inherit}
-.wrap{max-width:1320px;margin:0 auto}
+.wrap{max-width:1640px;margin:0 auto}
 header{position:sticky;top:0;z-index:6;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax -12px);display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 28px;margin:-22px 0 18px;padding:calc(14px + env(safe-area-inset-top,0px)) 0 12px;border-bottom:1px solid #e3e6ea}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 header h1{margin:0;font-size:34px;letter-spacing:.04em;font-weight:700}
@@ -26,7 +26,14 @@ header h1 span{color:var(--bar)}
 header p{margin:2px 0 0;color:var(--mut);font-size:14px}
 .cons{margin-left:auto;display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mut)}
 .cons input{font-size:16px;border:0;background:var(--card);border-radius:10px;padding:10px 12px;width:240px;max-width:100%;box-shadow:0 1px 2px rgba(20,32,47,.08)}
-.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+.main{display:grid;grid-template-columns:270px minmax(0,1fr) 320px;grid-template-areas:"left grid side";gap:20px;align-items:start}
+.gridcard{grid-area:grid}.side{grid-area:side}
+.left{grid-area:left;position:sticky;top:calc(var(--hh,90px) + 14px);align-self:start;display:flex;flex-direction:column;gap:16px;max-height:calc(100vh - var(--hh,90px) - 28px);overflow:auto}
+.lcard{padding:18px 18px 18px}.lcard .who{font-size:13px;color:var(--mut)}.lcard h2{margin:2px 0 0;font-size:20px}
+.lcard .fld textarea{min-height:150px}
+.left .guide{border-top:0}.left .guide[open]{padding-bottom:2px}
+@media (max-width:1560px){.main{grid-template-columns:240px minmax(0,1fr) 290px;gap:16px}.lcard .fld textarea{min-height:120px}.main td.lab{white-space:normal;padding-block:6px;height:auto;min-height:46px;font-size:14px;line-height:1.3}.main table{min-width:680px}.main td.c{width:46px}.score,.acts{padding-left:16px;padding-right:16px}}
+@media (max-width:1180px){.main{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"grid left" "grid side";grid-template-rows:auto 1fr}.left,.side{position:static;max-height:none}.lcard .fld textarea{min-height:110px}}
 .card{background:var(--card);border-radius:16px;box-shadow:0 1px 2px rgba(20,32,47,.06),0 8px 24px rgba(20,32,47,.05)}
 .gridcard{overflow:hidden}
 .scroll{overflow-x:auto}
@@ -163,7 +170,7 @@ body.view #recap,body.one #recap{display:block}
 .calls button{flex:0 0 auto;border:0;border-radius:10px;background:var(--bg);min-height:44px;padding:4px 12px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .calls button small{font-weight:400;font-size:11px;color:var(--mut)}
 .calls button[aria-pressed=true]{background:var(--ink);color:#fff}.calls button[aria-pressed=true] small{color:#cfd5dd}
-@media (max-width:980px){.main{grid-template-columns:1fr}.side{position:static;max-height:none}
+@media (max-width:980px){.main{grid-template-columns:1fr;grid-template-areas:"grid" "left" "side";grid-template-rows:auto}.side{position:static;max-height:none}
  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bar);color:#fff;align-items:center;justify-content:space-between;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));font-weight:700}
  .mbar .num{font-size:30px}
  body{padding-bottom:90px}}
@@ -183,7 +190,7 @@ body.view #recap,body.one #recap{display:block}
 @media print{
  @page{size:A4 landscape;margin:9mm}
  body{background:#fff;padding:0;font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- header,.side,.mbar,.calls{display:none!important}
+ header,.side,.left,.mbar,.calls{display:none!important}
  .wrap{max-width:none}
  .pr{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid var(--bar)}
  .pr h1{margin:0;font-size:22px;letter-spacing:.04em}.pr h1 span{color:var(--bar)}
@@ -228,14 +235,39 @@ body.view #recap,body.one #recap{display:block}
   <div class="scroll"><table id="tbl"></table></div>
  </div>
 
+ <aside class="left">
+  <div class="card lcard">
+   <div class="who">Appel en cours</div>
+   <h2 id="lTitle">Appel n°1</h2>
+   <label class="fld">N° Eurêka de l'appel<input id="euS" inputmode="numeric" autocomplete="off" placeholder="Numéro Eurêka"></label>
+   <label class="fld">Commentaire<textarea id="cmS" placeholder="Remarques sur cet appel (facultatif)"></textarea></label>
+  </div>
+  <div class="card">
+   <details class="guide" id="guide">
+ <summary>Mode d'emploi</summary>
+ <div class="gbody">
+  <ol>
+   <li>Écrivez votre nom dans <b>Conseiller</b>, en haut.</li>
+   <li>Choisissez l'appel en cliquant sur son <b>numéro</b> (1 à 10), puis notez son <b>N° Eurêka</b> dans la case au-dessus.</li>
+   <li>Pendant l'écoute, cliquez sur le <b>rond</b> de chaque indicateur réalisé. Un second clic le décoche.</li>
+   <li>Si le QR n'est pas appliqué ou la synthèse pas faite, cochez le <b>malus</b> : -10 et -5 points sur la note.</li>
+   <li>Si besoin, ajoutez un <b>commentaire</b> pour l'appel dans le cadre <b>Appel en cours</b>.</li>
+   <li>La note se calcule seule : cases cochées sur 16, moins les malus.</li>
+   <li>Pour un seul appel : <b>Imprimer l'appel</b> ou <b>PDF de l'appel</b> donnent une fiche complète (score, détail, malus, commentaire). <b>Copier le lien</b> crée un lien vers cette fiche, à coller dans Excel par exemple.</li>
+   <li>Pour toute la grille : <b>Imprimer</b> ou <b>Enregistrer en PDF</b>, puis <b>Nouvelle grille</b> pour laisser une feuille vierge.</li>
+  </ol>
+  <p>Les cases restent tant que l'onglet est ouvert. En le fermant, tout s'efface : pensez à enregistrer avant.</p>
+ </div>
+</details>
+  </div>
+ </aside>
+
  <aside class="side">
   <div class="card">
    <div class="score">
     <div class="who" id="who"></div>
     <h2 id="title">Appel n°1</h2>
-    <label class="fld">N° Eurêka de l'appel<input id="euS" inputmode="numeric" autocomplete="off" placeholder="Numéro Eurêka"></label>
-    <label class="fld">Commentaire<textarea id="cmS" placeholder="Remarques sur cet appel (facultatif)"></textarea></label>
-    <div class="big" style="margin-top:14px"><b class="num" id="pct">0,00%</b><small>Note de l'appel</small></div>
+    <div class="big"><b class="num" id="pct">0,00%</b><small>Note de l'appel</small></div>
     <div class="segs" id="segs" aria-hidden="true"></div>
     <div class="line"><span>Nombre de cases cochées (AUTODIAG)</span><b id="cnt">0</b></div>
     <div class="line"><span>Note sur 16 indicateurs</span><b id="raw">0,00%</b></div>
@@ -246,22 +278,6 @@ body.view #recap,body.one #recap{display:block}
     <h4>Cet appel uniquement</h4><button class="one" id="prt1">Imprimer l'appel</button><button class="one" id="pdf1">PDF de l'appel</button><button class="one" id="lnk1">Copier le lien</button></div>
    <div class="lnk" id="lnkBox"><input id="lnkIn" readonly aria-label="Lien de l'appel"><p id="lnkMsg"></p></div>
    <p id="msg" aria-live="polite"></p>
-   <details class="guide" id="guide">
- <summary>Mode d'emploi</summary>
- <div class="gbody">
-  <ol>
-   <li>Écrivez votre nom dans <b>Conseiller</b>, en haut.</li>
-   <li>Choisissez l'appel en cliquant sur son <b>numéro</b> (1 à 10), puis notez son <b>N° Eurêka</b> dans la case au-dessus.</li>
-   <li>Pendant l'écoute, cliquez sur le <b>rond</b> de chaque indicateur réalisé. Un second clic le décoche.</li>
-   <li>Si le QR n'est pas appliqué ou la synthèse pas faite, cochez le <b>malus</b> : -10 et -5 points sur la note.</li>
-   <li>Si besoin, ajoutez un <b>commentaire</b> pour l'appel dans le panneau de droite.</li>
-   <li>La note se calcule seule : cases cochées sur 16, moins les malus.</li>
-   <li>Pour un seul appel : <b>Imprimer l'appel</b> ou <b>PDF de l'appel</b> donnent une fiche complète (score, détail, malus, commentaire). <b>Copier le lien</b> crée un lien vers cette fiche, à coller dans Excel par exemple.</li>
-   <li>Pour toute la grille : <b>Imprimer</b> ou <b>Enregistrer en PDF</b>, puis <b>Nouvelle grille</b> pour laisser une feuille vierge.</li>
-  </ol>
-  <p>Les cases restent tant que l'onglet est ouvert. En le fermant, tout s'efface : pensez à enregistrer avant.</p>
- </div>
-</details>
   </div>
  </aside>
 </div>
@@ -314,7 +330,7 @@ function draw(){
  $("calls").innerHTML=K.map(k=>`<button data-sel="${k}" aria-pressed="${k===cur}">Appel ${k+1}<small>${used(k)?fr(score(k)):"vide"}</small></button>`).join("");
  const a=S.calls[cur],sc=score(cur);
  $("who").textContent=S.cons||"Conseiller non renseigné";
- $("title").textContent="Appel n°"+(cur+1);
+ $("title").textContent="Appel n°"+(cur+1);$("lTitle").textContent="Appel n°"+(cur+1);
  $("pct").textContent=fr(sc);$("mPct").textContent=fr(sc);$("mWho").textContent=(S.cons?S.cons+" · ":"")+"Appel n°"+(cur+1);
  $("segs").innerHTML=a.c.map((v,i)=>`<i style="${v?`background:${COL[i]}`:""}" title="${IND[i]}"></i>`).join("");
  $("cnt").textContent=cnt(cur);$("raw").textContent=fr(cnt(cur)/16*100);
