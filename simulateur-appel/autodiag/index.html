@@ -63,6 +63,17 @@ tr.tot td{height:40px;font-size:14px;color:var(--mut)}
 tr.tot td.lab{color:var(--ink);font-weight:700;border-bottom:1px solid var(--line)}
 tr.tot td.c{font-family:"Barlow Condensed",sans-serif;font-size:19px;color:var(--ink);font-weight:700}
 tr.note td{border-bottom:0;height:46px}
+thead tr.eu th{height:44px;padding:0 2px;border-bottom:1px solid var(--line);background:#fbf7ee}
+thead tr.eu th.lab{color:var(--ink);font-weight:700;padding-left:18px}
+.eui{width:100%;max-width:56px;box-sizing:border-box;border:1.5px solid #e2d6b8;border-radius:8px;background:#fff;text-align:center;font:600 11.5px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.02em;padding:7px 1px;font-variant-numeric:tabular-nums}
+.eui:focus{outline:none;border-color:var(--ink)}
+thead tr.eu th.cur .eui{border-color:var(--ink)}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut);margin-top:12px}
+.fld input,.fld textarea{font-family:inherit;font-size:15px;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;width:100%;box-sizing:border-box}
+.fld textarea{min-height:84px;resize:vertical;line-height:1.4;font-size:14px}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--ink)}
+.cm-dot{display:block;width:6px;height:6px;border-radius:50%;background:var(--bar);margin:2px auto 0}
+.prcm{display:none}
 .pill{display:inline-block;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:15px;padding:3px 6px;border-radius:7px;min-width:44px}
 .g{background:#d6efe1;color:#1d6b43}.o{background:#fde3c8;color:#8a4a12}.r{background:#f9d3d6;color:#a3192a}
 .side{position:sticky;top:calc(var(--hh,90px) + 14px);align-self:start;display:flex;flex-direction:column;gap:16px;max-height:calc(100vh - var(--hh,90px) - 28px);overflow:auto}
@@ -148,6 +159,8 @@ tr.note td{border-bottom:0;height:46px}
  .dot{width:17px;height:17px;border-width:1.5px;font-size:9px;transform:none!important;box-shadow:none!important}
  tr.tot td{height:20px;font-size:11px}tr.tot td.c{font-size:13px}tr.note td{height:24px}
  .pill{font-size:11px;padding:1px 4px;min-width:0}
+ .eui{border:0;width:100%;font-size:10px;padding:0;background:none}thead tr.eu th{height:20px;background:none}
+ .prcm{display:block;margin-top:8px;font-size:11px;line-height:1.45}.prcm h3{margin:0 0 3px;font-size:12px}.prcm p{margin:0 0 3px}
  .foot{margin-top:6px;font-size:10px}
 }
 </style>
@@ -172,7 +185,9 @@ tr.note td{border-bottom:0;height:46px}
    <div class="score">
     <div class="who" id="who"></div>
     <h2 id="title">Appel n°1</h2>
-    <div class="big"><b class="num" id="pct">0,00%</b><small>Note de l'appel</small></div>
+    <label class="fld">N° Eurêka de l'appel<input id="euS" inputmode="numeric" autocomplete="off" placeholder="Numéro Eurêka"></label>
+    <label class="fld">Commentaire<textarea id="cmS" placeholder="Remarques sur cet appel (facultatif)"></textarea></label>
+    <div class="big" style="margin-top:14px"><b class="num" id="pct">0,00%</b><small>Note de l'appel</small></div>
     <div class="segs" id="segs" aria-hidden="true"></div>
     <div class="line"><span>Nombre de cases cochées (AUTODIAG)</span><b id="cnt">0</b></div>
     <div class="line"><span>Note sur 16 indicateurs</span><b id="raw">0,00%</b></div>
@@ -186,9 +201,10 @@ tr.note td{border-bottom:0;height:46px}
  <div class="gbody">
   <ol>
    <li>Écrivez votre nom dans <b>Conseiller</b>, en haut.</li>
-   <li>Choisissez l'appel en cliquant sur son <b>numéro</b> (1 à 10).</li>
+   <li>Choisissez l'appel en cliquant sur son <b>numéro</b> (1 à 10), puis notez son <b>N° Eurêka</b> dans la case au-dessus.</li>
    <li>Pendant l'écoute, cliquez sur le <b>rond</b> de chaque indicateur réalisé. Un second clic le décoche.</li>
    <li>Si le QR n'est pas appliqué ou la synthèse pas faite, cochez le <b>malus</b> : -10 et -5 points sur la note.</li>
+   <li>Si besoin, ajoutez un <b>commentaire</b> pour l'appel dans le panneau de droite.</li>
    <li>La note se calcule seule : cases cochées sur 16, moins les malus.</li>
    <li>À la fin, <b>Imprimer</b> ou <b>Enregistrer en PDF</b>, puis <b>Nouvelle grille</b> pour laisser une feuille vierge.</li>
   </ol>
@@ -198,6 +214,7 @@ tr.note td{border-bottom:0;height:46px}
   </div>
  </aside>
 </div>
+<div class="prcm" id="prcm"></div>
 <p class="foot">C2 - Restreint</p>
 </div>
 <div class="mbar"><span id="mWho">Appel n°1</span><b class="num" id="mPct">0,00%</b></div>
@@ -214,11 +231,12 @@ const SECS=[
 let off=0;SECS.forEach(s=>{s.o=off;off+=s.i.length});
 const IND=SECS.flatMap(s=>s.i),COL=SECS.flatMap(s=>s.i.map(()=>s.col));
 const MAL=[["QR non appliqué",10],["Synthèse non réalisée",5]];
-const N=10,blank=()=>({c:Array(16).fill(false),m:[false,false]});
+const N=10,blank=()=>({c:Array(16).fill(false),m:[false,false],eu:"",cm:""});
 const fresh=()=>({cons:"",cur:0,calls:Array.from({length:N},blank)});
 let S=fresh();
-try{const d=JSON.parse(sessionStorage.getItem("autodiag-tab")||"null");if(d&&d.calls&&d.calls.length===N)S=d}catch(e){}
+try{const d=JSON.parse(sessionStorage.getItem("autodiag-tab")||"null");if(d&&d.calls&&d.calls.length===N){d.calls.forEach(a=>{a.eu=a.eu||"";a.cm=a.cm||""});S=d}}catch(e){}
 const save=()=>{try{sessionStorage.setItem("autodiag-tab",JSON.stringify(S))}catch(e){}};
+const esc=v=>String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 const cnt=k=>S.calls[k].c.filter(Boolean).length;
 const used=k=>S.calls[k].c.some(Boolean)||S.calls[k].m.some(Boolean);
 const score=k=>{const a=S.calls[k];return Math.max(0,cnt(k)/16*100-(a.m[0]?10:0)-(a.m[1]?5:0))};
@@ -228,7 +246,7 @@ let focusRC=null;
 
 function draw(){
  const cur=S.cur,K=[...Array(N).keys()],cc=k=>k===cur?"cur":"";
- let h=`<thead><tr><th class="lab">Appel n°</th>${K.map(k=>`<th class="c ${cc(k)}"><button data-sel="${k}" title="Afficher l'appel ${k+1}">${k+1}<small>${used(k)?Math.round(score(k))+"%":"·"}</small></button></th>`).join("")}</tr></thead><tbody>`;
+ let h=`<thead><tr class="eu"><th class="lab">N° Eurêka</th>${K.map(k=>`<th class="c ${cc(k)}"><input class="eui" data-eu="${k}" value="${esc(S.calls[k].eu)}" inputmode="numeric" autocomplete="off" aria-label="Numéro Eurêka, appel ${k+1}" title="${esc(S.calls[k].eu)||"N° Eurêka"}"></th>`).join("")}</tr><tr><th class="lab">Appel n°</th>${K.map(k=>`<th class="c ${cc(k)}"><button data-sel="${k}" title="Afficher l'appel ${k+1}">${k+1}<small>${used(k)?Math.round(score(k))+"%":"·"}</small>${S.calls[k].cm?'<i class="cm-dot" title="Commentaire"></i>':""}</button></th>`).join("")}</tr></thead><tbody>`;
  let r=0;
  SECS.forEach((s,si)=>{
   const done=S.calls[cur].c.slice(s.o,s.o+s.i.length).filter(Boolean).length;
@@ -253,6 +271,9 @@ function draw(){
  const miss=IND.filter((_,i)=>!a.c[i]);
  $("todo").innerHTML=used(cur)&&miss.length?`<h3>À travailler</h3><ul>${miss.slice(0,4).map(t=>`<li>${t}</li>`).join("")}${miss.length>4?`<li>et ${miss.length-4} autre${miss.length>5?"s":""}</li>`:""}</ul>`:"";
  if(document.activeElement!==$("cons"))$("cons").value=S.cons;
+ if(document.activeElement!==$("euS"))$("euS").value=a.eu;
+ if(document.activeElement!==$("cmS"))$("cmS").value=a.cm;
+ $("prcm").innerHTML=S.calls.some(c=>c.cm.trim())?"<h3>Commentaires</h3>"+S.calls.map((c,k)=>c.cm.trim()?`<p><b>Appel n°${k+1}${c.eu?" (Eurêka "+esc(c.eu)+")":""} :</b> ${esc(c.cm.trim())}</p>`:"").join(""):"";
  if(focusRC){const b=document.querySelector(`.dot[data-r="${focusRC[0]}"][data-k="${focusRC[1]}"]`);if(b)b.focus({preventScroll:true});focusRC=null}
  save();
 }
@@ -273,6 +294,12 @@ $("tbl").addEventListener("keydown",e=>{
  if(t&&t.offsetParent){if(mv[1]){S.cur=k;focusRC=[r,k];draw()}else t.focus()}
 });
 $("cons").oninput=e=>{S.cons=e.target.value.trim();draw()};
+$("tbl").addEventListener("input",e=>{const t=e.target;if(!t.dataset||t.dataset.eu===undefined)return;
+ const k=+t.dataset.eu;S.calls[k].eu=t.value.trim();t.title=t.value.trim()||"N° Eurêka";if(k===S.cur)$("euS").value=S.calls[k].eu;save()});
+$("tbl").addEventListener("focusin",e=>{const t=e.target;if(t.dataset&&t.dataset.eu!==undefined&&+t.dataset.eu!==S.cur){S.cur=+t.dataset.eu;const pos=t.selectionStart;draw();const n=document.querySelector(`.eui[data-eu="${S.cur}"]`);if(n){n.focus({preventScroll:true});try{n.setSelectionRange(pos,pos)}catch(_){}}}});
+$("euS").oninput=e=>{S.calls[S.cur].eu=e.target.value.trim();const g=document.querySelector(`.eui[data-eu="${S.cur}"]`);if(g)g.value=S.calls[S.cur].eu;save()};
+$("cmS").oninput=e=>{const k=S.cur;S.calls[k].cm=e.target.value;save();
+ const btn=document.querySelector(`thead button[data-sel="${k}"]`);if(btn){const d=btn.querySelector(".cm-dot");if(S.calls[k].cm&&!d)btn.insertAdjacentHTML("beforeend",'<i class="cm-dot" title="Commentaire"></i>');if(!S.calls[k].cm&&d)d.remove()}};
 function fillPrint(){
  const nb=S.calls.filter((_,k)=>used(k)).length,avg=nb?S.calls.reduce((t,_,k)=>t+(used(k)?score(k):0),0)/nb:0;
  const d=new Date();$("pName").textContent=S.cons||"................................";
@@ -309,18 +336,22 @@ function makePDF(){
  doc.text(`Date : ${ds}   Appels écoutés : ${nb} / 10   Note moyenne : ${nb?fr(avg):"-"}`,X0+W,15.5,{align:"right"});
  doc.setDrawColor(...BAR);doc.setLineWidth(.6);doc.line(X0,19,X0+W,19);
  let y=22;const cx=k=>X0+LW+CW*k+CW/2;
- doc.setFontSize(8.5);doc.setTextColor(...MUT);doc.text("Appel n°",X0+3,y+4.6);
+ doc.setFillColor(251,247,238);doc.rect(X0,y,W,6.4,"F");
+ doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(...INK);doc.text("N° Eurêka",X0+3,y+4.3);
+ doc.setFont("helvetica","normal");for(let k=0;k<N;k++){const e=S.calls[k].eu;if(!e)continue;let fs=8;doc.setFontSize(fs);while(doc.getTextWidth(e)>CW-1.5&&fs>5){fs-=.5;doc.setFontSize(fs)}doc.text(e,cx(k),y+4.3,{align:"center"})}
+ doc.setDrawColor(...LINE);doc.setLineWidth(.2);doc.line(X0,y+6.4,X0+W,y+6.4);y+=6.4;
+ doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(...MUT);doc.text("Appel n°",X0+3,y+4.6);
  doc.setFont("helvetica","bold");doc.setTextColor(...INK);for(let k=0;k<N;k++)doc.text(String(k+1),cx(k),y+4.6,{align:"center"});
  y+=7;
  const check=(x,yy,col)=>{doc.setFillColor(...col);doc.circle(x,yy,2.2,"F");doc.setDrawColor(255,255,255);doc.setLineWidth(.45);doc.line(x-1.05,yy+.05,x-.3,yy+.8);doc.line(x-.3,yy+.8,x+1.1,yy-.75)};
  const empty=(x,yy,col)=>{doc.setFillColor(...MIX(col,.1));doc.setDrawColor(...col);doc.setLineWidth(.35);doc.circle(x,yy,2.2,"FD")};
  const secRow=(label,bg,fg)=>{doc.setFillColor(...bg);doc.rect(X0,y,W,5.6,"F");doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(...fg);doc.text(label,X0+3,y+3.9);y+=5.6};
- const itemRow=(num,label,vals,col,suffix)=>{
-  doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(163,169,179);if(num)doc.text(String(num),X0+3,y+4.1);
-  doc.setTextColor(...INK);doc.text(label,X0+9,y+4.1);
-  if(suffix){doc.setTextColor(212,42,60);doc.setFont("helvetica","bold");doc.text(suffix,X0+9+doc.getTextWidth(label)+1.5,y+4.1)}
-  vals.forEach((on,k)=>on?check(cx(k),y+3,col):empty(cx(k),y+3,col));
-  doc.setDrawColor(...LINE);doc.setLineWidth(.2);doc.line(X0,y+6.1,X0+W,y+6.1);y+=6.1};
+ const RH=5.6;const itemRow=(num,label,vals,col,suffix)=>{
+  doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(163,169,179);if(num)doc.text(String(num),X0+3,y+3.85);
+  doc.setTextColor(...INK);doc.text(label,X0+9,y+3.85);
+  if(suffix){doc.setTextColor(212,42,60);doc.setFont("helvetica","bold");doc.text(suffix,X0+9+doc.getTextWidth(label)+1.5,y+3.85)}
+  vals.forEach((on,k)=>on?check(cx(k),y+2.8,col):empty(cx(k),y+2.8,col));
+  doc.setDrawColor(...LINE);doc.setLineWidth(.2);doc.line(X0,y+RH,X0+W,y+RH);y+=RH};
  const SB={acc:["#1f5fae","#ffffff"],sol:["#fbe3cc","#14202f"],reb:["#f7dceb","#14202f"],con:["#3a92dc","#ffffff"],rem:["#d6efe1","#14202f"]};
  SECS.forEach(s=>{secRow(s.t,HEX(SB[s.k][0]),HEX(SB[s.k][1]));s.i.forEach((t,j)=>itemRow(s.o+j+1,t,S.calls.map(a=>a.c[s.o+j]),HEX(s.col)))});
  secRow("MALUS",[212,42,60],[255,255,255]);
@@ -334,7 +365,16 @@ function makePDF(){
   doc.setFillColor(...c[0]);doc.roundedRect(cx(k)-tw/2,y+1.6,tw,4.6,1,1,"F");doc.setTextColor(...c[1]);doc.text(t,cx(k),y+4.9,{align:"center"})}
  y+=7.5;
  doc.setDrawColor(201,206,214);doc.setLineWidth(.3);doc.rect(X0,22,W,y-22);
- doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(196,38,43);doc.text("C2 - Restreint",X0+W/2,Math.min(y+6,203),{align:"center"});
+ const foot=()=>{doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(196,38,43);doc.text("C2 - Restreint",X0+W/2,205.5,{align:"center"})};
+ const cms=S.calls.map((c,k)=>[k,c]).filter(([,c])=>c.cm.trim());
+ if(cms.length){y+=3;
+  const head=()=>{doc.setFont("helvetica","bold");doc.setFontSize(10);doc.setTextColor(...INK);doc.text("Commentaires",X0,y+3);y+=6};
+  doc.setFontSize(8.5);const need=6+cms.reduce((t,[k,c])=>t+doc.splitTextToSize(c.cm.trim(),W-45).length*4.4+1.2,0);
+  if(y+need>201){foot();doc.addPage();y=14}head();
+  cms.forEach(([k,c])=>{const lab=`Appel n°${k+1}${c.eu?" (Eurêka "+c.eu+")":""} : `;doc.setFontSize(8.5);doc.setFont("helvetica","bold");const lw=doc.getTextWidth(lab);
+   doc.setFont("helvetica","normal");const lines=doc.splitTextToSize(c.cm.trim(),W-lw);
+   lines.forEach((ln,i)=>{if(y>200){foot();doc.addPage();y=14}if(i===0){doc.setFont("helvetica","bold");doc.setTextColor(...INK);doc.text(lab,X0,y+3);doc.setFont("helvetica","normal")}doc.setTextColor(57,66,79);doc.text(ln,X0+lw,y+3);y+=4.4});y+=1.2})}
+ foot();
  return {doc,name:"Autodiag"+(S.cons?" - "+S.cons:"")+" - "+ds.replace(/\//g,"-")+".pdf"};
 }
 $("pdf").onclick=()=>{
