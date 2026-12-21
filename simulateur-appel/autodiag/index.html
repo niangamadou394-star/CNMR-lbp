@@ -74,6 +74,53 @@ thead tr.eu th.cur .eui{border-color:var(--ink)}
 .fld input:focus,.fld textarea:focus{outline:none;border-color:var(--ink)}
 .cm-dot{display:block;width:6px;height:6px;border-radius:50%;background:var(--bar);margin:2px auto 0}
 .prcm{display:none}
+.acts h4{flex-basis:100%;margin:6px 0 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.acts button.one{background:var(--bar);color:#fff}
+.lnk{padding:0 20px 16px;display:none}.lnk.on{display:block}
+.lnk input{width:100%;box-sizing:border-box;font:13px/1.3 inherit;font-family:inherit;border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;color:var(--ink)}
+.lnk p{margin:6px 0 0;font-size:12px;color:var(--mut)}
+#recap{display:none}
+body.view .wrap>header,body.view .main,body.view .wrap>.foot,body.view .mbar,body.view .pr,body.view #prcm{display:none!important}
+body.view{padding-bottom:0}
+body.view #recap,body.one #recap{display:block}
+.rc{max-width:760px;margin:0 auto;background:var(--card);border-radius:16px;box-shadow:0 1px 2px rgba(20,32,47,.06),0 8px 24px rgba(20,32,47,.05);padding:26px 28px}
+.rc-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--bar);padding-bottom:10px}
+.rc-top h1{margin:0;font-size:30px;letter-spacing:.04em}.rc-top h1 span{color:var(--bar)}
+.rc-top p{margin:0;color:var(--mut);font-size:13px}
+.rc-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 18px;margin:16px 0}
+.rc-info div{font-size:12px;color:var(--mut)}.rc-info b{display:block;font-size:16px;color:var(--ink);margin-top:2px;overflow-wrap:anywhere}
+.rc-score{display:flex;align-items:center;gap:18px;background:var(--bar);color:#fff;border-radius:12px;padding:14px 18px;margin-bottom:16px}
+.rc-score .num{font-size:46px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.rc-score span{font-size:14px;opacity:.92;line-height:1.4}
+.rc-sec{margin-top:10px}
+.rc-sec h3{margin:0;padding:6px 10px;font-size:13px;letter-spacing:.06em;border-radius:6px 6px 0 0;display:flex;justify-content:space-between}
+.rc-row{display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:1px solid var(--line);font-size:14px}
+.rc-row i{flex:0 0 auto;width:18px;height:18px;border-radius:50%;border:2px solid var(--c);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:#fff;box-sizing:border-box}
+.rc-row.ok i{background:var(--c)}
+.rc-row.bad i{background:var(--c)}
+.rc-row em{margin-left:auto;font-style:normal;font-size:12px;color:var(--mut);white-space:nowrap}
+.rc-row.ok em{color:#1d6b43;font-weight:700}
+.rc-row.bad em{color:var(--mal);font-weight:700}
+.rc-cm{margin-top:16px;background:#fbf7ee;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.rc-cm b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.rc-foot{text-align:center;color:#c4262b;font-size:12px;margin-top:16px}
+.rc-acts{max-width:760px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:8px}
+.rc-acts button,.rc-acts a{border:0;border-radius:10px;min-height:42px;padding:0 14px;cursor:pointer;background:var(--ink);color:#fff;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;font-size:14px}
+.rc-acts a{background:var(--card);color:var(--ink)}
+#rcMsg{max-width:760px;margin:0 auto 10px;font-size:13px;color:#a3192a}
+@media print{
+ body.one .wrap>*:not(#recap),body.one .mbar{display:none!important}
+ body.one #recap,body.view #recap{display:block}
+ .rc{box-shadow:none;border-radius:0;padding:0;max-width:none}
+ .rc-acts,#rcMsg{display:none!important}
+ .rc-top h1{font-size:22px}.rc-top{padding-bottom:6px}
+ .rc-info{margin:8px 0;gap:4px 14px}.rc-info b{font-size:13px}
+ .rc-score{padding:8px 14px;margin-bottom:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rc-score .num{font-size:30px}.rc-score span{font-size:11px;line-height:1.3}
+ .rc-sec{margin-top:5px;break-inside:avoid}.rc-sec h3{padding:3px 8px;font-size:11px}
+ .rc-row{padding:2.5px 8px;font-size:11px;gap:8px}.rc-row i{width:14px;height:14px;font-size:9px;border-width:1.5px}.rc-row em{font-size:10px}
+ .rc-cm{margin-top:8px;padding:8px 12px;font-size:11.5px;break-inside:avoid}.rc-foot{margin-top:8px;font-size:10px}
+}
+
 .pill{display:inline-block;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:15px;padding:3px 6px;border-radius:7px;min-width:44px}
 .g{background:#d6efe1;color:#1d6b43}.o{background:#fde3c8;color:#8a4a12}.r{background:#f9d3d6;color:#a3192a}
 .side{position:sticky;top:calc(var(--hh,90px) + 14px);align-self:start;display:flex;flex-direction:column;gap:16px;max-height:calc(100vh - var(--hh,90px) - 28px);overflow:auto}
@@ -168,6 +215,7 @@ thead tr.eu th.cur .eui{border-color:var(--ink)}
 <body>
 
 <div class="wrap">
+<div id="recap"></div>
 <header>
  <div><h1>AUTO<span>DIAG</span></h1><p>Cliquez sur les ronds pour cocher.</p></div>
  <label class="cons">Conseiller<input id="cons" placeholder="Prénom et nom" autocomplete="off"></label>
@@ -194,7 +242,9 @@ thead tr.eu th.cur .eui{border-color:var(--ink)}
     <div id="mals"></div>
     <div class="todo" id="todo"></div>
    </div>
-   <div class="acts"><button id="clr">Vider l'appel</button><button id="rst">Nouvelle grille</button><button class="pri" id="prt">Imprimer</button><button class="pri" id="pdf">Enregistrer en PDF</button></div>
+   <div class="acts"><button id="clr">Vider l'appel</button><button id="rst">Nouvelle grille</button><button class="pri" id="prt">Imprimer</button><button class="pri" id="pdf">Enregistrer en PDF</button>
+    <h4>Cet appel uniquement</h4><button class="one" id="prt1">Imprimer l'appel</button><button class="one" id="pdf1">PDF de l'appel</button><button class="one" id="lnk1">Copier le lien</button></div>
+   <div class="lnk" id="lnkBox"><input id="lnkIn" readonly aria-label="Lien de l'appel"><p id="lnkMsg"></p></div>
    <p id="msg" aria-live="polite"></p>
    <details class="guide" id="guide">
  <summary>Mode d'emploi</summary>
@@ -206,7 +256,8 @@ thead tr.eu th.cur .eui{border-color:var(--ink)}
    <li>Si le QR n'est pas appliqué ou la synthèse pas faite, cochez le <b>malus</b> : -10 et -5 points sur la note.</li>
    <li>Si besoin, ajoutez un <b>commentaire</b> pour l'appel dans le panneau de droite.</li>
    <li>La note se calcule seule : cases cochées sur 16, moins les malus.</li>
-   <li>À la fin, <b>Imprimer</b> ou <b>Enregistrer en PDF</b>, puis <b>Nouvelle grille</b> pour laisser une feuille vierge.</li>
+   <li>Pour un seul appel : <b>Imprimer l'appel</b> ou <b>PDF de l'appel</b> donnent une fiche complète (score, détail, malus, commentaire). <b>Copier le lien</b> crée un lien vers cette fiche, à coller dans Excel par exemple.</li>
+   <li>Pour toute la grille : <b>Imprimer</b> ou <b>Enregistrer en PDF</b>, puis <b>Nouvelle grille</b> pour laisser une feuille vierge.</li>
   </ol>
   <p>Les cases restent tant que l'onglet est ouvert. En le fermant, tout s'efface : pensez à enregistrer avant.</p>
  </div>
@@ -231,10 +282,10 @@ const SECS=[
 let off=0;SECS.forEach(s=>{s.o=off;off+=s.i.length});
 const IND=SECS.flatMap(s=>s.i),COL=SECS.flatMap(s=>s.i.map(()=>s.col));
 const MAL=[["QR non appliqué",10],["Synthèse non réalisée",5]];
-const N=10,blank=()=>({c:Array(16).fill(false),m:[false,false],eu:"",cm:""});
+const N=10,blank=()=>({c:Array(16).fill(false),m:[false,false],eu:"",cm:"",d:""});
 const fresh=()=>({cons:"",cur:0,calls:Array.from({length:N},blank)});
 let S=fresh();
-try{const d=JSON.parse(sessionStorage.getItem("autodiag-tab")||"null");if(d&&d.calls&&d.calls.length===N){d.calls.forEach(a=>{a.eu=a.eu||"";a.cm=a.cm||""});S=d}}catch(e){}
+try{const d=JSON.parse(sessionStorage.getItem("autodiag-tab")||"null");if(d&&d.calls&&d.calls.length===N){d.calls.forEach(a=>{a.eu=a.eu||"";a.cm=a.cm||"";a.d=a.d||""});S=d}}catch(e){}
 const save=()=>{try{sessionStorage.setItem("autodiag-tab",JSON.stringify(S))}catch(e){}};
 const esc=v=>String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 const cnt=k=>S.calls[k].c.filter(Boolean).length;
@@ -280,7 +331,7 @@ function draw(){
 function toggle(b){
  const k=+b.dataset.k,a=S.calls[k];S.cur=k;
  if(b.dataset.i!==undefined)a.c[+b.dataset.i]=!a.c[+b.dataset.i];else a.m[+b.dataset.m]=!a.m[+b.dataset.m];
- focusRC=[b.dataset.r,k];$("msg").textContent="";draw();
+ if(!a.d)a.d=new Date().toLocaleDateString("fr-FR");focusRC=[b.dataset.r,k];$("msg").textContent="";draw();
 }
 document.addEventListener("click",e=>{
  const sel=e.target.closest("[data-sel]");if(sel){S.cur=+sel.dataset.sel;draw();return}
@@ -385,6 +436,94 @@ $("prt").onclick=()=>{fillPrint();try{window.print()}catch(e){}};
 $("clr").onclick=()=>{S.calls[S.cur]=blank();$("msg").textContent="Appel n°"+(S.cur+1)+" vidé.";draw()};
 let armed=false;$("rst").onclick=()=>{if(!armed){armed=true;$("rst").textContent="Confirmer";setTimeout(()=>{armed=false;$("rst").textContent="Nouvelle grille"},4000);return}
  armed=false;$("rst").textContent="Nouvelle grille";S=fresh();$("cons").value="";$("msg").textContent="Grille vidée.";draw()};
+
+/* ---- fiche par appel ---- */
+const BASE=/onrender\.com$/.test(location.hostname)?location.origin+location.pathname:"https://simulateur-appel-src.onrender.com/autodiag/";
+const recOf=k=>{const a=S.calls[k];return{n:k+1,cons:S.cons,eu:a.eu,c:a.c.slice(),m:a.m.slice(),cm:a.cm.trim(),d:a.d||new Date().toLocaleDateString("fr-FR")}};
+const rScore=r=>Math.max(0,r.c.filter(Boolean).length/16*100-(r.m[0]?10:0)-(r.m[1]?5:0));
+const b64u=str=>{const by=new TextEncoder().encode(str);let b="";by.forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const ub64u=t=>{const b=atob(t.replace(/-/g,"+").replace(/_/g,"/"));return new TextDecoder().decode(Uint8Array.from(b,ch=>ch.charCodeAt(0)))};
+const encRec=r=>{let bits=0;r.c.forEach((v,i)=>{if(v)bits|=1<<i});r.m.forEach((v,i)=>{if(v)bits|=1<<(16+i)});return b64u(JSON.stringify([1,r.n,r.cons,r.eu,bits,r.d,r.cm]))};
+const decRec=t=>{const a=JSON.parse(ub64u(t));if(a[0]!==1)throw 0;const bits=a[4];
+ return{n:a[1],cons:String(a[2]||""),eu:String(a[3]||""),c:[...Array(16).keys()].map(i=>!!(bits&(1<<i))),m:[0,1].map(i=>!!(bits&(1<<(16+i)))),d:String(a[5]||""),cm:String(a[6]||"")}};
+const linkOf=r=>BASE+"#fiche-"+encRec(r);
+function recapHTML(r){
+ const v=rScore(r),n=r.c.filter(Boolean).length;
+ const SB={acc:["#1f5fae","#fff"],sol:["#fbe3cc","#14202f"],reb:["#f7dceb","#14202f"],con:["#3a92dc","#fff"],rem:["#d6efe1","#14202f"]};
+ let h=`<div class="rc"><div class="rc-top"><h1>AUTO<span>DIAG</span></h1><p>Fiche d'écoute · Appel n°${r.n}</p></div>
+ <div class="rc-info"><div>Conseiller<b>${esc(r.cons)||"Non renseigné"}</b></div><div>N° Eurêka<b>${esc(r.eu)||"Non renseigné"}</b></div><div>Date de l'écoute<b>${esc(r.d)}</b></div><div>Indicateurs réalisés<b>${n} / 16</b></div></div>
+ <div class="rc-score"><b class="num">${fr(v)}</b><span>Note de l'appel<br>${fr(n/16*100)} sur 16 indicateurs${r.m[0]?"<br>Malus QR non appliqué : -10":""}${r.m[1]?"<br>Malus synthèse non réalisée : -5":""}</span></div>`;
+ SECS.forEach(s=>{const done=r.c.slice(s.o,s.o+s.i.length).filter(Boolean).length;
+  h+=`<div class="rc-sec"><h3 style="background:${SB[s.k][0]};color:${SB[s.k][1]}">${s.t}<span>${done}/${s.i.length}</span></h3>`+
+  s.i.map((t,j)=>{const ok=r.c[s.o+j];return `<div class="rc-row ${ok?"ok":""}" style="--c:${s.col}"><i>${ok?"✓":""}</i>${s.o+j+1}. ${t}<em>${ok?"Réalisé":"Non réalisé"}</em></div>`}).join("")+`</div>`});
+ h+=`<div class="rc-sec"><h3 style="background:var(--mal);color:#fff">MALUS</h3>`+MAL.map(([t,p],m)=>`<div class="rc-row ${r.m[m]?"bad":""}" style="--c:var(--mal)"><i>${r.m[m]?"-":""}</i>${t}<em>${r.m[m]?"-"+p+" points":"Non"}</em></div>`).join("")+`</div>`;
+ h+=`<div class="rc-cm"><b>Commentaire</b>${r.cm?esc(r.cm):"Aucun commentaire."}</div><p class="rc-foot">C2 - Restreint</p></div>`;
+ return h;
+}
+const fname=r=>"Autodiag"+(r.cons?" - "+r.cons:"")+" - Appel "+r.n+(r.eu?" - Eureka "+r.eu:"")+" - "+r.d.replace(/\//g,"-");
+function pdfOne(r){
+ const J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null;
+ const doc=new J({unit:"mm",format:"a4"}),X=16,W=178,INK=[20,32,47],BAR=[196,70,43],MUT=[107,115,128],LINE=[225,228,233];let y=20;
+ doc.setFont("helvetica","bold");doc.setFontSize(22);doc.setTextColor(...INK);doc.text("AUTO",X,y);const aw=doc.getTextWidth("AUTO");doc.setTextColor(...BAR);doc.text("DIAG",X+aw,y);
+ doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(...MUT);doc.text("Fiche d'écoute · Appel n°"+r.n,X+W,y,{align:"right"});
+ doc.setDrawColor(...BAR);doc.setLineWidth(.6);doc.line(X,y+3,X+W,y+3);y+=11;
+ const info=[["Conseiller",r.cons||"Non renseigné"],["N° Eurêka",r.eu||"Non renseigné"],["Date de l'écoute",r.d],["Indicateurs réalisés",r.c.filter(Boolean).length+" / 16"]];
+ info.forEach(([l,v],i)=>{const x=X+i*(W/4);doc.setFontSize(8.5);doc.setTextColor(...MUT);doc.setFont("helvetica","normal");doc.text(l,x,y);doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(...INK);doc.text(doc.splitTextToSize(v,W/4-3)[0],x,y+5.5)});
+ y+=11;const v=rScore(r);
+ doc.setFillColor(...BAR);doc.roundedRect(X,y,W,20,3,3,"F");doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(26);doc.text(fr(v),X+6,y+13.5);
+ doc.setFont("helvetica","normal");doc.setFontSize(9.5);const sub=["Note de l'appel",fr(r.c.filter(Boolean).length/16*100)+" sur 16 indicateurs"];if(r.m[0])sub.push("Malus QR non appliqué : -10");if(r.m[1])sub.push("Malus synthèse non réalisée : -5");
+ sub.forEach((t,i)=>doc.text(t,X+70,y+5.5+i*4.2));y+=26;
+ const SB={acc:["#1f5fae","#ffffff"],sol:["#fbe3cc","#14202f"],reb:["#f7dceb","#14202f"],con:["#3a92dc","#ffffff"],rem:["#d6efe1","#14202f"]};
+ const head=(t,bg,fg,right)=>{doc.setFillColor(...bg);doc.rect(X,y,W,6,"F");doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(...fg);doc.text(t,X+3,y+4.2);if(right)doc.text(right,X+W-3,y+4.2,{align:"right"});y+=6};
+ const row=(t,ok,col,lab,labCol)=>{const c=col;if(ok){doc.setFillColor(...c);doc.circle(X+5,y+3,1.9,"F");doc.setDrawColor(255,255,255);doc.setLineWidth(.4);doc.line(X+4.1,y+3.05,X+4.75,y+3.7);doc.line(X+4.75,y+3.7,X+6,y+2.3)}else{doc.setDrawColor(...c);doc.setLineWidth(.35);doc.setFillColor(...MIX(c,.1));doc.circle(X+5,y+3,1.9,"FD")}
+  doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(...INK);doc.text(t,X+10,y+4.1);doc.setFont("helvetica",ok?"bold":"normal");doc.setFontSize(8.5);doc.setTextColor(...labCol);doc.text(lab,X+W-3,y+4.1,{align:"right"});
+  doc.setDrawColor(...LINE);doc.setLineWidth(.2);doc.line(X,y+6,X+W,y+6);y+=6};
+ SECS.forEach(s=>{const done=r.c.slice(s.o,s.o+s.i.length).filter(Boolean).length;head(s.t,HEX(SB[s.k][0]),HEX(SB[s.k][1]),done+"/"+s.i.length);
+  s.i.forEach((t,j)=>{const ok=r.c[s.o+j];row((s.o+j+1)+". "+t,ok,HEX(s.col),ok?"Réalisé":"Non réalisé",ok?[29,107,67]:MUT)});y+=1.5});
+ head("MALUS",[212,42,60],[255,255,255]);MAL.forEach(([t,p],m)=>row(t,r.m[m],[212,42,60],r.m[m]?"-"+p+" points":"Non",r.m[m]?[212,42,60]:MUT));
+ y+=5;doc.setFont("helvetica","normal");doc.setFontSize(9.5);const lines=doc.splitTextToSize(r.cm||"Aucun commentaire.",W-8);
+ let i=0;const boxStart=()=>{const n=Math.min(lines.length-i,Math.floor((280-y-12)/4.6));return n};
+ doc.setFillColor(251,247,238);let n=boxStart();if(n<1){doc.addPage();y=18;n=boxStart()}
+ doc.roundedRect(X,y,W,10+n*4.6,2,2,"F");doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(...INK);doc.text("COMMENTAIRE",X+4,y+6);
+ doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(57,66,79);let yy=y+11;for(let q=0;q<n;q++,i++){doc.text(lines[i],X+4,yy);yy+=4.6}y=yy+2;
+ while(i<lines.length){doc.addPage();y=18;n=boxStart();doc.setFillColor(251,247,238);doc.roundedRect(X,y,W,6+n*4.6,2,2,"F");yy=y+7;doc.setTextColor(57,66,79);for(let q=0;q<n;q++,i++){doc.text(lines[i],X+4,yy);yy+=4.6}}
+ const pc=doc.getNumberOfPages();for(let pg=1;pg<=pc;pg++){doc.setPage(pg);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(196,38,43);doc.text("C2 - Restreint",105,290,{align:"center"})}
+ return{doc,name:fname(r)+".pdf"};
+}
+let pStyle=null;
+function printOne(r){
+ if(!document.body.classList.contains("view"))$("recap").innerHTML=recapHTML(r);
+ document.body.classList.add("one");pStyle=document.createElement("style");pStyle.textContent="@page{size:A4 portrait;margin:12mm}";document.head.appendChild(pStyle);
+ const t=document.title;document.title=fname(r);
+ const done=()=>{document.body.classList.remove("one");if(!document.body.classList.contains("view"))$("recap").innerHTML="";if(pStyle){pStyle.remove();pStyle=null}document.title=t;removeEventListener("afterprint",done)};
+ addEventListener("afterprint",done);try{window.print()}catch(e){done()}
+}
+const curHas=()=>{const a=S.calls[S.cur];return used(S.cur)||a.eu||a.cm.trim()};
+$("prt1").onclick=()=>{if(!curHas()){$("msg").textContent="Cet appel est vide.";return}printOne(recOf(S.cur))};
+$("pdf1").onclick=()=>{if(!curHas()){$("msg").textContent="Cet appel est vide.";return}const r=pdfOne(recOf(S.cur));
+ if(!r){$("msg").textContent="L'enregistrement PDF n'a pas pu se charger. Vérifiez la connexion puis réessayez.";return}
+ try{r.doc.save(r.name);$("msg").textContent="PDF enregistré : "+r.name}catch(e){$("msg").textContent="Le navigateur a bloqué l'enregistrement."}};
+$("lnk1").onclick=()=>{if(!curHas()){$("msg").textContent="Cet appel est vide.";return}
+ const u=linkOf(recOf(S.cur));$("lnkIn").value=u;$("lnkBox").classList.add("on");
+ const warn=u.length>2000?" Attention : le commentaire est long, le lien risque d'être trop long pour une cellule Excel.":"";
+ const ok=()=>{$("lnkMsg").textContent="Lien copié. Collez-le où vous voulez (Excel, mail…)."+warn};
+ const ko=()=>{$("lnkIn").focus();$("lnkIn").select();$("lnkMsg").textContent="Lien sélectionné : faites Ctrl+C pour le copier."+warn};
+ try{navigator.clipboard.writeText(u).then(ok,ko)}catch(e){ko()}};
+$("lnkIn").onfocus=e=>e.target.select();
+function bindView(r){
+ const p=$("vPrt"),d=$("vPdf");if(p)p.onclick=()=>printOne(r);
+ if(d)d.onclick=()=>{const x=pdfOne(r);if(!x){$("rcMsg").textContent="L'enregistrement PDF n'a pas pu se charger. Vérifiez la connexion puis réessayez.";return}try{x.doc.save(x.name)}catch(e){$("rcMsg").textContent="Le navigateur a bloqué l'enregistrement."}};
+}
+function route(){
+ const m=location.hash.match(/^#fiche-([A-Za-z0-9_-]+)$/);
+ let vp=document.getElementById("viewPage");if(m&&!vp){vp=document.createElement("style");vp.id="viewPage";vp.textContent="@page{size:A4 portrait;margin:12mm}";document.head.appendChild(vp)}if(!m&&vp)vp.remove();
+ if(!m){document.body.classList.remove("view");$("recap").innerHTML="";return}
+ let r;try{r=decRec(m[1])}catch(e){document.body.classList.add("view");$("recap").innerHTML=`<p id="rcMsg">Ce lien de fiche est incomplet ou abîmé.</p><div class="rc-acts"><a href="${location.pathname}">Ouvrir une grille</a></div>`;return}
+ document.body.classList.add("view");
+ $("recap").innerHTML=`<div class="rc-acts"><button id="vPrt">Imprimer la fiche</button><button id="vPdf">Enregistrer en PDF</button><a href="${location.pathname}">Ouvrir la grille</a></div><p id="rcMsg" aria-live="polite"></p>`+recapHTML(r);
+ document.title=fname(r);bindView(r);scrollTo(0,0);
+}
+addEventListener("hashchange",route);route();
 draw();
 const hdr=document.querySelector("header"),setH=()=>document.documentElement.style.setProperty("--hh",hdr.offsetHeight+"px");setH();try{new ResizeObserver(setH).observe(hdr)}catch(e){addEventListener("resize",setH)}
 }
