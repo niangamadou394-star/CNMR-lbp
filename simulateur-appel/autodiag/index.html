@@ -87,6 +87,8 @@ thead tr.eu th.cur .eui{border-color:var(--ink)}
 .resume p{font-size:12.5px;color:var(--mut);margin:8px 0 6px;line-height:1.4}.resume textarea{width:100%;box-sizing:border-box;font:12.5px/1.4 inherit;font-family:inherit;border:1.5px solid var(--line);border-radius:10px;padding:8px;resize:vertical}
 #resGo{margin-top:6px;width:100%;border:0;border-radius:10px;min-height:40px;background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
 #resMsg{color:var(--ink)!important;font-weight:600}
+.resban{background:#e3f4ea;color:#14202f;border-radius:14px;padding:14px 18px;font-size:15px;line-height:1.45}.resban b{color:#1d8a4f}.resban a{color:var(--ink);font-weight:700;margin-left:6px}.resban button{margin-left:8px;border:0;background:none;color:var(--mut);cursor:pointer;font-size:13px;text-decoration:underline}
+@media print{.resban{display:none!important}}
 .evtx{margin:2px 0 8px;font-size:14px;line-height:1.45;color:#39424f}
 .phb{display:flex;flex-direction:column;gap:8px;margin:4px 0 8px}
 .phr{display:grid;grid-template-columns:130px minmax(60px,1fr) 46px 96px 84px;align-items:center;gap:10px;font-size:14px}
@@ -277,6 +279,7 @@ body.view #recap,body.one #recap{display:block}
 <div class="pr"><h1>AUTO<span>DIAG</span></h1><div>Conseiller : <b id="pName"></b><br>Date : <b id="pDate"></b> · Appels écoutés : <b id="pNb"></b> · Note moyenne : <b id="pAvg"></b></div></div>
 <div class="main">
  <div class="gridcol">
+ <div class="resban" id="resBan" hidden></div>
  <div class="card gridcard">
   <div class="calls" id="calls"></div>
   <div class="scroll"><table id="tbl"></table></div>
@@ -303,7 +306,7 @@ body.view #recap,body.one #recap{display:block}
    <li>Si besoin, ajoutez un <b>commentaire</b> pour l'appel dans le cadre <b>Appel en cours</b>.</li>
    <li>La note se calcule seule : cases cochées sur 16, moins les malus.</li>
    <li>Pour un seul appel : <b>Imprimer l'appel</b> ou <b>PDF de l'appel</b> donnent une fiche complète (score, détail, malus, commentaire). <b>Copier le lien</b> crée un lien vers cette fiche, à coller dans Excel par exemple.</li>
-   <li>Pour suivre un conseiller sur plusieurs mois : gardez le <b>lien de la grille</b> (dans Excel par exemple). La prochaine fois, ouvrez-le et cliquez sur <b>Reprendre cette grille</b>, ou collez-le dans <b>Reprendre une grille enregistrée</b>. Ajoutez le nouvel appel, puis copiez le nouveau lien : la moyenne et les graphiques comptent tous les appels.</li>
+   <li>Pour suivre un conseiller sur plusieurs mois : gardez le <b>lien de la grille</b> (dans Excel par exemple). La prochaine fois, cliquez simplement sur ce lien : vos appels reviennent et le suivant est prêt. Ajoutez le nouvel appel, puis copiez le nouveau lien : la moyenne et les graphiques comptent tous les appels.</li>
    <li>Pour toute la grille : <b>Imprimer</b>, <b>Enregistrer en PDF</b> ou <b>Copier le lien de la grille</b> (tous les appels, avec les commentaires en bas), puis <b>Nouvelle grille</b> pour laisser une feuille vierge.</li>
   </ol>
   <p>Les cases restent tant que l'onglet est ouvert. En le fermant, tout s'efface : pensez à enregistrer avant.</p>
@@ -731,6 +734,15 @@ function route(){
  const href=decodeURIComponent(location.href),qs=new URLSearchParams(location.search);
  const gq=qs.get("g")||(href.match(/#grille-([A-Za-z0-9_-]+)/)||[])[1],fq=qs.get("f")||(href.match(/#fiche-([A-Za-z0-9_-]+)/)||[])[1];
  const g=gq?[0,gq]:null;
+ if(g&&!qs.get("vue")){let st;try{st=decGrid(g[1])}catch(e){st=null}
+  if(st){const nx=[...Array(N).keys()].find(k=>!(st.calls[k].c.some(Boolean)||st.calls[k].m.some(Boolean)||st.calls[k].eu||st.calls[k].cm));
+   st.cur=nx===undefined?N-1:nx;delete st.date;const n=st.calls.filter(c=>c.c.some(Boolean)||c.m.some(Boolean)||c.eu||c.cm).length;
+   const viewUrl=location.pathname+"?g="+g[1]+"&vue=1";
+   S=st;save();history.replaceState(null,"",location.pathname);document.body.classList.remove("view","gv");$("recap").innerHTML="";const v0=document.getElementById("viewPage");if(v0)v0.remove();
+   draw();if($("cons"))$("cons").value=S.cons;
+   const ban=$("resBan");ban.hidden=false;ban.innerHTML=nx===undefined?`<b>Grille retrouvée : ${n} appels.</b> La grille est pleine (10 appels) : pour continuer, faites une nouvelle grille.`:
+    `<b>Grille retrouvée : ${n} appel${n>1?"s":""}${S.cons?" de "+esc(S.cons):""}.</b> L'appel n°${nx+1} est prêt : écoutez-le et cochez, puis cliquez sur <b style="color:inherit">Copier le lien de la grille</b> et remplacez l'ancien lien.<a href="${viewUrl}">Voir le récapitulatif</a><button type="button" onclick="this.parentNode.hidden=true">Masquer</button>`;
+   return}}
  if(g){let vp=document.getElementById("viewPage");if(!vp){vp=document.createElement("style");vp.id="viewPage";document.head.appendChild(vp)}vp.textContent="@page{size:A4 landscape;margin:10mm}";showGrid(g[1]);return}
  const m=!g&&fq?[0,fq]:null;
  let vp=document.getElementById("viewPage");if(m){if(!vp){vp=document.createElement("style");vp.id="viewPage";document.head.appendChild(vp)}vp.textContent="@page{size:A4 portrait;margin:12mm}"}if(!m&&vp)vp.remove();
