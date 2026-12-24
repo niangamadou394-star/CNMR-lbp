@@ -281,7 +281,7 @@ body.view #recap,body.one #recap{display:block}
 <div class="pr"><h1>AUTO<span>DIAG</span></h1><div>Conseiller : <b id="pName"></b><br>Date : <b id="pDate"></b> · Appels écoutés : <b id="pNb"></b> · Note moyenne : <b id="pAvg"></b></div></div>
 <div class="main">
  <div class="gridcol">
- <div class="warnban" role="note"><span class="wi">!</span><p><b>Attention : tout s'efface quand vous fermez la page.</b> Avant de la fermer, cliquez sur <b>Copier le lien de la grille</b> et collez-le dans Excel, ou enregistrez la grille en PDF.</p></div>
+ <div class="warnban" role="note"><span class="wi">!</span><p><b>Attention : tout s'efface quand vous fermez la page.</b> Avant de la fermer, cliquez sur <b>Copier le lien de la grille</b> et collez-le dans Excel, ou enregistrez la grille en PDF. Si vous fermez la page sans l'avoir fait, le navigateur vous demandera de confirmer.</p></div>
  <div class="resban" id="resBan" hidden></div>
  <div class="card gridcard">
   <div class="calls" id="calls"></div>
@@ -366,7 +366,11 @@ const N=10,blank=()=>({c:Array(16).fill(false),m:[false,false],eu:"",cm:"",d:""}
 const fresh=()=>({cons:"",cur:0,calls:Array.from({length:N},blank)});
 let S=fresh();
 try{const d=JSON.parse(sessionStorage.getItem("autodiag-tab")||"null");if(d&&d.calls&&d.calls.length===N){d.calls.forEach(a=>{a.eu=a.eu||"";a.cm=a.cm||"";a.d=a.d||""});S=d}}catch(e){}
+const snap=()=>JSON.stringify([S.cons,S.calls.map(c=>[c.c,c.m,c.eu,c.cm])]);
+let secured=null;try{secured=sessionStorage.getItem("autodiag-secured")}catch(e){}
+const markSecured=()=>{secured=snap();try{sessionStorage.setItem("autodiag-secured",secured)}catch(e){}};
 const save=()=>{try{sessionStorage.setItem("autodiag-tab",JSON.stringify(S))}catch(e){}};
+addEventListener("beforeunload",e=>{if(document.body.classList.contains("view")||snap()===secured)return;if(!S.calls.some(c=>c.c.some(Boolean)||c.m.some(Boolean)||c.eu||c.cm.trim()))return;e.preventDefault();e.returnValue="";return ""});
 const esc=v=>String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 const cnt=k=>S.calls[k].c.filter(Boolean).length;
 const used=k=>S.calls[k].c.some(Boolean)||S.calls[k].m.some(Boolean);
@@ -593,9 +597,9 @@ function makePDF(){
 }
 $("pdf").onclick=()=>{
  const r=makePDF();if(!r){$("msg").textContent="L'enregistrement PDF n'a pas pu se charger. Vérifiez la connexion puis réessayez.";return}
- try{r.doc.save(r.name);$("msg").textContent="PDF enregistré : "+r.name}catch(e){$("msg").textContent="Le navigateur a bloqué l'enregistrement."}
+ try{r.doc.save(r.name);markSecured();$("msg").textContent="PDF enregistré : "+r.name}catch(e){$("msg").textContent="Le navigateur a bloqué l'enregistrement."}
 };
-$("prt").onclick=()=>{fillPrint();try{window.print()}catch(e){}};
+$("prt").onclick=()=>{fillPrint();markSecured();try{window.print()}catch(e){}};
 $("clr").onclick=()=>{S.calls[S.cur]=blank();$("msg").textContent="Appel n°"+(S.cur+1)+" vidé.";draw()};
 let armed=false;$("rst").onclick=()=>{if(!armed){armed=true;$("rst").textContent="Confirmer";setTimeout(()=>{armed=false;$("rst").textContent="Nouvelle grille"},4000);return}
  armed=false;$("rst").textContent="Nouvelle grille";S=fresh();$("cons").value="";$("msg").textContent="Grille vidée.";draw()};
@@ -700,7 +704,7 @@ const decGrid=t=>{const a=JSON.parse(ub64u(t));if(a[0]!==2||!Array.isArray(a[3])
 $("lnkG").onclick=()=>{if(!gridRecs().length){$("msg").textContent="La grille est vide.";return}
  const u=BASE+"?g="+encGrid();$("lnkGIn").value=u;$("lnkGBox").classList.add("on");
  const warn=u.length>2000?" Attention : les commentaires sont longs, le lien risque d'être trop long pour une cellule Excel.":"";
- const ok=()=>{$("lnkGMsg").textContent="Lien de la grille copié. Collez-le où vous voulez (Excel, mail…)."+warn};
+ markSecured();const ok=()=>{$("lnkGMsg").textContent="Lien de la grille copié. Collez-le où vous voulez (Excel, mail…)."+warn};
  const ko=()=>{$("lnkGIn").focus();$("lnkGIn").select();$("lnkGMsg").textContent="Lien sélectionné : faites Ctrl+C pour le copier."+warn};
  try{navigator.clipboard.writeText(u).then(ok,ko)}catch(e){ko()}};
 $("lnkGIn").onfocus=e=>e.target.select();
@@ -742,7 +746,7 @@ function route(){
    st.cur=nx===undefined?N-1:nx;delete st.date;const n=st.calls.filter(c=>c.c.some(Boolean)||c.m.some(Boolean)||c.eu||c.cm).length;
    const viewUrl=location.pathname+"?g="+g[1]+"&vue=1";
    S=st;save();history.replaceState(null,"",location.pathname);document.body.classList.remove("view","gv");$("recap").innerHTML="";const v0=document.getElementById("viewPage");if(v0)v0.remove();
-   draw();if($("cons"))$("cons").value=S.cons;
+   draw();markSecured();if($("cons"))$("cons").value=S.cons;
    const ban=$("resBan");ban.hidden=false;ban.innerHTML=nx===undefined?`<b>Grille retrouvée : ${n} appels.</b> La grille est pleine (10 appels) : pour continuer, faites une nouvelle grille.`:
     `<b>Grille retrouvée : ${n} appel${n>1?"s":""}${S.cons?" de "+esc(S.cons):""}.</b> L'appel n°${nx+1} est prêt : écoutez-le et cochez, puis cliquez sur <b style="color:inherit">Copier le lien de la grille</b> et remplacez l'ancien lien.<a href="${viewUrl}">Voir le récapitulatif</a><button type="button" onclick="this.parentNode.hidden=true">Masquer</button>`;
    return}}
