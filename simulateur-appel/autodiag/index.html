@@ -87,6 +87,8 @@ thead tr.eu th.cur .eui{border-color:var(--ink)}
 .resume p{font-size:12.5px;color:var(--mut);margin:8px 0 6px;line-height:1.4}.resume textarea{width:100%;box-sizing:border-box;font:12.5px/1.4 inherit;font-family:inherit;border:1.5px solid var(--line);border-radius:10px;padding:8px;resize:vertical}
 #resGo{margin-top:6px;width:100%;border:0;border-radius:10px;min-height:40px;background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
 #resMsg{color:var(--ink)!important;font-weight:600}
+.warnban{display:flex;align-items:center;gap:14px;background:#fff4dc;color:#4a3405;border-radius:14px;padding:14px 18px}.warnban p{margin:0;font-size:15px;line-height:1.45}.warnban b{color:#8a4b00}.warnban .wi{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#e3880f;color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+@media print{.warnban{display:none!important}}
 .resban{background:#e3f4ea;color:#14202f;border-radius:14px;padding:14px 18px;font-size:15px;line-height:1.45}.resban b{color:#1d8a4f}.resban a{color:var(--ink);font-weight:700;margin-left:6px}.resban button{margin-left:8px;border:0;background:none;color:var(--mut);cursor:pointer;font-size:13px;text-decoration:underline}
 @media print{.resban{display:none!important}}
 .evtx{margin:2px 0 8px;font-size:14px;line-height:1.45;color:#39424f}
@@ -279,6 +281,7 @@ body.view #recap,body.one #recap{display:block}
 <div class="pr"><h1>AUTO<span>DIAG</span></h1><div>Conseiller : <b id="pName"></b><br>Date : <b id="pDate"></b> · Appels écoutés : <b id="pNb"></b> · Note moyenne : <b id="pAvg"></b></div></div>
 <div class="main">
  <div class="gridcol">
+ <div class="warnban" role="note"><span class="wi">!</span><p><b>Attention : tout s'efface quand vous fermez la page.</b> Avant de la fermer, cliquez sur <b>Copier le lien de la grille</b> et collez-le dans Excel, ou enregistrez la grille en PDF.</p></div>
  <div class="resban" id="resBan" hidden></div>
  <div class="card gridcard">
   <div class="calls" id="calls"></div>
