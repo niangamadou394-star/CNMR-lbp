@@ -603,7 +603,7 @@ const ub64u=t=>{const b=atob(t.replace(/-/g,"+").replace(/_/g,"/"));return new T
 const encRec=r=>{let bits=0;r.c.forEach((v,i)=>{if(v)bits|=1<<i});r.m.forEach((v,i)=>{if(v)bits|=1<<(16+i)});return b64u(JSON.stringify([1,r.n,r.cons,r.eu,bits,r.d,r.cm]))};
 const decRec=t=>{const a=JSON.parse(ub64u(t));if(a[0]!==1)throw 0;const bits=a[4];
  return{n:a[1],cons:String(a[2]||""),eu:String(a[3]||""),c:[...Array(16).keys()].map(i=>!!(bits&(1<<i))),m:[0,1].map(i=>!!(bits&(1<<(16+i)))),d:String(a[5]||""),cm:String(a[6]||"")}};
-const linkOf=r=>BASE+"#fiche-"+encRec(r);
+const linkOf=r=>BASE+"?f="+encRec(r);
 function recapHTML(r){
  const v=rScore(r),n=r.c.filter(Boolean).length;
  const SB={acc:["#1f5fae","#fff"],sol:["#fbe3cc","#14202f"],reb:["#f7dceb","#14202f"],con:["#3a92dc","#fff"],rem:["#d6efe1","#14202f"]};
@@ -676,7 +676,7 @@ function bindView(r){
 
 /* ---- reprendre une grille ou des fiches ---- */
 const isEmpty=k=>!used(k)&&!S.calls[k].eu&&!S.calls[k].cm.trim();
-function importLinks(text){const re=/#(grille|fiche)-([A-Za-z0-9_-]+)/g;let m,added=0,skipped=0,bad=0,found=0;
+function importLinks(text){text=String(text).replace(/%23/gi,"#").replace(/[?&]g=/g,"#grille-").replace(/[?&]f=/g,"#fiche-");const re=/#(grille|fiche)-([A-Za-z0-9_-]+)/g;let m,added=0,skipped=0,bad=0,found=0;
  const put=(c,cons)=>{if(cons&&!S.cons)S.cons=cons;const k=[...Array(N).keys()].find(isEmpty);if(k===undefined){skipped++;return}S.calls[k]={c:c.c.slice(),m:c.m.slice(),eu:c.eu||"",cm:c.cm||"",d:c.d||""};added++};
  while(m=re.exec(text)){found++;try{if(m[1]==="grille"){const st=decGrid(m[2]);st.calls.forEach(c=>{if(c.c.some(Boolean)||c.m.some(Boolean)||c.eu||c.cm)put(c,st.cons)})}else{const r=decRec(m[2]);put(r,r.cons)}}catch(e){bad++}}
  if(added){const nx=[...Array(N).keys()].find(isEmpty);S.cur=nx===undefined?N-1:nx;save();draw();if($("cons"))$("cons").value=S.cons}
@@ -692,7 +692,7 @@ const encGrid=()=>{const L=gridRecs().map(({k,a})=>{let bits=0;a.c.forEach((v,i)
 const decGrid=t=>{const a=JSON.parse(ub64u(t));if(a[0]!==2||!Array.isArray(a[3]))throw 0;const st=fresh();st.cons=String(a[1]||"");st.date=String(a[2]||"");
  a[3].forEach(([k,eu,bits,d,cm])=>{if(k<0||k>=N)return;st.calls[k]={c:[...Array(16).keys()].map(i=>!!(bits&(1<<i))),m:[0,1].map(i=>!!(bits&(1<<(16+i)))),eu:String(eu||""),cm:String(cm||""),d:String(d||"")}});return st};
 $("lnkG").onclick=()=>{if(!gridRecs().length){$("msg").textContent="La grille est vide.";return}
- const u=BASE+"#grille-"+encGrid();$("lnkGIn").value=u;$("lnkGBox").classList.add("on");
+ const u=BASE+"?g="+encGrid();$("lnkGIn").value=u;$("lnkGBox").classList.add("on");
  const warn=u.length>2000?" Attention : les commentaires sont longs, le lien risque d'être trop long pour une cellule Excel.":"";
  const ok=()=>{$("lnkGMsg").textContent="Lien de la grille copié. Collez-le où vous voulez (Excel, mail…)."+warn};
  const ko=()=>{$("lnkGIn").focus();$("lnkGIn").select();$("lnkGMsg").textContent="Lien sélectionné : faites Ctrl+C pour le copier."+warn};
@@ -722,22 +722,25 @@ function showGrid(t){let st;try{st=decGrid(t)}catch(e){document.body.classList.a
  $("recap").innerHTML=`<div class="rc-acts" style="max-width:1100px"><button id="vPrt">Imprimer la grille</button><button id="vPdf">Enregistrer en PDF</button><button id="vRes" style="background:var(--bar)">Reprendre cette grille pour ajouter un appel</button><a href="${location.pathname}">Ouvrir une grille vierge</a></div><p id="rcMsg" aria-live="polite" style="max-width:1100px"></p>`+gridHTML(st);
  document.title="Autodiag"+(st.cons?" - "+st.cons:"")+" - Grille"+(st.date?" - "+st.date.replace(/\//g,"-"):"");
  $("vPrt").onclick=()=>{try{window.print()}catch(e){}};
- $("vRes").onclick=()=>{const r=importLinks(location.hash);history.replaceState(null,"",location.pathname);route();
+ $("vRes").onclick=()=>{const r=importLinks(location.href);history.replaceState(null,"",location.pathname);route();
   $("msg").textContent=r.added?`Grille reprise : ${r.added} appel${r.added>1?"s":""}. Notez le prochain appel, puis copiez le nouveau lien de la grille.`:"La grille est pleine (10 appels).";scrollTo(0,0)};
  $("vPdf").onclick=()=>{const saved=S;S=st;let r;try{r=makePDF()}finally{S=saved}
   if(!r){$("rcMsg").textContent="L'enregistrement PDF n'a pas pu se charger. Vérifiez la connexion puis réessayez.";return}try{r.doc.save(r.name)}catch(e){$("rcMsg").textContent="Le navigateur a bloqué l'enregistrement."}};
  scrollTo(0,0)}
 function route(){
- const g=location.hash.match(/^#grille-([A-Za-z0-9_-]+)$/);
+ const href=decodeURIComponent(location.href),qs=new URLSearchParams(location.search);
+ const gq=qs.get("g")||(href.match(/#grille-([A-Za-z0-9_-]+)/)||[])[1],fq=qs.get("f")||(href.match(/#fiche-([A-Za-z0-9_-]+)/)||[])[1];
+ const g=gq?[0,gq]:null;
  if(g){let vp=document.getElementById("viewPage");if(!vp){vp=document.createElement("style");vp.id="viewPage";document.head.appendChild(vp)}vp.textContent="@page{size:A4 landscape;margin:10mm}";showGrid(g[1]);return}
- const m=location.hash.match(/^#fiche-([A-Za-z0-9_-]+)$/);
+ const m=!g&&fq?[0,fq]:null;
  let vp=document.getElementById("viewPage");if(m){if(!vp){vp=document.createElement("style");vp.id="viewPage";document.head.appendChild(vp)}vp.textContent="@page{size:A4 portrait;margin:12mm}"}if(!m&&vp)vp.remove();
  document.body.classList.remove("gv");
  if(!m){document.body.classList.remove("view");$("recap").innerHTML="";return}
  let r;try{r=decRec(m[1])}catch(e){document.body.classList.add("view");$("recap").innerHTML=`<p id="rcMsg">Ce lien de fiche est incomplet ou abîmé.</p><div class="rc-acts"><a href="${location.pathname}">Ouvrir une grille</a></div>`;return}
  document.body.classList.add("view");
- $("recap").innerHTML=`<div class="rc-acts"><button id="vPrt">Imprimer la fiche</button><button id="vPdf">Enregistrer en PDF</button><a href="${location.pathname}">Ouvrir la grille</a></div><p id="rcMsg" aria-live="polite"></p>`+recapHTML(r);
- document.title=fname(r);bindView(r);scrollTo(0,0);
+ $("recap").innerHTML=`<div class="rc-acts"><button id="vPrt">Imprimer la fiche</button><button id="vPdf">Enregistrer en PDF</button><button id="vRes1" style="background:var(--bar)">Ajouter cet appel à ma grille</button><a href="${location.pathname}">Ouvrir la grille</a></div><p id="rcMsg" aria-live="polite"></p>`+recapHTML(r);
+ document.title=fname(r);bindView(r);
+ $("vRes1").onclick=()=>{const x=importLinks(location.href);history.replaceState(null,"",location.pathname);route();$("msg").textContent=x.added?"Appel ajouté à la grille. Notez le suivant, puis copiez le lien de la grille.":"La grille est pleine (10 appels).";scrollTo(0,0)};scrollTo(0,0);
 }
 addEventListener("hashchange",route);route();
 const _draw=draw;draw=function(){_draw();fitAll();drawEvo()};drawEvo();fitAll();if(document.fonts)document.fonts.ready.then(fitAll);
