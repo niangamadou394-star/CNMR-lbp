@@ -83,6 +83,8 @@ thead tr.eu th.cur .eui{border-color:var(--ink)}
 .cm-dot{display:block;width:6px;height:6px;border-radius:50%;background:var(--bar);margin:2px auto 0}
 .prcm{display:none}
 .gridcol{grid-area:grid;min-width:0;display:flex;flex-direction:column;gap:16px}
+.phleg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:4px 0 6px;font-size:13px;color:#39424f}.phleg span{display:inline-flex;align-items:center;gap:6px}.phleg i{display:inline-block;width:14px;height:4px;border-radius:2px}.phleg b{color:#14202f}
+.evo h3.ph{margin-top:14px}
 .evo{padding:14px 18px 10px}.evo h3{margin:0 0 4px;font-size:15px}
 .evo svg{display:block;width:100%;height:auto}
 .evo p.empty{margin:6px 0 8px;color:var(--mut);font-size:13px}
@@ -265,7 +267,7 @@ body.view #recap,body.one #recap{display:block}
   <div class="calls" id="calls"></div>
   <div class="scroll"><table id="tbl"></table></div>
  </div>
- <div class="card evo" id="evoCard"><h3>Évolution des notes</h3><div id="evo"></div></div>
+ <div class="card evo" id="evoCard"><h3>Évolution des notes</h3><div id="evo"></div><h3 class="ph">Évolution par phase</h3><div id="evoPh"></div></div>
  </div>
 
  <aside class="left">
@@ -425,10 +427,27 @@ function evoSVG(pts,opt={}){
   g+=`<circle cx="${x(i)}" cy="${y(p.v)}" r="5.5" fill="#fff" stroke="${c}" stroke-width="3"/><text x="${x(i)}" y="${y(p.v)-11}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14202f">${Math.round(p.v)}%</text>
   <text x="${x(i)}" y="${H-12}" text-anchor="middle" font-size="12" fill="#6b7380">Appel ${p.k+1}</text>`});
  return g+"</svg>"}
+
+const phVal=(k,sc)=>S.calls[k].c.slice(sc.o,sc.o+sc.i.length).filter(Boolean).length/sc.i.length*100;
+const DASH={con:"7 4"};
+function phaseSVG(K){
+ if(K.length<1)return "";
+ const W=760,H=240,L=44,Rr=16,T=16,B=30,iw=W-L-Rr,ih=H-T-B,n=Math.max(K.length,2);
+ const x=i=>L+(K.length===1?iw/2:34+(iw-68)*i/(n-1)),y=v=>T+ih*(1-v/100);
+ let leg='<div class="phleg">'+SECS.map(sc=>{const av=K.reduce((t,k)=>t+phVal(k,sc),0)/K.length;
+  return `<span><i style="background:${sc.col}"></i>${sc.t.charAt(0)+sc.t.slice(1).toLowerCase()} <b>${Math.round(av)}%</b></span>`}).join("")+'</div>';
+ let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution par phase" font-family="Barlow, Arial, sans-serif">`;
+ [0,25,50,75,100].forEach(v=>{g+=`<line x1="${L}" x2="${W-Rr}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e6ea"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="#6b7380">${v}%</text>`});
+ SECS.forEach((sc,si)=>{const off=(si-2)*1.6;const P=K.map((k,i)=>[x(i),y(phVal(k,sc))+off]);
+  if(P.length>1)g+=`<polyline points="${P.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}" fill="none" stroke="${sc.col}" stroke-width="2.4" stroke-linejoin="round" ${DASH[sc.k]?`stroke-dasharray="${DASH[sc.k]}"`:""}/>`;
+  P.forEach(p=>{g+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="#fff" stroke="${sc.col}" stroke-width="2.2"/>`})});
+ K.forEach((k,i)=>{g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="#6b7380">Appel ${k+1}</text>`});
+ return leg+g+"</svg>"}
 const evoPts=()=>[...Array(N).keys()].filter(k=>used(k)).map(k=>({k,v:score(k)}));
 function drawEvo(){const pts=evoPts(),el=$("evo");if(!el)return;
  el.innerHTML=pts.length?evoSVG(pts):'<p class="empty">Le graphique apparaît dès qu\'un appel est noté.</p>';
- const pe=$("pevo");if(pe)pe.innerHTML=pts.length>1?"<h3>Évolution des notes</h3>"+evoSVG(pts,{h:260}):""}
+ const K=pts.map(p=>p.k);$("evoPh").innerHTML=K.length?phaseSVG(K):'<p class="empty">Le graphique apparaît dès qu\'un appel est noté.</p>';
+ const pe=$("pevo");if(pe)pe.innerHTML=pts.length>1?"<h3>Évolution des notes</h3>"+evoSVG(pts,{h:230})+"<h3 style=\"margin-top:5mm\">Évolution par phase</h3>"+phaseSVG(K):""}
 function fillPrint(){
  const nb=S.calls.filter((_,k)=>used(k)).length,avg=nb?S.calls.reduce((t,_,k)=>t+(used(k)?score(k):0),0)/nb:0;
  const d=new Date();$("pName").textContent=S.cons||"................................";
@@ -508,13 +527,22 @@ function makePDF(){
   doc.setFont("helvetica","bold");doc.setFontSize(18);doc.setTextColor(...INK);doc.text("AUTO",X0,16);const aw2=doc.getTextWidth("AUTO");doc.setTextColor(...BAR);doc.text("DIAG",X0+aw2,16);
   doc.setFontSize(13);doc.setTextColor(...INK);doc.text("Évolution des notes",X0,28);
   doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(...MUT);doc.text((S.cons?"Conseiller : "+S.cons+"   ":"")+"Date : "+ds,X0+W,16,{align:"right"});
-  const gx=X0+16,gy=38,gw=W-24,gh=130,px=i=>gx+12+((gw-24)*i/(ep.length-1)),py=v=>gy+gh*(1-v/100),av=ep.reduce((t,p)=>t+p.v,0)/ep.length;
+  const gx=X0+16,gy=36,gw=W-24,gh=58,px=i=>gx+12+((gw-24)*i/(ep.length-1)),py=v=>gy+gh*(1-v/100),av=ep.reduce((t,p)=>t+p.v,0)/ep.length;
   [0,25,50,75,100].forEach(v=>{doc.setDrawColor(...LINE);doc.setLineWidth(.25);doc.line(gx,py(v),gx+gw,py(v));doc.setFontSize(9);doc.setTextColor(...MUT);doc.text(v+"%",gx-3,py(v)+1.2,{align:"right"})});
   doc.setDrawColor(...MUT);doc.setLineWidth(.35);doc.setLineDashPattern([1.6,1.4],0);doc.line(gx,py(av),gx+gw,py(av));doc.setLineDashPattern([],0);doc.setFontSize(9.5);doc.text("Moyenne "+fr(av),gx+gw,py(av)-2,{align:"right"});
   doc.setDrawColor(...BAR);doc.setLineWidth(.9);for(let i=1;i<ep.length;i++)doc.line(px(i-1),py(ep[i-1].v),px(i),py(ep[i].v));
   ep.forEach((p,i)=>{const c=p.v>=80?[29,138,79]:p.v>=50?[227,136,15]:[212,42,60];doc.setFillColor(255,255,255);doc.setDrawColor(...c);doc.setLineWidth(1);doc.circle(px(i),py(p.v),1.8,"FD");
    doc.setFont("helvetica","bold");doc.setFontSize(10.5);doc.setTextColor(...INK);doc.text(Math.round(p.v)+"%",px(i),py(p.v)-4,{align:"center"});
-   doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(...MUT);doc.text("Appel "+(p.k+1)+(S.calls[p.k].eu?"\nEurêka "+S.calls[p.k].eu:""),px(i),gy+gh+7,{align:"center"})})}
+   doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(...MUT);doc.text("Appel "+(p.k+1)+(S.calls[p.k].eu?"\nEurêka "+S.calls[p.k].eu:""),px(i),gy+gh+6,{align:"center"})});
+  const hy=gy+gh+22;doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(...INK);doc.text("Évolution par phase",X0,hy);
+  let lx=X0+50;SECS.forEach(sc=>{const c=HEX(sc.col),av=ep.reduce((t,p)=>t+phVal(p.k,sc),0)/ep.length;doc.setFillColor(...c);doc.rect(lx,hy-2.6,6,1.8,"F");doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(57,66,79);
+   const lab=sc.t.charAt(0)+sc.t.slice(1).toLowerCase()+" "+Math.round(av)+"%";doc.text(lab,lx+8,hy-.8);lx+=12+doc.getTextWidth(lab)+6});
+  const qy=hy+8,qh=62,qx=i=>gx+12+((gw-24)*i/(ep.length-1)),qv=v=>qy+qh*(1-v/100);
+  [0,25,50,75,100].forEach(v=>{doc.setDrawColor(...LINE);doc.setLineWidth(.25);doc.line(gx,qv(v),gx+gw,qv(v));doc.setFontSize(9);doc.setTextColor(...MUT);doc.text(v+"%",gx-3,qv(v)+1.2,{align:"right"})});
+  SECS.forEach((sc,si)=>{const c=HEX(sc.col),off=(si-2)*.6;doc.setDrawColor(...c);doc.setLineWidth(.8);if(DASH[sc.k])doc.setLineDashPattern([2.2,1.3],0);
+   for(let i=1;i<ep.length;i++)doc.line(qx(i-1),qv(phVal(ep[i-1].k,sc))+off,qx(i),qv(phVal(ep[i].k,sc))+off);doc.setLineDashPattern([],0);
+   ep.forEach((p,i)=>{doc.setFillColor(255,255,255);doc.setLineWidth(.6);doc.circle(qx(i),qv(phVal(p.k,sc))+off,1.2,"FD")})});
+  ep.forEach((p,i)=>{doc.setFontSize(9.5);doc.setTextColor(...MUT);doc.text("Appel "+(p.k+1),qx(i),qy+qh+6,{align:"center"})})}
  foot();
  return {doc,name:"Autodiag"+(S.cons?" - "+S.cons:"")+" - "+ds.replace(/\//g,"-")+".pdf"};
 }
@@ -633,7 +661,7 @@ function gridHTML(st){
  MAL.forEach(([t,pt],m)=>{h+=`<tr><td class="l">${t} (-${pt})</td>${K.map(k=>S.calls[k].m[m]?`<td><span class="ok" style="background:var(--mal)">-</span></td>`:`<td><span class="no"></span></td>`).join("")}</tr>`});
  h+=`<tr class="tot"><td class="l">Note</td>${K.map(k=>`<td>${used(k)?fr(score(k)):"-"}</td>`).join("")}</tr></tbody></table></div>`;
  const ep=K.filter(k=>used(k)).map(k=>({k,v:score(k)}));
- if(ep.length>1)h+=`<div class="rc-evo"><h3>Évolution des notes</h3>${evoSVG(ep)}</div>`;
+ if(ep.length>1)h+=`<div class="rc-evo"><h3>Évolution des notes</h3>${evoSVG(ep)}</div><div class="rc-evo"><h3>Évolution par phase</h3>${phaseSVG(ep.map(p=>p.k))}</div>`;
  const cms=K.filter(k=>S.calls[k].cm.trim());
  h+=`<div class="rc-cms"><h3>Commentaires</h3>${cms.length?cms.map(k=>`<p><b>Appel n°${k+1}${S.calls[k].eu?" (Eurêka "+esc(S.calls[k].eu)+")":""} :</b> ${esc(S.calls[k].cm.trim())}</p>`).join(""):"<p>Aucun commentaire.</p>"}</div><p class="rc-foot">C2 - Restreint</p></div>`;
  return h}finally{S=saved}
