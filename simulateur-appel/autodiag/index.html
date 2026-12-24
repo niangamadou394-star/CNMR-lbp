@@ -281,7 +281,7 @@ body.view #recap,body.one #recap{display:block}
 <div class="pr"><h1>AUTO<span>DIAG</span></h1><div>Conseiller : <b id="pName"></b><br>Date : <b id="pDate"></b> · Appels écoutés : <b id="pNb"></b> · Note moyenne : <b id="pAvg"></b></div></div>
 <div class="main">
  <div class="gridcol">
- <div class="warnban" role="note"><span class="wi">!</span><p><b>Attention : tout s'efface quand vous fermez la page.</b> Avant de la fermer, cliquez sur <b>Copier le lien de la grille</b> et collez-le dans Excel, ou enregistrez la grille en PDF. Si vous fermez la page sans l'avoir fait, le navigateur vous demandera de confirmer.</p></div>
+ <div class="warnban" role="note"><span class="wi">!</span><p><b>Attention : tout s'efface quand vous fermez la page.</b> Avant de la fermer, cliquez sur <b>Copier le lien de la grille</b> et collez-le dans Excel ou dans votre Teams, ou enregistrez la grille en PDF. Si vous fermez ou rafraîchissez la page sans l'avoir fait, le navigateur vous demandera de confirmer.</p></div>
  <div class="resban" id="resBan" hidden></div>
  <div class="card gridcard">
   <div class="calls" id="calls"></div>
@@ -674,7 +674,7 @@ $("pdf1").onclick=()=>{if(!curHas()){$("msg").textContent="Cet appel est vide.";
 $("lnk1").onclick=()=>{if(!curHas()){$("msg").textContent="Cet appel est vide.";return}
  const u=linkOf(recOf(S.cur));$("lnkIn").value=u;$("lnkBox").classList.add("on");
  const warn=u.length>2000?" Attention : le commentaire est long, le lien risque d'être trop long pour une cellule Excel.":"";
- const ok=()=>{$("lnkMsg").textContent="Lien copié. Collez-le où vous voulez (Excel, mail…)."+warn};
+ const ok=()=>{$("lnkMsg").textContent="Lien copié. Collez-le dans Excel ou dans votre Teams."+warn};
  const ko=()=>{$("lnkIn").focus();$("lnkIn").select();$("lnkMsg").textContent="Lien sélectionné : faites Ctrl+C pour le copier."+warn};
  try{navigator.clipboard.writeText(u).then(ok,ko)}catch(e){ko()}};
 $("lnkIn").onfocus=e=>e.target.select();
@@ -704,7 +704,7 @@ const decGrid=t=>{const a=JSON.parse(ub64u(t));if(a[0]!==2||!Array.isArray(a[3])
 $("lnkG").onclick=()=>{if(!gridRecs().length){$("msg").textContent="La grille est vide.";return}
  const u=BASE+"?g="+encGrid();$("lnkGIn").value=u;$("lnkGBox").classList.add("on");
  const warn=u.length>2000?" Attention : les commentaires sont longs, le lien risque d'être trop long pour une cellule Excel.":"";
- markSecured();const ok=()=>{$("lnkGMsg").textContent="Lien de la grille copié. Collez-le où vous voulez (Excel, mail…)."+warn};
+ markSecured();const ok=()=>{$("lnkGMsg").textContent="Lien de la grille copié. Collez-le dans Excel ou dans votre Teams."+warn};
  const ko=()=>{$("lnkGIn").focus();$("lnkGIn").select();$("lnkGMsg").textContent="Lien sélectionné : faites Ctrl+C pour le copier."+warn};
  try{navigator.clipboard.writeText(u).then(ok,ko)}catch(e){ko()}};
 $("lnkGIn").onfocus=e=>e.target.select();
