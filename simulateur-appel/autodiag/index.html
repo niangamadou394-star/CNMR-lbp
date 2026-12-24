@@ -82,6 +82,20 @@ thead tr.eu th.cur .eui{border-color:var(--ink)}
 .fld input:focus,.fld textarea:focus{outline:none;border-color:var(--ink)}
 .cm-dot{display:block;width:6px;height:6px;border-radius:50%;background:var(--bar);margin:2px auto 0}
 .prcm{display:none}
+.rg-wrap{overflow-x:auto;margin-top:6px}
+.rg{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+.rg th,.rg td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:center}
+.rg td.l,.rg th.l{text-align:left}
+.rg thead th{font-size:12.5px;color:var(--mut);font-weight:600;vertical-align:bottom}
+.rg thead th b{display:block;color:var(--ink);font-size:14px}
+.rg tr.sec td{font-weight:700;font-size:12px;letter-spacing:.06em;padding:4px 8px}
+.rg .ok{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;color:#fff;font-size:11px;font-weight:700}
+.rg .no{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
+.rg tr.tot td{font-weight:700;font-size:15px;border-top:2px solid var(--bar);color:var(--bar)}
+.rc-cms{margin-top:16px}.rc-cms h3{margin:0 0 6px;font-size:15px}
+.rc-cms p{margin:0 0 8px;background:#fbf7ee;border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+@media print{body.gv .rc-top h1{font-size:20px}body.gv .rc-top{padding-bottom:4px}body.gv .rc-info{margin:6px 0}body.gv .rc-info b{font-size:12.5px}body.gv .rc-info div{font-size:10px}body.gv .rc-cms{margin-top:6px}body.gv .rc-cms h3{font-size:12px;margin-bottom:3px}body.gv .rc-foot{margin-top:4px}.rg{font-size:11px;min-width:0}.rg thead th{font-size:9.5px}.rg thead th b{font-size:11px}.rg tr.sec td{font-size:9.5px;padding:1.5px 6px}.rg th,.rg td{padding:1.6px 4px;line-height:1.2}.rg tr.tot td{font-size:11.5px}.rg .ok{width:11px;height:11px;font-size:7.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rg tr.sec td{-webkit-print-color-adjust:exact;print-color-adjust:exact}.rg .no{width:9px;height:9px;border-width:1.5px}.rc-cms p{font-size:10.5px;padding:4px 9px;margin-bottom:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rg-wrap{overflow:visible}}
+
 .acts h4{flex-basis:100%;margin:6px 0 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .oneb{margin:0 14px 16px;padding:16px 16px 14px;border-radius:14px;background:#fbeee9}
 .oneb h4{margin:0;font-size:17px;color:var(--bar);letter-spacing:.01em}
@@ -263,7 +277,7 @@ body.view #recap,body.one #recap{display:block}
    <li>Si besoin, ajoutez un <b>commentaire</b> pour l'appel dans le cadre <b>Appel en cours</b>.</li>
    <li>La note se calcule seule : cases cochées sur 16, moins les malus.</li>
    <li>Pour un seul appel : <b>Imprimer l'appel</b> ou <b>PDF de l'appel</b> donnent une fiche complète (score, détail, malus, commentaire). <b>Copier le lien</b> crée un lien vers cette fiche, à coller dans Excel par exemple.</li>
-   <li>Pour toute la grille : <b>Imprimer</b> ou <b>Enregistrer en PDF</b>, puis <b>Nouvelle grille</b> pour laisser une feuille vierge.</li>
+   <li>Pour toute la grille : <b>Imprimer</b>, <b>Enregistrer en PDF</b> ou <b>Copier le lien de la grille</b> (tous les appels, avec les commentaires en bas), puis <b>Nouvelle grille</b> pour laisser une feuille vierge.</li>
   </ol>
   <p>Les cases restent tant que l'onglet est ouvert. En le fermant, tout s'efface : pensez à enregistrer avant.</p>
  </div>
@@ -289,7 +303,8 @@ body.view #recap,body.one #recap{display:block}
     <div class="oneb-btns"><button id="prt1">Imprimer l'appel</button><button id="pdf1">PDF de l'appel</button><button class="wide" id="lnk1">Copier le lien de l'appel</button></div>
     <div class="lnk" id="lnkBox"><input id="lnkIn" readonly aria-label="Lien de l'appel"><p id="lnkMsg"></p></div>
    </div>
-   <div class="acts"><h4>Toute la grille</h4><button id="clr">Vider l'appel</button><button id="rst">Nouvelle grille</button><button class="pri" id="prt">Imprimer</button><button class="pri" id="pdf">Enregistrer en PDF</button></div>
+   <div class="acts"><h4>Toute la grille</h4><button id="clr">Vider l'appel</button><button id="rst">Nouvelle grille</button><button class="pri" id="prt">Imprimer</button><button class="pri" id="pdf">Enregistrer en PDF</button><button class="pri" id="lnkG">Copier le lien de la grille</button></div>
+   <div class="lnk" id="lnkGBox" style="padding:0 14px 14px"><input id="lnkGIn" readonly aria-label="Lien de la grille"><p id="lnkGMsg"></p></div>
    <p id="msg" aria-live="polite"></p>
   </div>
  </aside>
@@ -406,7 +421,7 @@ const MIX=(h,a)=>(Array.isArray(h)?h:HEX(h)).map(v=>Math.round(255-(255-v)*a));
 function makePDF(){
  const J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null;
  const doc=new J({orientation:"landscape",unit:"mm",format:"a4"});
- const d=new Date(),ds=d.toLocaleDateString("fr-FR");
+ const d=new Date(),ds=S.date||d.toLocaleDateString("fr-FR");
  const nb=S.calls.filter((_,k)=>used(k)).length,avg=nb?S.calls.reduce((t,_,k)=>t+(used(k)?score(k):0),0)/nb:0;
  const INK=[20,32,47],BAR=[196,70,43],MUT=[107,115,128],LINE=[225,228,233];
  const X0=10,W=277,LW=104,CW=(W-LW)/N;
@@ -429,7 +444,7 @@ function makePDF(){
  const check=(x,yy,col)=>{doc.setFillColor(...col);doc.circle(x,yy,2.2,"F");doc.setDrawColor(255,255,255);doc.setLineWidth(.45);doc.line(x-1.05,yy+.05,x-.3,yy+.8);doc.line(x-.3,yy+.8,x+1.1,yy-.75)};
  const empty=(x,yy,col)=>{doc.setFillColor(...MIX(col,.1));doc.setDrawColor(...col);doc.setLineWidth(.35);doc.circle(x,yy,2.2,"FD")};
  const secRow=(label,bg,fg)=>{doc.setFillColor(...bg);doc.rect(X0,y,W,5.6,"F");doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(...fg);doc.text(label,X0+3,y+3.9);y+=5.6};
- const RH=5.6;const itemRow=(num,label,vals,col,suffix)=>{
+ const RH=5.3;const itemRow=(num,label,vals,col,suffix)=>{
   doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(163,169,179);if(num)doc.text(String(num),X0+3,y+3.85);
   doc.setTextColor(...INK);doc.text(label,X0+9,y+3.85);
   if(suffix){doc.setTextColor(212,42,60);doc.setFont("helvetica","bold");doc.text(suffix,X0+9+doc.getTextWidth(label)+1.5,y+3.85)}
@@ -547,9 +562,51 @@ function bindView(r){
  const p=$("vPrt"),d=$("vPdf");if(p)p.onclick=()=>printOne(r);
  if(d)d.onclick=()=>{const x=pdfOne(r);if(!x){$("rcMsg").textContent="L'enregistrement PDF n'a pas pu se charger. Vérifiez la connexion puis réessayez.";return}try{x.doc.save(x.name)}catch(e){$("rcMsg").textContent="Le navigateur a bloqué l'enregistrement."}};
 }
+
+/* ---- lien de toute la grille ---- */
+const gridRecs=()=>S.calls.map((a,k)=>({k,a})).filter(({k,a})=>used(k)||a.eu||a.cm.trim());
+const encGrid=()=>{const L=gridRecs().map(({k,a})=>{let bits=0;a.c.forEach((v,i)=>{if(v)bits|=1<<i});a.m.forEach((v,i)=>{if(v)bits|=1<<(16+i)});return[k,a.eu,bits,a.d||"",a.cm.trim()]});
+ return b64u(JSON.stringify([2,S.cons,new Date().toLocaleDateString("fr-FR"),L]))};
+const decGrid=t=>{const a=JSON.parse(ub64u(t));if(a[0]!==2||!Array.isArray(a[3]))throw 0;const st=fresh();st.cons=String(a[1]||"");st.date=String(a[2]||"");
+ a[3].forEach(([k,eu,bits,d,cm])=>{if(k<0||k>=N)return;st.calls[k]={c:[...Array(16).keys()].map(i=>!!(bits&(1<<i))),m:[0,1].map(i=>!!(bits&(1<<(16+i)))),eu:String(eu||""),cm:String(cm||""),d:String(d||"")}});return st};
+$("lnkG").onclick=()=>{if(!gridRecs().length){$("msg").textContent="La grille est vide.";return}
+ const u=BASE+"#grille-"+encGrid();$("lnkGIn").value=u;$("lnkGBox").classList.add("on");
+ const warn=u.length>2000?" Attention : les commentaires sont longs, le lien risque d'être trop long pour une cellule Excel.":"";
+ const ok=()=>{$("lnkGMsg").textContent="Lien de la grille copié. Collez-le où vous voulez (Excel, mail…)."+warn};
+ const ko=()=>{$("lnkGIn").focus();$("lnkGIn").select();$("lnkGMsg").textContent="Lien sélectionné : faites Ctrl+C pour le copier."+warn};
+ try{navigator.clipboard.writeText(u).then(ok,ko)}catch(e){ko()}};
+$("lnkGIn").onfocus=e=>e.target.select();
+function gridHTML(st){
+ const saved=S;S=st;try{
+ const K=[...Array(N).keys()].filter(k=>used(k)||S.calls[k].eu||S.calls[k].cm.trim());
+ const nb=K.filter(k=>used(k)).length,avg=nb?K.reduce((t,k)=>t+(used(k)?score(k):0),0)/nb:0;
+ const SB={acc:["#1f5fae","#fff"],sol:["#fbe3cc","#14202f"],reb:["#f7dceb","#14202f"],con:["#3a92dc","#fff"],rem:["#d6efe1","#14202f"]};
+ let h=`<div class="rc" style="max-width:1100px"><div class="rc-top"><h1>AUTO<span>DIAG</span></h1><p>Grille d'écoute · ${K.length} appel${K.length>1?"s":""}</p></div>
+ <div class="rc-info"><div>Conseiller<b>${esc(S.cons)||"Non renseigné"}</b></div><div>Date<b>${esc(S.date||"")}</b></div><div>Appels écoutés<b>${nb}</b></div><div>Note moyenne<b>${nb?fr(avg):"-"}</b></div></div>
+ <div class="rg-wrap"><table class="rg"><thead><tr><th class="l">Indicateur</th>${K.map(k=>`<th><b>Appel n°${k+1}</b>${S.calls[k].eu?"Eurêka "+esc(S.calls[k].eu):""}</th>`).join("")}</tr></thead><tbody>`;
+ SECS.forEach(sc=>{h+=`<tr class="sec"><td class="l" colspan="${K.length+1}" style="background:${SB[sc.k][0]};color:${SB[sc.k][1]}">${sc.t}</td></tr>`;
+  sc.i.forEach((t,j)=>{h+=`<tr><td class="l">${sc.o+j+1}. ${t}</td>${K.map(k=>S.calls[k].c[sc.o+j]?`<td><span class="ok" style="background:${sc.col}">✓</span></td>`:`<td><span class="no"></span></td>`).join("")}</tr>`})});
+ h+=`<tr class="sec"><td class="l" colspan="${K.length+1}" style="background:var(--mal);color:#fff">MALUS</td></tr>`;
+ MAL.forEach(([t,pt],m)=>{h+=`<tr><td class="l">${t} (-${pt})</td>${K.map(k=>S.calls[k].m[m]?`<td><span class="ok" style="background:var(--mal)">-</span></td>`:`<td><span class="no"></span></td>`).join("")}</tr>`});
+ h+=`<tr class="tot"><td class="l">Note</td>${K.map(k=>`<td>${used(k)?fr(score(k)):"-"}</td>`).join("")}</tr></tbody></table></div>`;
+ const cms=K.filter(k=>S.calls[k].cm.trim());
+ h+=`<div class="rc-cms"><h3>Commentaires</h3>${cms.length?cms.map(k=>`<p><b>Appel n°${k+1}${S.calls[k].eu?" (Eurêka "+esc(S.calls[k].eu)+")":""} :</b> ${esc(S.calls[k].cm.trim())}</p>`).join(""):"<p>Aucun commentaire.</p>"}</div><p class="rc-foot">C2 - Restreint</p></div>`;
+ return h}finally{S=saved}
+}
+function showGrid(t){let st;try{st=decGrid(t)}catch(e){document.body.classList.add("view");$("recap").innerHTML=`<p id="rcMsg">Ce lien de grille est incomplet ou abîmé.</p><div class="rc-acts"><a href="${location.pathname}">Ouvrir une grille</a></div>`;return}
+ document.body.classList.add("view","gv");
+ $("recap").innerHTML=`<div class="rc-acts" style="max-width:1100px"><button id="vPrt">Imprimer la grille</button><button id="vPdf">Enregistrer en PDF</button><a href="${location.pathname}">Ouvrir une grille vierge</a></div><p id="rcMsg" aria-live="polite" style="max-width:1100px"></p>`+gridHTML(st);
+ document.title="Autodiag"+(st.cons?" - "+st.cons:"")+" - Grille"+(st.date?" - "+st.date.replace(/\//g,"-"):"");
+ $("vPrt").onclick=()=>{try{window.print()}catch(e){}};
+ $("vPdf").onclick=()=>{const saved=S;S=st;let r;try{r=makePDF()}finally{S=saved}
+  if(!r){$("rcMsg").textContent="L'enregistrement PDF n'a pas pu se charger. Vérifiez la connexion puis réessayez.";return}try{r.doc.save(r.name)}catch(e){$("rcMsg").textContent="Le navigateur a bloqué l'enregistrement."}};
+ scrollTo(0,0)}
 function route(){
+ const g=location.hash.match(/^#grille-([A-Za-z0-9_-]+)$/);
+ if(g){let vp=document.getElementById("viewPage");if(!vp){vp=document.createElement("style");vp.id="viewPage";document.head.appendChild(vp)}vp.textContent="@page{size:A4 landscape;margin:10mm}";showGrid(g[1]);return}
  const m=location.hash.match(/^#fiche-([A-Za-z0-9_-]+)$/);
- let vp=document.getElementById("viewPage");if(m&&!vp){vp=document.createElement("style");vp.id="viewPage";vp.textContent="@page{size:A4 portrait;margin:12mm}";document.head.appendChild(vp)}if(!m&&vp)vp.remove();
+ let vp=document.getElementById("viewPage");if(m){if(!vp){vp=document.createElement("style");vp.id="viewPage";document.head.appendChild(vp)}vp.textContent="@page{size:A4 portrait;margin:12mm}"}if(!m&&vp)vp.remove();
+ document.body.classList.remove("gv");
  if(!m){document.body.classList.remove("view");$("recap").innerHTML="";return}
  let r;try{r=decRec(m[1])}catch(e){document.body.classList.add("view");$("recap").innerHTML=`<p id="rcMsg">Ce lien de fiche est incomplet ou abîmé.</p><div class="rc-acts"><a href="${location.pathname}">Ouvrir une grille</a></div>`;return}
  document.body.classList.add("view");
