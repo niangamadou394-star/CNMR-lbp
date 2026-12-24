@@ -83,6 +83,10 @@ thead tr.eu th.cur .eui{border-color:var(--ink)}
 .cm-dot{display:block;width:6px;height:6px;border-radius:50%;background:var(--bar);margin:2px auto 0}
 .prcm{display:none}
 .gridcol{grid-area:grid;min-width:0;display:flex;flex-direction:column;gap:16px}
+.resume{padding:0 14px 14px}.resume>button{width:100%;border:1.5px dashed var(--line);background:none;border-radius:10px;min-height:40px;font-weight:700;color:var(--ink);cursor:pointer;font-size:13.5px}
+.resume p{font-size:12.5px;color:var(--mut);margin:8px 0 6px;line-height:1.4}.resume textarea{width:100%;box-sizing:border-box;font:12.5px/1.4 inherit;font-family:inherit;border:1.5px solid var(--line);border-radius:10px;padding:8px;resize:vertical}
+#resGo{margin-top:6px;width:100%;border:0;border-radius:10px;min-height:40px;background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
+#resMsg{color:var(--ink)!important;font-weight:600}
 .evtx{margin:2px 0 8px;font-size:14px;line-height:1.45;color:#39424f}
 .phb{display:flex;flex-direction:column;gap:8px;margin:4px 0 8px}
 .phr{display:grid;grid-template-columns:130px minmax(60px,1fr) 46px 96px 84px;align-items:center;gap:10px;font-size:14px}
@@ -299,6 +303,7 @@ body.view #recap,body.one #recap{display:block}
    <li>Si besoin, ajoutez un <b>commentaire</b> pour l'appel dans le cadre <b>Appel en cours</b>.</li>
    <li>La note se calcule seule : cases cochées sur 16, moins les malus.</li>
    <li>Pour un seul appel : <b>Imprimer l'appel</b> ou <b>PDF de l'appel</b> donnent une fiche complète (score, détail, malus, commentaire). <b>Copier le lien</b> crée un lien vers cette fiche, à coller dans Excel par exemple.</li>
+   <li>Pour suivre un conseiller sur plusieurs mois : gardez le <b>lien de la grille</b> (dans Excel par exemple). La prochaine fois, ouvrez-le et cliquez sur <b>Reprendre cette grille</b>, ou collez-le dans <b>Reprendre une grille enregistrée</b>. Ajoutez le nouvel appel, puis copiez le nouveau lien : la moyenne et les graphiques comptent tous les appels.</li>
    <li>Pour toute la grille : <b>Imprimer</b>, <b>Enregistrer en PDF</b> ou <b>Copier le lien de la grille</b> (tous les appels, avec les commentaires en bas), puis <b>Nouvelle grille</b> pour laisser une feuille vierge.</li>
   </ol>
   <p>Les cases restent tant que l'onglet est ouvert. En le fermant, tout s'efface : pensez à enregistrer avant.</p>
@@ -326,6 +331,8 @@ body.view #recap,body.one #recap{display:block}
     <div class="lnk" id="lnkBox"><input id="lnkIn" readonly aria-label="Lien de l'appel"><p id="lnkMsg"></p></div>
    </div>
    <div class="acts"><h4>Toute la grille</h4><button id="clr">Vider l'appel</button><button id="rst">Nouvelle grille</button><button class="pri" id="prt">Imprimer</button><button class="pri" id="pdf">Enregistrer en PDF</button><button class="pri" id="lnkG">Copier le lien de la grille</button></div>
+   <div class="resume"><button type="button" id="resB">Reprendre une grille enregistrée</button>
+    <div id="resBox" hidden><p>Collez ici le lien de la grille (ou les liens de fiches d'appel) que vous aviez copié. Les appels s'ajoutent à la suite.</p><textarea id="resIn" rows="3" placeholder="https://simulateur-appel-src.onrender.com/autodiag/#grille-..."></textarea><button type="button" id="resGo">Reprendre</button><p id="resMsg" aria-live="polite"></p></div></div>
    <div class="lnk" id="lnkGBox" style="padding:0 14px 14px"><input id="lnkGIn" readonly aria-label="Lien de la grille"><p id="lnkGMsg"></p></div>
    <p id="msg" aria-live="polite"></p>
   </div>
@@ -425,7 +432,7 @@ $("cmS").oninput=e=>{const k=S.cur;S.calls[k].cm=e.target.value;save();
 /* ---- graphique d'évolution ---- */
 function evoSVG(pts,opt={}){
  if(pts.length<1)return "";
- const W=760,H=opt.h||230,L=44,Rr=92,T=18,B=34,iw=W-L-Rr,ih=H-T-B;
+ const W=760,H=opt.h||240,L=44,Rr=92,T=18,B=42,iw=W-L-Rr,ih=H-T-B;
  const n=Math.max(pts.length,2),x=i=>L+(pts.length===1?iw/2:34+(iw-68)*i/(n-1)),y=v=>T+ih*(1-v/100);
  const avg=pts.reduce((t,p)=>t+p.v,0)/pts.length;
  let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution des notes par appel" font-family="Barlow, Arial, sans-serif">`;
@@ -436,7 +443,7 @@ function evoSVG(pts,opt={}){
   g+=`<polyline points="${pts.map((p,i)=>x(i).toFixed(1)+","+y(p.v).toFixed(1)).join(" ")}" fill="none" stroke="#c4462b" stroke-width="2.5" stroke-linejoin="round"/>`}
  pts.forEach((p,i)=>{const c=p.v>=80?"#1d8a4f":p.v>=50?"#e3880f":"#d42a3c";
   g+=`<circle cx="${x(i)}" cy="${y(p.v)}" r="5.5" fill="#fff" stroke="${c}" stroke-width="3"/><text x="${x(i)}" y="${y(p.v)-11}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14202f">${Math.round(p.v)}%</text>
-  <text x="${x(i)}" y="${H-12}" text-anchor="middle" font-size="12" fill="#6b7380">Appel ${p.k+1}</text>`});
+  <text x="${x(i)}" y="${H-(p.d?18:12)}" text-anchor="middle" font-size="12" fill="#6b7380">Appel ${p.k+1}</text>${p.d?`<text x="${x(i)}" y="${H-4}" text-anchor="middle" font-size="11" fill="#9aa1ab">${p.d}</text>`:""}`});
  return g+"</svg>"}
 
 const phVal=(k,sc)=>S.calls[k].c.slice(sc.o,sc.o+sc.i.length).filter(Boolean).length/sc.i.length*100;
@@ -470,7 +477,7 @@ function phaseBars(K){if(!K.length)return"";const P=phaseInfo(K);
  let h=`<p class="evtx">Chaque barre montre la part de la phase réussie, en moyenne sur les appels. <b style="color:#1d8a4f">Point fort : ${phName(best.sc)}.</b> <b style="color:#d42a3c">À travailler en priorité : ${phName(worst.sc)}.</b></p><div class="phb">`;
  P.forEach(({sc,av,tr})=>{const l=LV(av);h+=`<div class="phr"><span class="phn"><i style="background:${sc.col}"></i>${phName(sc)}</span><span class="pht"><span style="width:${Math.max(2,av).toFixed(0)}%;background:${l.c}"></span></span><span class="phv">${Math.round(av)}%</span><span class="phl" style="color:${l.c};background:${l.bg}">${l.w}</span><span class="phtr ${tr==="en progrès"?"up":tr==="en baisse"?"down":""}">${tr}</span></div>`});
  return h+"</div>"}
-const evoPts=()=>[...Array(N).keys()].filter(k=>used(k)).map(k=>({k,v:score(k)}));
+const evoPts=()=>[...Array(N).keys()].filter(k=>used(k)).map(k=>({k,v:score(k),d:S.calls[k].d||""}));
 function drawEvo(){const pts=evoPts(),el=$("evo");if(!el)return;
  el.innerHTML=pts.length?evoSVG(pts):'<p class="empty">Le graphique apparaît dès qu\'un appel est noté.</p>';
  $("evoTx").innerHTML=pts.length?evoText(pts)+" Plus le point est haut, meilleure est la note.":"";
@@ -564,7 +571,7 @@ function makePDF(){
   doc.setDrawColor(...BAR);doc.setLineWidth(.9);for(let i=1;i<ep.length;i++)doc.line(px(i-1),py(ep[i-1].v),px(i),py(ep[i].v));
   ep.forEach((p,i)=>{const c=HEX(LV(p.v).c);doc.setFillColor(255,255,255);doc.setDrawColor(...c);doc.setLineWidth(1);doc.circle(px(i),py(p.v),1.8,"FD");
    doc.setFont("helvetica","bold");doc.setFontSize(10.5);doc.setTextColor(...INK);doc.text(Math.round(p.v)+"%",px(i),py(p.v)-3.5,{align:"center"});
-   doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(...MUT);doc.text("Appel "+(p.k+1)+(S.calls[p.k].eu?"\nEurêka "+S.calls[p.k].eu:""),px(i),gy+gh+5,{align:"center"})});
+   doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(...MUT);doc.text("Appel "+(p.k+1)+(S.calls[p.k].d?" - "+S.calls[p.k].d:"")+(S.calls[p.k].eu?"\nEurêka "+S.calls[p.k].eu:""),px(i),gy+gh+5,{align:"center"})});
   let y2=gy+gh+20;const P=phaseInfo(ep.map(p=>p.k)),best=P.reduce((m,p)=>p.av>m.av?p:m),worst=P.reduce((m,p)=>p.av<m.av?p:m);
   doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(...INK);doc.text("Évolution par phase",X0,y2);
   doc.setFont("helvetica","normal");doc.setFontSize(10.5);doc.setTextColor(57,66,79);doc.text("Chaque barre montre la part de la phase réussie, en moyenne sur les appels.",X0,y2+6);
@@ -666,6 +673,18 @@ function bindView(r){
  if(d)d.onclick=()=>{const x=pdfOne(r);if(!x){$("rcMsg").textContent="L'enregistrement PDF n'a pas pu se charger. Vérifiez la connexion puis réessayez.";return}try{x.doc.save(x.name)}catch(e){$("rcMsg").textContent="Le navigateur a bloqué l'enregistrement."}};
 }
 
+
+/* ---- reprendre une grille ou des fiches ---- */
+const isEmpty=k=>!used(k)&&!S.calls[k].eu&&!S.calls[k].cm.trim();
+function importLinks(text){const re=/#(grille|fiche)-([A-Za-z0-9_-]+)/g;let m,added=0,skipped=0,bad=0,found=0;
+ const put=(c,cons)=>{if(cons&&!S.cons)S.cons=cons;const k=[...Array(N).keys()].find(isEmpty);if(k===undefined){skipped++;return}S.calls[k]={c:c.c.slice(),m:c.m.slice(),eu:c.eu||"",cm:c.cm||"",d:c.d||""};added++};
+ while(m=re.exec(text)){found++;try{if(m[1]==="grille"){const st=decGrid(m[2]);st.calls.forEach(c=>{if(c.c.some(Boolean)||c.m.some(Boolean)||c.eu||c.cm)put(c,st.cons)})}else{const r=decRec(m[2]);put(r,r.cons)}}catch(e){bad++}}
+ if(added){const nx=[...Array(N).keys()].find(isEmpty);S.cur=nx===undefined?N-1:nx;save();draw();if($("cons"))$("cons").value=S.cons}
+ return{found,added,skipped,bad}}
+$("resB").onclick=()=>{$("resBox").hidden=!$("resBox").hidden;if(!$("resBox").hidden)$("resIn").focus()};
+$("resGo").onclick=()=>{const r=importLinks($("resIn").value);
+ $("resMsg").textContent=!r.found?"Aucun lien de grille ou de fiche reconnu.":r.added?`${r.added} appel${r.added>1?"s":""} repris. Notez le prochain appel, puis copiez le nouveau lien de la grille.${r.skipped?" "+r.skipped+" appel(s) non repris : la grille est pleine (10 appels).":""}`:r.bad?"Le lien est incomplet ou abîmé.":"La grille est pleine (10 appels) : faites une nouvelle grille.";
+ if(r.added)$("resIn").value=""};
 /* ---- lien de toute la grille ---- */
 const gridRecs=()=>S.calls.map((a,k)=>({k,a})).filter(({k,a})=>used(k)||a.eu||a.cm.trim());
 const encGrid=()=>{const L=gridRecs().map(({k,a})=>{let bits=0;a.c.forEach((v,i)=>{if(v)bits|=1<<i});a.m.forEach((v,i)=>{if(v)bits|=1<<(16+i)});return[k,a.eu,bits,a.d||"",a.cm.trim()]});
@@ -685,14 +704,14 @@ function gridHTML(st){
  const nb=K.filter(k=>used(k)).length,avg=nb?K.reduce((t,k)=>t+(used(k)?score(k):0),0)/nb:0;
  const SB={acc:["#1f5fae","#fff"],sol:["#fbe3cc","#14202f"],reb:["#f7dceb","#14202f"],con:["#3a92dc","#fff"],rem:["#d6efe1","#14202f"]};
  let h=`<div class="rc" style="max-width:1100px"><div class="rc-top"><h1>AUTO<span>DIAG</span></h1><p>Grille d'écoute · ${K.length} appel${K.length>1?"s":""}</p></div>
- <div class="rc-info"><div>Conseiller<b>${esc(S.cons)||"Non renseigné"}</b></div><div>Date<b>${esc(S.date||"")}</b></div><div>Appels écoutés<b>${nb}</b></div><div>Note moyenne<b>${nb?fr(avg):"-"}</b></div></div>
- <div class="rg-wrap"><table class="rg"><thead><tr><th class="l">Indicateur</th>${K.map(k=>`<th><b>Appel n°${k+1}</b>${S.calls[k].eu?"Eurêka "+esc(S.calls[k].eu):""}</th>`).join("")}</tr></thead><tbody>`;
+ <div class="rc-info"><div>Conseiller<b>${esc(S.cons)||"Non renseigné"}</b></div><div>${(()=>{const ds=K.map(k=>S.calls[k].d).filter(Boolean);return ds.length>1&&ds[0]!==ds[ds.length-1]?`Période<b>du ${esc(ds[0])} au ${esc(ds[ds.length-1])}</b>`:`Date<b>${esc(ds[0]||S.date||"")}</b>`})()}</div><div>Appels écoutés<b>${nb}</b></div><div>Note moyenne<b>${nb?fr(avg):"-"}</b></div></div>
+ <div class="rg-wrap"><table class="rg"><thead><tr><th class="l">Indicateur</th>${K.map(k=>`<th><b>Appel n°${k+1}</b>${S.calls[k].eu?"Eurêka "+esc(S.calls[k].eu):""}${S.calls[k].d?"<br>"+esc(S.calls[k].d):""}</th>`).join("")}</tr></thead><tbody>`;
  SECS.forEach(sc=>{h+=`<tr class="sec"><td class="l" colspan="${K.length+1}" style="background:${SB[sc.k][0]};color:${SB[sc.k][1]}">${sc.t}</td></tr>`;
   sc.i.forEach((t,j)=>{h+=`<tr><td class="l">${sc.o+j+1}. ${t}</td>${K.map(k=>S.calls[k].c[sc.o+j]?`<td><span class="ok" style="background:${sc.col}">✓</span></td>`:`<td><span class="no"></span></td>`).join("")}</tr>`})});
  h+=`<tr class="sec"><td class="l" colspan="${K.length+1}" style="background:var(--mal);color:#fff">MALUS</td></tr>`;
  MAL.forEach(([t,pt],m)=>{h+=`<tr><td class="l">${t} (-${pt})</td>${K.map(k=>S.calls[k].m[m]?`<td><span class="ok" style="background:var(--mal)">-</span></td>`:`<td><span class="no"></span></td>`).join("")}</tr>`});
  h+=`<tr class="tot"><td class="l">Note</td>${K.map(k=>`<td>${used(k)?fr(score(k)):"-"}</td>`).join("")}</tr></tbody></table></div>`;
- const ep=K.filter(k=>used(k)).map(k=>({k,v:score(k)}));
+ const ep=K.filter(k=>used(k)).map(k=>({k,v:score(k),d:S.calls[k].d||""}));
  if(ep.length>1)h+=`<div class="rc-evo"><h3>Évolution des notes</h3><p class="evtx">${evoText(ep)}</p>${evoSVG(ep)}</div><div class="rc-evo"><h3>Évolution par phase</h3>${phaseBars(ep.map(p=>p.k))}</div>`;
  const cms=K.filter(k=>S.calls[k].cm.trim());
  h+=`<div class="rc-cms"><h3>Commentaires</h3>${cms.length?cms.map(k=>`<p><b>Appel n°${k+1}${S.calls[k].eu?" (Eurêka "+esc(S.calls[k].eu)+")":""} :</b> ${esc(S.calls[k].cm.trim())}</p>`).join(""):"<p>Aucun commentaire.</p>"}</div><p class="rc-foot">C2 - Restreint</p></div>`;
@@ -700,9 +719,11 @@ function gridHTML(st){
 }
 function showGrid(t){let st;try{st=decGrid(t)}catch(e){document.body.classList.add("view");$("recap").innerHTML=`<p id="rcMsg">Ce lien de grille est incomplet ou abîmé.</p><div class="rc-acts"><a href="${location.pathname}">Ouvrir une grille</a></div>`;return}
  document.body.classList.add("view","gv");
- $("recap").innerHTML=`<div class="rc-acts" style="max-width:1100px"><button id="vPrt">Imprimer la grille</button><button id="vPdf">Enregistrer en PDF</button><a href="${location.pathname}">Ouvrir une grille vierge</a></div><p id="rcMsg" aria-live="polite" style="max-width:1100px"></p>`+gridHTML(st);
+ $("recap").innerHTML=`<div class="rc-acts" style="max-width:1100px"><button id="vPrt">Imprimer la grille</button><button id="vPdf">Enregistrer en PDF</button><button id="vRes" style="background:var(--bar)">Reprendre cette grille pour ajouter un appel</button><a href="${location.pathname}">Ouvrir une grille vierge</a></div><p id="rcMsg" aria-live="polite" style="max-width:1100px"></p>`+gridHTML(st);
  document.title="Autodiag"+(st.cons?" - "+st.cons:"")+" - Grille"+(st.date?" - "+st.date.replace(/\//g,"-"):"");
  $("vPrt").onclick=()=>{try{window.print()}catch(e){}};
+ $("vRes").onclick=()=>{const r=importLinks(location.hash);history.replaceState(null,"",location.pathname);route();
+  $("msg").textContent=r.added?`Grille reprise : ${r.added} appel${r.added>1?"s":""}. Notez le prochain appel, puis copiez le nouveau lien de la grille.`:"La grille est pleine (10 appels).";scrollTo(0,0)};
  $("vPdf").onclick=()=>{const saved=S;S=st;let r;try{r=makePDF()}finally{S=saved}
   if(!r){$("rcMsg").textContent="L'enregistrement PDF n'a pas pu se charger. Vérifiez la connexion puis réessayez.";return}try{r.doc.save(r.name)}catch(e){$("rcMsg").textContent="Le navigateur a bloqué l'enregistrement."}};
  scrollTo(0,0)}
