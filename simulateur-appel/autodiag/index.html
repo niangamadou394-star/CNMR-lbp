@@ -83,6 +83,16 @@ thead tr.eu th.cur .eui{border-color:var(--ink)}
 .cm-dot{display:block;width:6px;height:6px;border-radius:50%;background:var(--bar);margin:2px auto 0}
 .prcm{display:none}
 .gridcol{grid-area:grid;min-width:0;display:flex;flex-direction:column;gap:16px}
+.evtx{margin:2px 0 8px;font-size:14px;line-height:1.45;color:#39424f}
+.phb{display:flex;flex-direction:column;gap:8px;margin:4px 0 8px}
+.phr{display:grid;grid-template-columns:130px minmax(60px,1fr) 46px 96px 84px;align-items:center;gap:10px;font-size:14px}
+.phn{display:flex;align-items:center;gap:8px;font-weight:700;color:#14202f}.phn i{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.pht{height:14px;border-radius:7px;background:#eef0f3;overflow:hidden}.pht span{display:block;height:100%;border-radius:7px}
+.phv{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.phl{font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:6px;text-align:center}
+.phtr{font-size:12.5px;color:#6b7380}.phtr.up{color:#1d8a4f;font-weight:700}.phtr.down{color:#d42a3c;font-weight:700}
+@media (max-width:640px){.phr{grid-template-columns:100px 1fr 40px;row-gap:2px}.phl,.phtr{grid-column:2/-1}}
+@media print{.phr{font-size:11px;gap:6px;grid-template-columns:110px 1fr 38px 80px 70px}.pht{height:10px}.phl{font-size:10px;padding:1px 6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pht,.pht span,.phn i{-webkit-print-color-adjust:exact;print-color-adjust:exact}.evtx{font-size:11px;margin-bottom:4px}}
 .phleg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:4px 0 6px;font-size:13px;color:#39424f}.phleg span{display:inline-flex;align-items:center;gap:6px}.phleg i{display:inline-block;width:14px;height:4px;border-radius:2px}.phleg b{color:#14202f}
 .evo h3.ph{margin-top:14px}
 .evo{padding:14px 18px 10px}.evo h3{margin:0 0 4px;font-size:15px}
@@ -267,7 +277,7 @@ body.view #recap,body.one #recap{display:block}
   <div class="calls" id="calls"></div>
   <div class="scroll"><table id="tbl"></table></div>
  </div>
- <div class="card evo" id="evoCard"><h3>Évolution des notes</h3><div id="evo"></div><h3 class="ph">Évolution par phase</h3><div id="evoPh"></div></div>
+ <div class="card evo" id="evoCard"><h3>Évolution des notes</h3><p class="evtx" id="evoTx"></p><div id="evo"></div><h3 class="ph">Évolution par phase</h3><div id="evoPh"></div></div>
  </div>
 
  <aside class="left">
@@ -415,13 +425,14 @@ $("cmS").oninput=e=>{const k=S.cur;S.calls[k].cm=e.target.value;save();
 /* ---- graphique d'évolution ---- */
 function evoSVG(pts,opt={}){
  if(pts.length<1)return "";
- const W=760,H=opt.h||230,L=44,Rr=16,T=18,B=34,iw=W-L-Rr,ih=H-T-B;
+ const W=760,H=opt.h||230,L=44,Rr=92,T=18,B=34,iw=W-L-Rr,ih=H-T-B;
  const n=Math.max(pts.length,2),x=i=>L+(pts.length===1?iw/2:34+(iw-68)*i/(n-1)),y=v=>T+ih*(1-v/100);
  const avg=pts.reduce((t,p)=>t+p.v,0)/pts.length;
  let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution des notes par appel" font-family="Barlow, Arial, sans-serif">`;
- [0,25,50,75,100].forEach(v=>{g+=`<line x1="${L}" x2="${W-Rr}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e6ea" stroke-width="1"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="#6b7380">${v}%</text>`});
+ [[100,80,"#1d8a4f","Très bien"],[80,50,"#e3880f","Moyen"],[50,0,"#d42a3c","À travailler"]].forEach(([a,b,c,w])=>{g+=`<rect x="${L}" y="${y(a)}" width="${iw}" height="${y(b)-y(a)}" fill="${c}" opacity=".07"/><text x="${W-Rr+8}" y="${((y(a)+y(b))/2+4).toFixed(1)}" font-size="12.5" font-weight="700" fill="${c}">${w}</text>`});
+ [0,50,80,100].forEach(v=>{g+=`<line x1="${L}" x2="${W-Rr}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e6ea" stroke-width="1"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="#6b7380">${v}%</text>`});
  g+=`<line x1="${L}" x2="${W-Rr}" y1="${y(avg)}" y2="${y(avg)}" stroke="#6b7380" stroke-width="1.2" stroke-dasharray="5 4"/><text x="${W-Rr}" y="${y(avg)-6}" text-anchor="end" font-size="12" fill="#6b7380">Moyenne ${fr(avg)}</text>`;
- if(pts.length>1){g+=`<path d="M${pts.map((p,i)=>x(i).toFixed(1)+" "+y(p.v).toFixed(1)).join(" L")} L${x(pts.length-1).toFixed(1)} ${y(0)} L${x(0).toFixed(1)} ${y(0)}Z" fill="#c4462b" opacity=".08"/>`;
+ if(pts.length>1){
   g+=`<polyline points="${pts.map((p,i)=>x(i).toFixed(1)+","+y(p.v).toFixed(1)).join(" ")}" fill="none" stroke="#c4462b" stroke-width="2.5" stroke-linejoin="round"/>`}
  pts.forEach((p,i)=>{const c=p.v>=80?"#1d8a4f":p.v>=50?"#e3880f":"#d42a3c";
   g+=`<circle cx="${x(i)}" cy="${y(p.v)}" r="5.5" fill="#fff" stroke="${c}" stroke-width="3"/><text x="${x(i)}" y="${y(p.v)-11}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14202f">${Math.round(p.v)}%</text>
@@ -443,11 +454,28 @@ function phaseSVG(K){
   P.forEach(p=>{g+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="#fff" stroke="${sc.col}" stroke-width="2.2"/>`})});
  K.forEach((k,i)=>{g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="#6b7380">Appel ${k+1}</text>`});
  return leg+g+"</svg>"}
+
+/* ---- lecture simple des graphiques ---- */
+const LV=v=>v>=80?{w:"Très bien",c:"#1d8a4f",bg:"#e3f4ea"}:v>=50?{w:"Moyen",c:"#c26d08",bg:"#fdf0dc"}:{w:"À travailler",c:"#d42a3c",bg:"#fde4e7"};
+const phName=sc=>sc.t.charAt(0)+sc.t.slice(1).toLowerCase();
+function evoText(pts){if(!pts.length)return"";
+ if(pts.length===1)return `Un seul appel noté pour l'instant : <b>${Math.round(pts[0].v)}%</b> (${LV(pts[0].v).w.toLowerCase()}). Notez d'autres appels pour voir la progression.`;
+ const a=pts[0],b=pts[pts.length-1],d=Math.round(b.v-a.v),best=pts.reduce((m,p)=>p.v>m.v?p:m);
+ const t=d>=5?`<b style="color:#1d8a4f">La note monte</b> : +${d} points entre l'appel ${a.k+1} et l'appel ${b.k+1}.`:d<=-5?`<b style="color:#d42a3c">La note baisse</b> : ${d} points entre l'appel ${a.k+1} et l'appel ${b.k+1}.`:`<b>La note reste stable</b> entre l'appel ${a.k+1} et l'appel ${b.k+1}.`;
+ return t+` Meilleur appel : n°${best.k+1} (${Math.round(best.v)}%).`}
+function phaseInfo(K){return SECS.map(sc=>{const vals=K.map(k=>phVal(k,sc)),av=vals.reduce((t,v)=>t+v,0)/vals.length;let tr="";
+ if(vals.length>1){const d=vals[vals.length-1]-vals[0];tr=d>=10?"en progrès":d<=-10?"en baisse":"stable"}return{sc,av,tr}})}
+function phaseBars(K){if(!K.length)return"";const P=phaseInfo(K);
+ const best=P.reduce((m,p)=>p.av>m.av?p:m),worst=P.reduce((m,p)=>p.av<m.av?p:m);
+ let h=`<p class="evtx">Chaque barre montre la part de la phase réussie, en moyenne sur les appels. <b style="color:#1d8a4f">Point fort : ${phName(best.sc)}.</b> <b style="color:#d42a3c">À travailler en priorité : ${phName(worst.sc)}.</b></p><div class="phb">`;
+ P.forEach(({sc,av,tr})=>{const l=LV(av);h+=`<div class="phr"><span class="phn"><i style="background:${sc.col}"></i>${phName(sc)}</span><span class="pht"><span style="width:${Math.max(2,av).toFixed(0)}%;background:${l.c}"></span></span><span class="phv">${Math.round(av)}%</span><span class="phl" style="color:${l.c};background:${l.bg}">${l.w}</span><span class="phtr ${tr==="en progrès"?"up":tr==="en baisse"?"down":""}">${tr}</span></div>`});
+ return h+"</div>"}
 const evoPts=()=>[...Array(N).keys()].filter(k=>used(k)).map(k=>({k,v:score(k)}));
 function drawEvo(){const pts=evoPts(),el=$("evo");if(!el)return;
  el.innerHTML=pts.length?evoSVG(pts):'<p class="empty">Le graphique apparaît dès qu\'un appel est noté.</p>';
- const K=pts.map(p=>p.k);$("evoPh").innerHTML=K.length?phaseSVG(K):'<p class="empty">Le graphique apparaît dès qu\'un appel est noté.</p>';
- const pe=$("pevo");if(pe)pe.innerHTML=pts.length>1?"<h3>Évolution des notes</h3>"+evoSVG(pts,{h:230})+"<h3 style=\"margin-top:5mm\">Évolution par phase</h3>"+phaseSVG(K):""}
+ $("evoTx").innerHTML=pts.length?evoText(pts)+" Plus le point est haut, meilleure est la note.":"";
+ const K=pts.map(p=>p.k);$("evoPh").innerHTML=K.length?phaseBars(K):'<p class="empty">Le graphique apparaît dès qu\'un appel est noté.</p>';
+ const pe=$("pevo");if(pe)pe.innerHTML=pts.length>1?"<h3>Évolution des notes</h3>"+evoSVG(pts,{h:230})+"<h3 style=\"margin-top:5mm\">Évolution par phase</h3>"+phaseBars(K):""}
 function fillPrint(){
  const nb=S.calls.filter((_,k)=>used(k)).length,avg=nb?S.calls.reduce((t,_,k)=>t+(used(k)?score(k):0),0)/nb:0;
  const d=new Date();$("pName").textContent=S.cons||"................................";
@@ -524,25 +552,29 @@ function makePDF(){
    lines.forEach((ln,i)=>{if(y>200){foot();doc.addPage();y=14}if(i===0){doc.setFont("helvetica","bold");doc.setTextColor(...INK);doc.text(lab,X0,y+3);doc.setFont("helvetica","normal")}doc.setTextColor(57,66,79);doc.text(ln,X0+lw,y+3);y+=5});y+=1.2})}
  const ep=[...Array(N).keys()].filter(k=>used(k)).map(k=>({k,v:score(k)}));
  if(ep.length>1){foot();doc.addPage();
+  const plain=h=>h.replace(/<[^>]+>/g,"");
   doc.setFont("helvetica","bold");doc.setFontSize(18);doc.setTextColor(...INK);doc.text("AUTO",X0,16);const aw2=doc.getTextWidth("AUTO");doc.setTextColor(...BAR);doc.text("DIAG",X0+aw2,16);
-  doc.setFontSize(13);doc.setTextColor(...INK);doc.text("Évolution des notes",X0,28);
   doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(...MUT);doc.text((S.cons?"Conseiller : "+S.cons+"   ":"")+"Date : "+ds,X0+W,16,{align:"right"});
-  const gx=X0+16,gy=36,gw=W-24,gh=58,px=i=>gx+12+((gw-24)*i/(ep.length-1)),py=v=>gy+gh*(1-v/100),av=ep.reduce((t,p)=>t+p.v,0)/ep.length;
-  [0,25,50,75,100].forEach(v=>{doc.setDrawColor(...LINE);doc.setLineWidth(.25);doc.line(gx,py(v),gx+gw,py(v));doc.setFontSize(9);doc.setTextColor(...MUT);doc.text(v+"%",gx-3,py(v)+1.2,{align:"right"})});
-  doc.setDrawColor(...MUT);doc.setLineWidth(.35);doc.setLineDashPattern([1.6,1.4],0);doc.line(gx,py(av),gx+gw,py(av));doc.setLineDashPattern([],0);doc.setFontSize(9.5);doc.text("Moyenne "+fr(av),gx+gw,py(av)-2,{align:"right"});
+  doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(...INK);doc.text("Évolution des notes",X0,27);
+  doc.setFont("helvetica","normal");doc.setFontSize(10.5);doc.setTextColor(57,66,79);doc.text(plain(evoText(ep))+" Plus le point est haut, meilleure est la note.",X0,33);
+  const gx=X0+16,gy=38,gw=W-46,gh=62,px=i=>gx+12+((gw-24)*i/(ep.length-1)),py=v=>gy+gh*(1-v/100),av=ep.reduce((t,p)=>t+p.v,0)/ep.length;
+  [[100,80,[227,244,234],[29,138,79],"Très bien"],[80,50,[253,240,220],[194,109,8],"Moyen"],[50,0,[253,228,231],[212,42,60],"À travailler"]].forEach(([a,b,bg,c,w])=>{doc.setFillColor(...bg);doc.rect(gx,py(a),gw,py(b)-py(a),"F");doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(...c);doc.text(w,gx+gw+3,(py(a)+py(b))/2+1.2)});
+  [0,50,80,100].forEach(v=>{doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(...MUT);doc.text(v+"%",gx-3,py(v)+1.2,{align:"right"})});
+  doc.setDrawColor(...MUT);doc.setLineWidth(.35);doc.setLineDashPattern([1.6,1.4],0);doc.line(gx,py(av),gx+gw,py(av));doc.setLineDashPattern([],0);doc.setFontSize(9.5);doc.text("Moyenne "+fr(av),gx+gw-2,py(av)-2,{align:"right"});
   doc.setDrawColor(...BAR);doc.setLineWidth(.9);for(let i=1;i<ep.length;i++)doc.line(px(i-1),py(ep[i-1].v),px(i),py(ep[i].v));
-  ep.forEach((p,i)=>{const c=p.v>=80?[29,138,79]:p.v>=50?[227,136,15]:[212,42,60];doc.setFillColor(255,255,255);doc.setDrawColor(...c);doc.setLineWidth(1);doc.circle(px(i),py(p.v),1.8,"FD");
-   doc.setFont("helvetica","bold");doc.setFontSize(10.5);doc.setTextColor(...INK);doc.text(Math.round(p.v)+"%",px(i),py(p.v)-4,{align:"center"});
-   doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(...MUT);doc.text("Appel "+(p.k+1)+(S.calls[p.k].eu?"\nEurêka "+S.calls[p.k].eu:""),px(i),gy+gh+6,{align:"center"})});
-  const hy=gy+gh+22;doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(...INK);doc.text("Évolution par phase",X0,hy);
-  let lx=X0+50;SECS.forEach(sc=>{const c=HEX(sc.col),av=ep.reduce((t,p)=>t+phVal(p.k,sc),0)/ep.length;doc.setFillColor(...c);doc.rect(lx,hy-2.6,6,1.8,"F");doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(57,66,79);
-   const lab=sc.t.charAt(0)+sc.t.slice(1).toLowerCase()+" "+Math.round(av)+"%";doc.text(lab,lx+8,hy-.8);lx+=12+doc.getTextWidth(lab)+6});
-  const qy=hy+8,qh=62,qx=i=>gx+12+((gw-24)*i/(ep.length-1)),qv=v=>qy+qh*(1-v/100);
-  [0,25,50,75,100].forEach(v=>{doc.setDrawColor(...LINE);doc.setLineWidth(.25);doc.line(gx,qv(v),gx+gw,qv(v));doc.setFontSize(9);doc.setTextColor(...MUT);doc.text(v+"%",gx-3,qv(v)+1.2,{align:"right"})});
-  SECS.forEach((sc,si)=>{const c=HEX(sc.col),off=(si-2)*.6;doc.setDrawColor(...c);doc.setLineWidth(.8);if(DASH[sc.k])doc.setLineDashPattern([2.2,1.3],0);
-   for(let i=1;i<ep.length;i++)doc.line(qx(i-1),qv(phVal(ep[i-1].k,sc))+off,qx(i),qv(phVal(ep[i].k,sc))+off);doc.setLineDashPattern([],0);
-   ep.forEach((p,i)=>{doc.setFillColor(255,255,255);doc.setLineWidth(.6);doc.circle(qx(i),qv(phVal(p.k,sc))+off,1.2,"FD")})});
-  ep.forEach((p,i)=>{doc.setFontSize(9.5);doc.setTextColor(...MUT);doc.text("Appel "+(p.k+1),qx(i),qy+qh+6,{align:"center"})})}
+  ep.forEach((p,i)=>{const c=HEX(LV(p.v).c);doc.setFillColor(255,255,255);doc.setDrawColor(...c);doc.setLineWidth(1);doc.circle(px(i),py(p.v),1.8,"FD");
+   doc.setFont("helvetica","bold");doc.setFontSize(10.5);doc.setTextColor(...INK);doc.text(Math.round(p.v)+"%",px(i),py(p.v)-3.5,{align:"center"});
+   doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(...MUT);doc.text("Appel "+(p.k+1)+(S.calls[p.k].eu?"\nEurêka "+S.calls[p.k].eu:""),px(i),gy+gh+5,{align:"center"})});
+  let y2=gy+gh+20;const P=phaseInfo(ep.map(p=>p.k)),best=P.reduce((m,p)=>p.av>m.av?p:m),worst=P.reduce((m,p)=>p.av<m.av?p:m);
+  doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(...INK);doc.text("Évolution par phase",X0,y2);
+  doc.setFont("helvetica","normal");doc.setFontSize(10.5);doc.setTextColor(57,66,79);doc.text("Chaque barre montre la part de la phase réussie, en moyenne sur les appels.",X0,y2+6);
+  doc.setFont("helvetica","bold");doc.setTextColor(29,138,79);const t1="Point fort : "+phName(best.sc)+".";doc.text(t1,X0+128,y2+6);doc.setTextColor(212,42,60);doc.text("À travailler en priorité : "+phName(worst.sc)+".",X0+132+doc.getTextWidth(t1),y2+6);
+  y2+=12;P.forEach(({sc,av,tr})=>{const l=LV(av),c=HEX(l.c);doc.setFillColor(...HEX(sc.col));doc.circle(X0+2,y2+2.6,1.5,"F");
+   doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(...INK);doc.text(phName(sc),X0+6,y2+3.8);
+   const bx=X0+40,bw=150;doc.setFillColor(238,240,243);doc.roundedRect(bx,y2+.8,bw,4.6,2.3,2.3,"F");doc.setFillColor(...c);doc.roundedRect(bx,y2+.8,Math.max(4.6,bw*av/100),4.6,2.3,2.3,"F");
+   doc.text(Math.round(av)+"%",bx+bw+14,y2+3.9,{align:"right"});doc.setFillColor(...HEX(l.bg));doc.roundedRect(bx+bw+18,y2,26,6.2,1.5,1.5,"F");doc.setFontSize(9.5);doc.setTextColor(...c);doc.text(l.w,bx+bw+31,y2+4.2,{align:"center"});
+   if(tr){doc.setFont("helvetica",tr==="stable"?"normal":"bold");doc.setTextColor(...(tr==="en progrès"?[29,138,79]:tr==="en baisse"?[212,42,60]:MUT));doc.text(tr,bx+bw+50,y2+4.2)}
+   y2+=9.5})}
  foot();
  return {doc,name:"Autodiag"+(S.cons?" - "+S.cons:"")+" - "+ds.replace(/\//g,"-")+".pdf"};
 }
@@ -661,7 +693,7 @@ function gridHTML(st){
  MAL.forEach(([t,pt],m)=>{h+=`<tr><td class="l">${t} (-${pt})</td>${K.map(k=>S.calls[k].m[m]?`<td><span class="ok" style="background:var(--mal)">-</span></td>`:`<td><span class="no"></span></td>`).join("")}</tr>`});
  h+=`<tr class="tot"><td class="l">Note</td>${K.map(k=>`<td>${used(k)?fr(score(k)):"-"}</td>`).join("")}</tr></tbody></table></div>`;
  const ep=K.filter(k=>used(k)).map(k=>({k,v:score(k)}));
- if(ep.length>1)h+=`<div class="rc-evo"><h3>Évolution des notes</h3>${evoSVG(ep)}</div><div class="rc-evo"><h3>Évolution par phase</h3>${phaseSVG(ep.map(p=>p.k))}</div>`;
+ if(ep.length>1)h+=`<div class="rc-evo"><h3>Évolution des notes</h3><p class="evtx">${evoText(ep)}</p>${evoSVG(ep)}</div><div class="rc-evo"><h3>Évolution par phase</h3>${phaseBars(ep.map(p=>p.k))}</div>`;
  const cms=K.filter(k=>S.calls[k].cm.trim());
  h+=`<div class="rc-cms"><h3>Commentaires</h3>${cms.length?cms.map(k=>`<p><b>Appel n°${k+1}${S.calls[k].eu?" (Eurêka "+esc(S.calls[k].eu)+")":""} :</b> ${esc(S.calls[k].cm.trim())}</p>`).join(""):"<p>Aucun commentaire.</p>"}</div><p class="rc-foot">C2 - Restreint</p></div>`;
  return h}finally{S=saved}
