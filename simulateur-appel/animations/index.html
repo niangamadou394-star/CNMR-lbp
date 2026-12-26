@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Espace ADC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,600&family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --navy:#0B1D40;--navy2:#13306A;--yel:#FFCE00;--yel2:#FFF4C2;
+ --bg:#F6F4EE;--paper:#FFFFFF;--ink:#0D1424;--ink2:#3A4458;--mut:#6B7385;--line:#E7E3D9;
+ --disp:'Fraunces',Georgia,serif;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--sans:'Inter',system-ui,sans-serif;--hand:'Caveat',cursive;
+ --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+/* ---------- top ---------- */
+.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:40}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:baseline;gap:12px;min-width:0}
+.brand b{font-family:var(--disp);font-style:italic;font-weight:600;font-size:24px;letter-spacing:.2px;white-space:nowrap}
+.brand b i{font-style:normal;color:var(--yel)}
+.brand span{font-size:12.5px;color:rgba(255,255,255,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:4px}
+.tab{padding:9px 14px;border-radius:999px;font-weight:600;font-size:14px;color:rgba(255,255,255,.72);transition:background .2s,color .2s;white-space:nowrap}
+.tab:hover{color:#fff;background:rgba(255,255,255,.08)}
+.tab.on{background:var(--yel);color:var(--navy)}
+.tab .cnt{font-family:var(--cond);font-weight:700;margin-left:4px}
+
+/* ---------- hero ---------- */
+.hero{background:var(--navy);color:#fff;padding:28px 0 56px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(255,206,0,.22),rgba(255,206,0,0) 62%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero h1{font-family:var(--disp);font-weight:500;font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.5px}
+.hero h1 em{font-style:italic;color:var(--yel)}
+.hero p{margin-top:14px;max-width:560px;color:rgba(255,255,255,.75);font-size:16px}
+.hand{font-family:var(--hand);color:var(--yel);font-size:26px;line-height:1;display:inline-block;transform:rotate(-3deg);margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.kpi b{display:block;font-family:var(--cond);font-weight:800;font-size:clamp(44px,6vw,72px);line-height:.9;color:#fff}
+.kpi span{font-size:13px;color:rgba(255,255,255,.65)}
+.cta{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .15s var(--ease),background .2s}
+.btn:active{transform:scale(.97)}
+.btn.y{background:var(--yel);color:var(--navy)}
+.btn.y:hover{background:#ffd93a}
+.btn.g{background:rgba(255,255,255,.1);color:#fff}
+.btn.g:hover{background:rgba(255,255,255,.18)}
+.btn.n{background:var(--navy);color:#fff}
+.btn.n:hover{background:var(--navy2)}
+.btn.l{background:#EEEBE2;color:var(--ink)}
+.btn.l:hover{background:#E4E0D4}
+.btn svg{width:18px;height:18px}
+
+/* ---------- layout ---------- */
+main{padding:36px 0 80px}
+.view{animation:vin .35s var(--ease)}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cat{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;align-items:start}
+.cat>*{min-width:0}
+.side>div{min-width:0}
+.side{position:sticky;top:88px;display:flex;flex-direction:column;gap:26px}
+.side h4{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:8px;font-weight:700}
+.flist{display:flex;flex-direction:column;gap:2px}
+.fbtn{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;text-align:left;font-size:14.5px;color:var(--ink2);transition:background .15s}
+.fbtn:hover{background:#EEEBE2}
+.fbtn.on{background:var(--paper);color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(13,20,36,.06)}
+.fbtn i{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.fbtn em{margin-left:auto;font-style:normal;font-family:var(--cond);font-weight:700;font-size:15px;color:var(--mut)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{padding:6px 12px;border-radius:999px;background:#EEEBE2;font-size:13.5px;font-weight:600;color:var(--ink2);transition:background .15s,color .15s}
+.seg button.on{background:var(--navy);color:#fff}
+.reset{font-size:13.5px;font-weight:600;color:var(--navy);text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;height:50px;border-radius:999px;border:0;background:var(--paper);padding:0 20px 0 48px;font-size:16px;box-shadow:0 1px 2px rgba(13,20,36,.06)}
+.search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mut)}
+.sort{height:50px;border-radius:999px;border:0;background:var(--paper);padding:0 16px;font-weight:600;box-shadow:0 1px 2px rgba(13,20,36,.06)}
+.count{font-size:14px;color:var(--mut);margin:14px 0 8px}
+.count b{font-family:var(--cond);font-size:20px;color:var(--ink);font-weight:700}
+
+.list{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:6px minmax(0,1fr) auto;gap:18px;align-items:center;padding:16px 14px 16px 0;border-radius:14px;cursor:pointer;transition:background .15s;opacity:0;animation:rin .4s var(--ease) forwards}
+@keyframes rin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.row+.row{margin-top:2px}
+.row:hover{background:var(--paper)}
+.row .bar6{align-self:stretch;border-radius:3px;background:var(--c)}
+.row h3{font-family:var(--disp);font-weight:500;font-size:22px;line-height:1.2;letter-spacing:-.2px}
+.row .th{font-size:12.5px;font-weight:700;color:var(--c);letter-spacing:.02em}
+.row p{color:var(--ink2);font-size:14px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:760px}
+.meta{display:flex;align-items:center;gap:18px}
+.mv{text-align:right;min-width:52px}
+.mv b{display:block;font-family:var(--cond);font-weight:700;font-size:24px;line-height:1}
+.mv span{font-size:11.5px;color:var(--mut)}
+.star{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#B7B2A5;transition:color .2s,background .2s,transform .2s}
+.star:hover{background:#EEEBE2;color:var(--ink2)}
+.star.on{color:#E0A800}
+.star.on svg{fill:currentColor}
+.star.pop{animation:pop .35s var(--ease)}
+@keyframes pop{50%{transform:scale(1.3)}}
+.star svg{width:20px;height:20px}
+.empty{padding:50px 0;text-align:center;color:var(--mut)}
+.empty b{display:block;font-family:var(--disp);font-size:24px;color:var(--ink);font-weight:500;margin-bottom:6px}
+
+/* ---------- panel ---------- */
+.ov{position:fixed;inset:0;background:rgba(11,29,64,.45);backdrop-filter:blur(2px);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.on{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);z-index:70;transform:translateX(104%);transition:transform .38s var(--ease);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(11,29,64,.2)}
+.panel{visibility:hidden;transition:transform .38s var(--ease),visibility 0s .38s}
+.panel.on{transform:none;visibility:visible;transition:transform .38s var(--ease)}
+.ph{background:var(--navy);color:#fff;padding:22px 26px 26px;position:relative;padding-top:max(22px,env(safe-area-inset-top,0px))}
+.ph .x{position:absolute;right:16px;top:max(16px,env(safe-area-inset-top,0px));width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.ph .x:hover{background:rgba(255,255,255,.2)}
+.ph .th{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--c2)}
+.ph h2{font-family:var(--disp);font-weight:500;font-size:34px;line-height:1.08;margin:8px 48px 18px 0}
+.ph .k{display:flex;gap:30px}
+.ph .k b{display:block;font-family:var(--cond);font-weight:800;font-size:44px;line-height:.9}
+.ph .k span{font-size:12.5px;color:rgba(255,255,255,.65)}
+.pb{padding:24px 26px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:22px}
+.pb h5{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:700;margin-bottom:6px}
+.pb p{font-size:16px;color:var(--ink2);line-height:1.6}
+.dot{background:var(--yel2);border-radius:14px;padding:14px 16px}
+.dot p{color:var(--ink)}
+.dot small{display:block;margin-top:6px;color:#8a6d00;font-size:12.5px}
+.pacts{display:flex;flex-wrap:wrap;gap:8px}
+.pnav{display:flex;justify-content:space-between;padding:14px 26px;padding-bottom:max(14px,env(safe-area-inset-bottom,0px));background:var(--paper)}
+.pnav button{font-weight:600;color:var(--navy);padding:8px 4px}
+.pnav button:disabled{opacity:.3;cursor:default}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;transition:opacity .25s,transform .25s var(--ease);z-index:90;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.cpybox{display:flex;gap:6px;width:100%}
+.cpybox input{flex:1;min-width:0;border:0;background:var(--paper);border-radius:10px;padding:8px 10px;font-size:13px}
+
+/* ---------- tirage ---------- */
+.draw{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(11,29,64,.92);opacity:0;pointer-events:none;transition:opacity .3s}
+.draw.on{opacity:1;pointer-events:auto}
+.dbox{text-align:center;color:#fff;padding:24px;width:min(720px,100%)}
+.dbox .hand{font-size:30px}
+.reel{height:120px;overflow:hidden;margin:16px 0 8px;position:relative;-webkit-mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
+.reel div{font-family:var(--disp);font-weight:500;font-size:clamp(30px,6vw,54px);line-height:120px;white-space:nowrap}
+.dmeta{min-height:24px;color:rgba(255,255,255,.7);font-size:15px}
+.dacts{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap;opacity:0;transition:opacity .3s}
+.dacts.on{opacity:1}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:85}
+
+/* ---------- sélection ---------- */
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.sec-h h2{font-family:var(--disp);font-weight:500;font-size:40px;line-height:1.05}
+.sec-h h2 em{font-style:italic;color:var(--navy2)}
+.sec-h p{color:var(--mut);max-width:560px}
+.sel{display:grid;grid-template-columns:6px 150px minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 14px 14px 0;border-radius:14px}
+.sel:hover{background:var(--paper)}
+.sel .bar6{align-self:stretch;border-radius:3px;background:var(--c)}
+.sel input[type=date]{border:0;background:#EEEBE2;border-radius:10px;padding:8px 10px;font-weight:600;font-size:14px;width:100%}
+.sel h3{font-family:var(--disp);font-weight:500;font-size:20px;cursor:pointer}
+.sel .note{width:100%;border:0;background:transparent;border-bottom:1px dashed #CFC9BA;padding:4px 0;font-size:14px;color:var(--ink2);margin-top:2px}
+.sel .note:focus{outline:none;border-bottom-color:var(--navy)}
+.sel .rm{color:var(--mut);font-size:13px;font-weight:600;padding:8px}
+.sel .rm:hover{color:#C4262B}
+.month{font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:22px 0 4px}
+
+/* ---------- ressources ---------- */
+.rgroups{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:36px 48px}
+.rg h3{font-family:var(--disp);font-style:italic;font-weight:600;font-size:24px;margin-bottom:8px;color:var(--navy2)}
+.ri{padding:12px 0}
+.ri+.ri{border-top:1px solid var(--line)}
+.ri b{font-weight:700;font-size:15.5px;display:block}
+.ri p{font-size:14px;color:var(--ink2);margin-top:2px}
+.ri .lk{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.ri .nolk{display:inline-block;margin-top:6px;font-size:12.5px;color:#8a6d00;background:var(--yel2);padding:2px 8px;border-radius:6px}
+
+/* ---------- équipe ---------- */
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:40px}
+.team h3{font-family:var(--cond);font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
+.mem{display:flex;align-items:center;gap:14px;padding:8px 0}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--cond);font-weight:700;font-size:18px;flex:0 0 auto}
+.mem b{font-family:var(--disp);font-weight:500;font-size:20px;display:block;line-height:1.1}
+.mem span{font-size:13px;color:var(--mut)}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+ .hero .wrap{grid-template-columns:1fr;gap:26px}
+ .cat{grid-template-columns:1fr;gap:18px}
+ .side{position:static;flex-direction:column;gap:14px}
+ .flist{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px;scrollbar-width:none}
+ .fbtn{white-space:nowrap;background:#EEEBE2;border-radius:999px}
+ .fbtn em{margin-left:4px}
+ .brand span{display:none}
+}
+@media (max-width:720px){
+ .top .wrap{height:auto;flex-direction:column;align-items:stretch;gap:8px;padding-block:10px}
+ .tabs{display:grid;grid-template-columns:auto auto auto auto;justify-content:space-between;gap:2px}
+ .tab{padding:8px 10px;font-size:13px}
+ .row{grid-template-columns:5px minmax(0,1fr);row-gap:8px;padding-right:6px}
+ .row .meta{grid-column:2;justify-content:flex-start}
+ .mv{text-align:left}
+ .row h3{font-size:20px}
+ .sel{grid-template-columns:5px minmax(0,1fr);row-gap:6px}
+ .sel>*:not(.bar6){grid-column:2}
+ .sec-h h2{font-size:32px}
+ .kpis{gap:10px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.row{opacity:1}}
+
+/* ---------- print ---------- */
+.pfiche{display:none}
+@media print{
+ @page{size:A4;margin:14mm}
+ body{background:#fff}
+ body>*:not(.pfiche){display:none!important}
+ .pfiche{display:block;font-size:12pt;color:#000}
+ .pfiche h1{font-family:var(--disp);font-weight:500;font-size:28pt;margin:4pt 0 10pt}
+ .pfiche .th{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:10pt}
+ .pfiche .k{display:flex;gap:30pt;margin-bottom:14pt}
+ .pfiche .k b{font-family:var(--cond);font-size:30pt;display:block;line-height:1}
+ .pfiche h5{font-size:9pt;letter-spacing:.12em;text-transform:uppercase;color:#555;margin:14pt 0 4pt}
+ .pfiche table{width:100%;border-collapse:collapse;font-size:10.5pt}
+ .pfiche td,.pfiche th{padding:5pt 6pt;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}
+ .pfiche .foot{margin-top:18pt;font-size:9pt;color:#666}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="brand"><b>Espace <i>ADC</i></b><span>CNMR Clermont-Ferrand · La Banque Postale</span></div>
+  <nav class="tabs" aria-label="Sections">
+   <button class="tab on" data-v="anim">Animations</button>
+   <button class="tab" data-v="sel">Ma sélection<span class="cnt" id="selCnt"></span></button>
+   <button class="tab" data-v="res">Ressources</button>
+   <button class="tab" data-v="team">Équipe</button>
+  </nav>
+ </div>
+</header>
+
+<section class="hero" id="hero">
+ <div class="wrap">
+  <div>
+   <span class="hand">Prêt à animer ?</span>
+   <h1>Trouvez l'animation <em>qui fera vibrer</em> votre équipe.</h1>
+   <p>Toutes les animations des ADC au même endroit : filtrez par thème, par durée ou par taille de groupe, gardez vos préférées et planifiez-les.</p>
+   <div class="cta">
+    <button class="btn y" id="drawBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>Tirer une animation au hasard</button>
+    <button class="btn g" id="quickBtn">Une idée en 15 min ou moins</button>
+   </div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</section>
+
+<main class="wrap">
+ <section class="view" id="v-anim">
+  <div class="cat">
+   <aside class="side" aria-label="Filtres">
+    <div><h4>Thème</h4><div class="flist" id="fTheme"></div></div>
+    <div><h4>Durée</h4><div class="seg" id="fDur"></div></div>
+    <div><h4>Taille du groupe</h4><div class="seg" id="fGrp"></div></div>
+    <button class="reset" id="fReset" hidden>Effacer les filtres</button>
+   </aside>
+   <div>
+    <div class="bar">
+     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Chercher une animation, un mot (quiz, épargne, équipe...)" aria-label="Rechercher"></label>
+     <select class="sort" id="sort" aria-label="Trier"><option value="az">De A à Z</option><option value="short">Les plus courtes</option><option value="big">Les plus grands groupes</option></select>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="list" id="list"></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="view" id="v-sel" hidden>
+  <div class="sec-h"><div><h2>Ma <em>sélection</em></h2><p>Vos animations favorites, rangées par date prévue. Elles restent sur cet ordinateur, dans ce navigateur.</p></div>
+   <div class="pacts"><button class="btn n" id="selPrint">Imprimer le planning</button><button class="btn l" id="selClear">Tout retirer</button></div></div>
+  <div id="selList"></div>
+ </section>
+
+ <section class="view" id="v-res" hidden>
+  <div class="sec-h"><div><h2>Les <em>ressources</em></h2><p>Kits, guides et modèles pour préparer et animer. Les documents marqués « lien à ajouter » n'ont pas encore de fichier rattaché.</p></div></div>
+  <div class="rgroups" id="resList"></div>
+ </section>
+
+ <section class="view" id="v-team" hidden>
+  <div class="sec-h"><div><h2>L'<em>équipe</em> ADC</h2><p>Les animateurs développement commercial de Clermont-Ferrand et de Châlons-en-Champagne.</p></div></div>
+  <div class="team" id="teamList"></div>
+ </section>
+</main>
+
+<div class="ov" id="ov"></div>
+<aside class="panel" id="panel" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pTitle"></aside>
+
+<div class="draw" id="draw" aria-hidden="true">
+ <div class="dbox">
+  <span class="hand" id="dHand">Et l'animation du jour est...</span>
+  <div class="reel"><div id="reel"></div></div>
+  <div class="dmeta" id="dMeta"></div>
+  <div class="dacts" id="dActs"><button class="btn y" id="dOpen">Voir la fiche</button><button class="btn g" id="dAgain">Relancer</button><button class="btn g" id="dClose">Fermer</button></div>
+ </div>
+</div>
+<canvas class="confetti" id="conf"></canvas>
+<div class="toast" id="toast" role="status"></div>
+<div class="pfiche" id="pfiche"></div>
+
+<script>
+const D={"THEMES": {"conquete": {"label": "Conquête", "color": "#2563EB"}, "fidelisation": {"label": "Fidélisation", "color": "#7C3AED"}, "epargne": {"label": "Épargne", "color": "#059669"}, "assurance": {"label": "Assurance", "color": "#EA580C"}, "credit": {"label": "Crédit", "color": "#DC2626"}, "satisfaction": {"label": "Satisfaction", "color": "#BE185D"}, "competences": {"label": "Compétences", "color": "#0D9488"}, "collectif": {"label": "Collectif", "color": "#D97706"}, "ludique": {"label": "Ludique", "color": "#9333EA"}, "evenement": {"label": "Événement", "color": "#0891B2"}}, "TEAM": [{"name": "Amadou", "initials": "AM", "role": "Alternant ADC", "group": "alternants", "c": "#003189"}, {"name": "Marina", "initials": "MR", "role": "Alternante ADC", "group": "alternants", "c": "#0284C7"}, {"name": "Atika", "initials": "AT", "role": "ADC", "group": "clermont", "c": "#7C3AED"}, {"name": "Magalie", "initials": "MG", "role": "ADC", "group": "clermont", "c": "#DB2777"}, {"name": "Catherine", "initials": "CT", "role": "ADC", "group": "clermont", "c": "#2563EB"}, {"name": "Delphine", "initials": "DP", "role": "ADC", "group": "clermont", "c": "#059669"}, {"name": "Maxence", "initials": "MX", "role": "ADC", "group": "chalons", "c": "#D97706"}, {"name": "Carine", "initials": "CR", "role": "ADC", "group": "chalons", "c": "#DC2626"}, {"name": "Laurette", "initials": "LT", "role": "ADC", "group": "chalons", "c": "#0D9488"}, {"name": "Grégoire", "initials": "GR", "role": "ADC", "group": "chalons", "c": "#B45309"}], "GROUPS": {"alternants": "Alternants ADC", "clermont": "ADC · Clermont-Ferrand", "chalons": "ADC · Châlons-en-Champagne"}, "ANIMS": [{"id": 1, "name": "Mille Bornes", "theme": "ludique", "duree": "30 min", "participants": "2-6", "desc": "Jeu de cartes emblématique adapté pour valoriser les étapes clés du parcours client. Chaque borne franchie correspond à un produit présenté, renforçant la pédagogie par l'action.", "recompenses": "1er: chèque cadeau 30 € · 2e: carte fnac 15 €"}, {"id": 2, "name": "Mario Kart Challenge", "theme": "ludique", "duree": "20 min", "participants": "4-8", "desc": "Simulation de course avec questions produits en guise de checkpoints. L'équipe la plus réactive avance sur le circuit, créant une dynamique compétitive et engageante.", "recompenses": "Vainqueur: bon cadeau 25 € · Podium: goodies LBP"}, {"id": 3, "name": "Bataille Navale", "theme": "conquete", "duree": "25 min", "participants": "2-4", "desc": "Grille de jeu où chaque case cache une question produit ou une simulation client. Le joueur qui découvre la flotte adverse est celui qui maîtrise le mieux son argumentaire.", "recompenses": "Gagnant: chèque cadeau 20 €"}, {"id": 4, "name": "Puissance 4", "theme": "fidelisation", "duree": "15 min", "participants": "2", "desc": "Jeu d'alignement où chaque pion posé correspond à une réponse correcte. Favorise la rapidité de réflexe et la mémorisation des caractéristiques produits.", "recompenses": "Gagnant: carte culture 15 €"}, {"id": 5, "name": "Jeu des paires", "theme": "competences", "duree": "20 min", "participants": "2-6", "desc": "Memory de correspondance entre produits LBP et leurs avantages clés. Consolide l'association mentale entre l'offre et les bénéfices client.", "recompenses": "Meilleur score: bon Amazon 20 €"}, {"id": 6, "name": "Le Rébus", "theme": "competences", "duree": "20 min", "participants": "2-8", "desc": "Série de rébus visuels construits autour du vocabulaire financier et des produits LBP. Stimule la créativité tout en ancrant la terminologie métier.", "recompenses": "Équipe gagnante: plateau goodies"}, {"id": 7, "name": "Roland Garros", "theme": "conquete", "duree": "30 min", "participants": "2-4", "desc": "Tournoi par élimination directe avec questions à la volée. Chaque échange correspond à un argument de vente à placer, évaluant la fluidité du discours commercial.", "recompenses": "Finaliste: chèque 30 € · Vainqueur: chèque 50 €"}, {"id": 8, "name": "La Bomba", "theme": "collectif", "duree": "15 min", "participants": "4-12", "desc": "Chrono serré, la bombe tourne, chacun répond avant qu'elle explose. Format d'échauffement idéal pour briefings ou démarrages de réunion sous tension positive.", "recompenses": "Équipe survivante: goodies LBP"}, {"id": 9, "name": "Coupe du Monde", "theme": "collectif", "duree": "45 min", "participants": "8-20", "desc": "Tournoi d'équipes sur plusieurs semaines avec tableau de qualifications. Chaque match oppose deux groupes sur un thème produit différent, créant une émulation collective durable.", "recompenses": "Champion: trophée + chèque 50 € · Finaliste: chèque 25 €"}, {"id": 10, "name": "Bingo / Loto", "theme": "satisfaction", "duree": "30 min", "participants": "5-30", "desc": "Format grand groupe où les numéros sont remplacés par des notions produits ou des situations clients. Accessible à tous les niveaux et facilement adaptable aux temps forts commerciaux.", "recompenses": "Bingo: coffret cadeau 40 € · Quine: bon 15 €"}, {"id": 11, "name": "Blind Test Musical", "theme": "evenement", "duree": "30 min", "participants": "4-20", "desc": "Extraits musicaux associés à des univers produits ou des moments de vie client. Crée un cadre détendu propice à l'ouverture et à la mémorisation par l'émotion.", "recompenses": "Équipe gagnante: carte Spotify + goodies"}, {"id": 12, "name": "Micro d'Or", "theme": "satisfaction", "duree": "30 min", "participants": "4-12", "desc": "Chaque participant incarne un conseiller qui présente un produit en 60 secondes. Le jury évalue clarté, conviction et pertinence de l'argumentaire. Renforce la prise de parole.", "recompenses": "Meilleur orateur: chèque 30 €"}, {"id": 13, "name": "Les Fléchettes", "theme": "conquete", "duree": "20 min", "participants": "2-6", "desc": "Cible divisée en zones produits: chaque fléchette lancée déclenche une question associée. Simple à mettre en place, efficace pour animer un moment de pause commercial.", "recompenses": "Score max: bon cadeau 20 €"}, {"id": 14, "name": "Burger Quiz", "theme": "competences", "duree": "25 min", "participants": "4-8", "desc": "Quiz par équipes avec manches thématiques sur les produits, la réglementation et le marché. Le format TV accéléré maintient l'attention sur toute la session.", "recompenses": "Équipe championne: chèque 40 €"}, {"id": 15, "name": "Jeu des 7 Erreurs", "theme": "competences", "duree": "20 min", "participants": "2-6", "desc": "Deux documents quasi-identiques avec sept différences à repérer dans les conditions contractuelles ou les fiches produits. Affûte la lecture critique et la vigilance documentaire.", "recompenses": "1er qui trouve tout: bon 20 €"}, {"id": 16, "name": "N'Oubliez pas les Paroles", "theme": "satisfaction", "duree": "20 min", "participants": "4-16", "desc": "Les paroles sont remplacées par des phrases clés de l'argumentation LBP. L'animateur coupe la musique, le participant doit compléter. Mémorisation ludique de messages essentiels.", "recompenses": "Meilleur score: carte cadeau 25 €"}, {"id": 17, "name": "La Moustache Mystérieuse (Movember)", "theme": "evenement", "duree": "20 min", "participants": "4-20", "desc": "Animation de sensibilisation Movember associée à des questions santé et prévoyance LBP. Associe l'engagement RSE aux produits d'assurance vie et de protection.", "recompenses": "Participant le plus impliqué: don caritatif en son nom"}, {"id": 18, "name": "Uno", "theme": "ludique", "duree": "20 min", "participants": "2-8", "desc": "Version personnalisée du jeu où chaque carte d'action correspond à une situation commerciale. Pénalités et bonus liés à la connaissance produit. Format convivial haute adhésion.", "recompenses": "Gagnant: goodies LBP"}, {"id": 19, "name": "Mot Mystère", "theme": "competences", "duree": "20 min", "participants": "2-6", "desc": "Grille de mots croisés thématique autour du vocabulaire LBP: produits, processus, sigles métier. Renforce le lexique professionnel de manière autonome ou en compétition.", "recompenses": "Grille complète: bon culture 15 €"}, {"id": 20, "name": "Kaleido Quoi", "theme": "ludique", "duree": "25 min", "participants": "4-12", "desc": "Jeu d'associations visuelles où les participants relient images, chiffres et mots à des produits LBP. Stimule la pensée latérale et la mémorisation iconographique.", "recompenses": "Meilleure association: chèque 20 €"}, {"id": 21, "name": "Journée de la Femme", "theme": "evenement", "duree": "30 min", "participants": "4-20", "desc": "Animation spéciale 8 mars: questions autour de l'indépendance financière, l'épargne féminine et les inégalités de retraite. Sensibilise aux enjeux de la clientèle femme.", "recompenses": "Participation: coffret bien-être"}, {"id": 22, "name": "Question pour un Champion", "theme": "competences", "duree": "30 min", "participants": "3-6", "desc": "Format télévisé culte à buzzer: questions progressives du général au spécifique sur les produits et l'actualité bancaire. Teste la culture générale financière du réseau.", "recompenses": "Champion: trophée + chèque 50 €"}, {"id": 23, "name": "Photo Mystère", "theme": "evenement", "duree": "20 min", "participants": "4-16", "desc": "Images floues ou zoomées d'agences, de visuels campagne ou de produits LBP à identifier. Crée un sentiment d'appartenance et renforce la culture d'entreprise.", "recompenses": "Meilleur score: bon Amazon 20 €"}, {"id": 24, "name": "Escape Game Produits", "theme": "conquete", "duree": "45 min", "participants": "4-8", "desc": "Scénario d'escape room où chaque énigme déverrouille une étape de la relation client. Travail collaboratif intense autour des produits phares de la banque.", "recompenses": "Équipe évadée: chèque 60 €"}, {"id": 25, "name": "Trivial Pursuit LBP", "theme": "competences", "duree": "45 min", "participants": "3-6", "desc": "Adaptation du jeu avec 6 catégories: épargne, crédit, assurance, réglementation, histoire LBP et actualité. Couvre l'ensemble du référentiel produit.", "recompenses": "Vainqueur: coffret cadeau 45 €"}, {"id": 26, "name": "Speed Quiz", "theme": "ludique", "duree": "15 min", "participants": "4-20", "desc": "30 questions en 5 minutes. Format ultra-rapide pour démarrer une réunion avec énergie. Les réponses sont données simultanément sur paper board.", "recompenses": "Top scorer: goodies + bon 15 €"}, {"id": 27, "name": "Le Pendu Financier", "theme": "competences", "duree": "15 min", "participants": "2-6", "desc": "Version classique du pendu avec du vocabulaire bancaire, des sigles produits et des noms de dispositifs. Idéal pour ancrer le vocabulaire métier sans lourdeur pédagogique.", "recompenses": "Équipe sans faute: goodies LBP"}, {"id": 28, "name": "Jeu de l'Oie Commercial", "theme": "fidelisation", "duree": "30 min", "participants": "2-6", "desc": "Plateau de jeu où chaque case représente une étape du parcours client LBP. Cases bonus, pénalités et défis intègrent des mises en situation réelles de vente.", "recompenses": "1er arrivé: chèque cadeau 25 €"}, {"id": 29, "name": "Charades Produits", "theme": "competences", "duree": "20 min", "participants": "4-12", "desc": "Série de charades construites autour des noms de produits et de services LBP. Travail sur la décomposition sémantique et la mémorisation par construction langagière.", "recompenses": "Meilleur charadeur: bon 15 €"}, {"id": 30, "name": "Qui Veut Gagner des Millions", "theme": "competences", "duree": "30 min", "participants": "1-4", "desc": "Simulation du jeu télévisé avec jokers. Questions à 15 niveaux de difficulté sur les produits et la régulation bancaire. Format spectaculaire et engageant.", "recompenses": "Millionnaire: chèque 100 € · Paliers: de 10 à 50 €"}, {"id": 31, "name": "Le Mot le Plus Long", "theme": "ludique", "duree": "15 min", "participants": "2-8", "desc": "Variante du jeu télévisé avec des lettres tirées aléatoirement, les meilleurs mots étant liés à l'univers bancaire et financier. Renforce la créativité verbale.", "recompenses": "Meilleur mot: bon librairie 15 €"}, {"id": 32, "name": "Kahoot Produits", "theme": "competences", "duree": "20 min", "participants": "5-30", "desc": "QCM digital sur smartphone avec classement en direct. Couverture complète du catalogue LBP en format ludique. Très adapté aux grandes réunions et lancements produits.", "recompenses": "Top 3: goodies LBP progressifs"}, {"id": 33, "name": "Pitch Commercial 60s", "theme": "conquete", "duree": "30 min", "participants": "4-12", "desc": "Chaque conseiller dispose de 60 secondes pour pitcher un produit tiré au sort face à un faux client. Évalue la pertinence, la clarté et la conviction du discours.", "recompenses": "Meilleur pitch: chèque 30 €"}, {"id": 34, "name": "Jeu des Définitions", "theme": "competences", "duree": "20 min", "participants": "2-8", "desc": "Un participant définit un terme financier sans le prononcer, les autres devinent. Renforce la maîtrise du lexique et la capacité à vulgariser.", "recompenses": "Équipe gagnante: plateau goodies"}, {"id": 35, "name": "Football de Table", "theme": "collectif", "duree": "20 min", "participants": "2-4", "desc": "Tournoi de babyfoot avec questions produits entre chaque but marqué. Combine activité physique et culture produit pour une pause énergisante.", "recompenses": "Champion: bon cinéma 25 €"}, {"id": 36, "name": "La Roue de la Fortune", "theme": "satisfaction", "duree": "20 min", "participants": "3-8", "desc": "Roue personnalisée avec catégories produits: le joueur doit résoudre une énigme dans la catégorie indiquée. Format visuel fort, idéal pour les espaces communs.", "recompenses": "Gagnant: chèque cadeau 30 €"}, {"id": 37, "name": "Défi Photographique", "theme": "evenement", "duree": "60 min", "participants": "4-20", "desc": "Par équipes, réalisation d'une série de photos représentant les valeurs LBP en agence. Développe le sens de la communication visuelle et l'esprit d'équipe.", "recompenses": "Meilleure série: coffret expérience"}, {"id": 38, "name": "Le Grand Oral", "theme": "conquete", "duree": "45 min", "participants": "4-8", "desc": "Format de prise de parole formelle sur un produit tiré au sort. Juges internes évaluent structure, arguments et gestion du stress. Préparation à la vente consultative.", "recompenses": "Meilleur orateur: chèque 40 €"}, {"id": 39, "name": "Défi Maths Financières", "theme": "epargne", "duree": "20 min", "participants": "2-6", "desc": "Calculs de rendements, taux d'intérêt composés et simulations de crédit à la calculatrice. Renforce la maîtrise numérique indispensable au conseil patrimonial.", "recompenses": "Score parfait: bon 20 €"}, {"id": 40, "name": "Quiz Réglementation", "theme": "credit", "duree": "20 min", "participants": "2-8", "desc": "Questions sur RGPD, loi Pacte, devoir de conseil et obligations documentaires. Assure une mise à jour des connaissances réglementaires de manière non contraignante.", "recompenses": "Meilleur score: bon formation"}, {"id": 41, "name": "Jeu de Rôle Client", "theme": "fidelisation", "duree": "45 min", "participants": "2-4", "desc": "Simulation d'entretien client complet avec profil fourni au conseiller. Débrief collectif sur les points forts et axes d'amélioration de la posture commerciale.", "recompenses": "Meilleur conseiller: chèque 35 €"}, {"id": 42, "name": "Énigmes Logiques", "theme": "competences", "duree": "20 min", "participants": "2-6", "desc": "Série de problèmes logiques à résoudre en équipe autour de situations bancaires. Développe la pensée structurée et la prise de décision collective.", "recompenses": "Équipe la plus rapide: goodies LBP"}, {"id": 43, "name": "Tombola Commerciale", "theme": "satisfaction", "duree": "30 min", "participants": "5-30", "desc": "Tirage au sort parmi les conseillers ayant atteint leurs objectifs de la période. Renforce la motivation individuelle et valorise la performance commerciale.", "recompenses": "Lot principal: chèque voyage 200 €"}, {"id": 44, "name": "Animation Solaire", "theme": "epargne", "duree": "30 min", "participants": "4-12", "desc": "Sensibilisation à l'épargne verte et aux investissements ESG à travers des mises en situation éco-responsables. Aligné avec les engagements RSE de La Banque Postale.", "recompenses": "Équipe la plus verte: don caritatif"}, {"id": 45, "name": "Jeu du Pendule", "theme": "ludique", "duree": "15 min", "participants": "4-12", "desc": "Oscillations d'un pendule désignant des participants qui doivent répondre rapidement à des questions. Crée du suspense et une attention soutenue dans la salle.", "recompenses": "Dernier en jeu: bon 20 €"}, {"id": 46, "name": "Pêche en Filet Garni", "theme": "conquete", "duree": "25 min", "participants": "4-16", "desc": "Animation de prospection où chaque profil client pêché doit être qualifié. Travaille les réflexes de détection des besoins et les techniques d'accroche.", "recompenses": "Plus grosse pêche: chèque 25 €"}, {"id": 47, "name": "Quiz Films et Cinéma", "theme": "evenement", "duree": "25 min", "participants": "4-16", "desc": "Questions sur les films en lien avec la finance, l'entreprise et les grandes décisions de vie. Crée une entrée ludique vers les produits épargne et prévoyance.", "recompenses": "Meilleur cinéphile: carte UGC duo"}, {"id": 48, "name": "Tops Flops", "theme": "satisfaction", "duree": "20 min", "participants": "4-12", "desc": "Chaque participant partage un top et un flop de sa semaine commerciale. Format bienveillant qui ouvre le dialogue sur les pratiques et favorise le partage d'expérience.", "recompenses": "Participation active: reconnaissance collective"}, {"id": 49, "name": "Défi Réel Instagram", "theme": "evenement", "duree": "30 min", "participants": "4-12", "desc": "Création d'un mini-réel vidéo de 30 secondes présentant un produit LBP. Développe les compétences digitales et la communication vidéo.", "recompenses": "Meilleur réel: bon 30 € + diffusion interne"}, {"id": 50, "name": "Le Dico de l'Agence", "theme": "collectif", "duree": "20 min", "participants": "4-12", "desc": "Construction collective d'un lexique propre à l'agence: termes, abréviations, expressions. Renforce la cohésion et crée un référentiel commun de communication interne.", "recompenses": "Contribution remarquée: reconnaissance manager"}, {"id": 51, "name": "Hackathon Produit", "theme": "conquete", "duree": "120 min", "participants": "4-12", "desc": "Par équipes, création d'une proposition de valeur originale autour d'un produit LBP existant. Nouveau packaging, argument cible, canal de distribution. Stimule l'innovation.", "recompenses": "Meilleure proposition: présentation direction"}, {"id": 52, "name": "Tableau de Bord Live", "theme": "collectif", "duree": "15 min", "participants": "4-20", "desc": "Affichage en temps réel des indicateurs commerciaux de l'agence avec commentaires collectifs. Crée un rituel de pilotage transparent et responsabilisant.", "recompenses": "Équipe la plus performante: bonus reconnaissance"}], "RES": [{"id": 1, "title": "Kit Animation Mille Bornes", "cat": "Kit animation", "c": "#2563EB", "desc": "Règles, cartes imprimables et guide animateur pour l'animation Mille Bornes adaptée LBP."}, {"id": 2, "title": "Guide Maître de Jeu", "cat": "Guide", "c": "#7C3AED", "desc": "Méthodologie complète pour animer une session de jeu: préparation, déroulement, débrief."}, {"id": 3, "title": "Fiches Produits Condensées", "cat": "Produit", "c": "#059669", "desc": "Fiches de synthèse une page par produit LBP pour intégration dans les animations."}, {"id": 4, "title": "Modèle de Quiz PowerPoint", "cat": "Modèle", "c": "#EA580C", "desc": "Template PowerPoint réutilisable pour tout format de quiz interne."}, {"id": 5, "title": "Règles Bataille Navale LBP", "cat": "Kit animation", "c": "#DC2626", "desc": "Version personnalisée de la Bataille Navale avec grilles produits et guide de jeu."}, {"id": 6, "title": "Calendrier Animations 2025", "cat": "Planning", "c": "#BE185D", "desc": "Calendrier annuel des animations par agence avec dates, thèmes et responsables."}, {"id": 7, "title": "Grilles d'Évaluation Conseiller", "cat": "Évaluation", "c": "#0D9488", "desc": "Grilles d'observation pour évaluer la maîtrise produit et la posture de vente."}, {"id": 8, "title": "Supports Coupe du Monde", "cat": "Kit animation", "c": "#D97706", "desc": "Tableau de qualification, règles du tournoi et supports visuels de suivi."}, {"id": 9, "title": "Base Questions Kahoot", "cat": "Numérique", "c": "#9333EA", "desc": "Banque de 200 questions QCM prêtes à l'emploi sur la plateforme Kahoot."}, {"id": 10, "title": "Guide Jeu de Rôle Client", "cat": "Guide", "c": "#0891B2", "desc": "Scénarios de mise en situation client avec grilles de débrief structurées."}, {"id": 11, "title": "Kit Blind Test Musical", "cat": "Kit animation", "c": "#2563EB", "desc": "Playlist thématique, réponses et système de scoring pour le blind test."}, {"id": 12, "title": "Charte Graphique Animations", "cat": "Design", "c": "#7C3AED", "desc": "Guide visuel pour la création de supports cohérents avec l'identité LBP."}, {"id": 13, "title": "Tableau de Bord Animation", "cat": "Suivi", "c": "#059669", "desc": "Fichier Excel de suivi des animations: participation, scores et feedback."}, {"id": 14, "title": "Règles Puissance 4 LBP", "cat": "Kit animation", "c": "#EA580C", "desc": "Version produits du Puissance 4 avec questions par couleur de pion."}, {"id": 15, "title": "Formation Maître de Jeu", "cat": "Formation", "c": "#DC2626", "desc": "Module e-learning de 45 minutes pour former les animateurs en agence."}, {"id": 16, "title": "Catalogue Récompenses", "cat": "Incentive", "c": "#BE185D", "desc": "Liste des lots disponibles avec conditions d'attribution et demandes RH."}, {"id": 17, "title": "Kit Journée de la Femme", "cat": "Kit animation", "c": "#0D9488", "desc": "Supports, statistiques et questions pour l'animation du 8 mars."}, {"id": 18, "title": "Guide Débrief Pédagogique", "cat": "Guide", "c": "#D97706", "desc": "Méthode pour transformer une animation en apprentissage durable."}, {"id": 19, "title": "Banque Images Libres de Droits", "cat": "Design", "c": "#9333EA", "desc": "Bibliothèque de 500 images utilisables pour vos supports d'animation."}, {"id": 20, "title": "FAQ Réglementation Jeux", "cat": "Juridique", "c": "#0891B2", "desc": "Réponses aux questions juridiques sur l'organisation de jeux en contexte professionnel."}, {"id": 21, "title": "Modèle Bilan Animation", "cat": "Suivi", "c": "#2563EB", "desc": "Template de compte-rendu post-animation pour le reporting mensuel."}, {"id": 22, "title": "Guide Motivation Équipe", "cat": "Management", "c": "#7C3AED", "desc": "Techniques d'animation managériales pour maintenir l'engagement sur la durée."}, {"id": 23, "title": "Ressources Movember", "cat": "Kit animation", "c": "#059669", "desc": "Supports de sensibilisation, visuels et questions pour l'animation Movember."}]};
+const {THEMES,TEAM,GROUPS,ANIMS,RES}=D;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+// durées et participants en nombres
+ANIMS.forEach(a=>{a.min=parseInt(a.duree)||0;const p=String(a.participants).split(/[-–]/).map(n=>parseInt(n));a.pmin=p[0]||1;a.pmax=p[1]||p[0]||1});
+const tc=t=>(THEMES[t]||{}).color||"#64687A",tl=t=>(THEMES[t]||{}).label||t;
+const DUR=[["all","Toutes"],["s","15 min ou moins"],["m","16 à 30 min"],["l","Plus de 30 min"]];
+const GRP=[["all","Tous"],["s","Jusqu'à 4"],["m","5 à 12"],["l","Plus de 12"]];
+const durOk=(a,k)=>k==="all"||(k==="s"?a.min<=15:k==="m"?a.min>15&&a.min<=30:a.min>30);
+const grpOk=(a,k)=>k==="all"||(k==="s"?a.pmax<=4:k==="m"?a.pmax>4&&a.pmax<=12:a.pmax>12);
+const F={theme:"all",dur:"all",grp:"all",q:"",sort:"az"};
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+
+// ---------- stockage (sélection) ----------
+let SEL={};try{SEL=JSON.parse(localStorage.getItem("espace-adc-sel")||"{}")||{}}catch(e){SEL={}}
+const saveSel=()=>{try{localStorage.setItem("espace-adc-sel",JSON.stringify(SEL))}catch(e){}updSelCnt()};
+const updSelCnt=()=>{const n=Object.keys(SEL).length;$("selCnt").textContent=n?" "+n:""};
+
+// ---------- toast ----------
+let tT;const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),2200)};
+
+// ---------- KPI ----------
+function kpis(){
+ const n=ANIMS.length,themes=new Set(ANIMS.map(a=>a.theme)).size,short=ANIMS.filter(a=>a.min<=20).length;
+ $("kpis").innerHTML=[[n,"animations prêtes"],[themes,"thèmes"],[short,"à lancer en 20 min ou moins"]].map(([v,l])=>`<div class="kpi"><b data-n="${v}">${RM?v:0}</b><span>${l}</span></div>`).join("");
+ if(RM)return;$("kpis").querySelectorAll("[data-n]").forEach((el,i)=>{const to=+el.dataset.n,t0=performance.now()+i*120;const st=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1100));el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}
+
+// ---------- filtres ----------
+function filters(){
+ const cnt=t=>ANIMS.filter(a=>(t==="all"||a.theme===t)&&durOk(a,F.dur)&&grpOk(a,F.grp)).length;
+ const used=Object.keys(THEMES).filter(t=>ANIMS.some(a=>a.theme===t));
+ $("fTheme").innerHTML=[["all","Tous les thèmes","#0B1D40"],...used.map(t=>[t,tl(t),tc(t)])].map(([k,l,c])=>`<button class="fbtn ${F.theme===k?"on":""}" data-k="${k}"><i style="background:${c}"></i>${l}<em>${cnt(k)}</em></button>`).join("");
+ $("fDur").innerHTML=DUR.map(([k,l])=>`<button class="${F.dur===k?"on":""}" data-k="${k}">${l}</button>`).join("");
+ $("fGrp").innerHTML=GRP.map(([k,l])=>`<button class="${F.grp===k?"on":""}" data-k="${k}">${l}</button>`).join("");
+ $("fReset").hidden=F.theme==="all"&&F.dur==="all"&&F.grp==="all"&&!F.q;
+}
+$("fTheme").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;F.theme=b.dataset.k;render()};
+$("fDur").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;F.dur=b.dataset.k;render()};
+$("fGrp").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;F.grp=b.dataset.k;render()};
+$("fReset").onclick=()=>{F.theme=F.dur=F.grp="all";F.q="";$("q").value="";render()};
+$("q").oninput=e=>{F.q=e.target.value;render()};
+$("sort").onchange=e=>{F.sort=e.target.value;render()};
+
+const visible=()=>{let L=ANIMS.filter(a=>(F.theme==="all"||a.theme===F.theme)&&durOk(a,F.dur)&&grpOk(a,F.grp));
+ if(F.q.trim()){const q=norm(F.q.trim());L=L.filter(a=>norm(a.name+" "+a.desc+" "+tl(a.theme)).includes(q))}
+ L=[...L].sort(F.sort==="short"?(a,b)=>a.min-b.min||a.name.localeCompare(b.name,"fr"):F.sort==="big"?(a,b)=>b.pmax-a.pmax||a.name.localeCompare(b.name,"fr"):(a,b)=>a.name.localeCompare(b.name,"fr"));return L};
+const starSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>';
+function render(){
+ filters();const L=visible();
+ $("count").innerHTML=`<b>${L.length}</b> animation${L.length>1?"s":""}${F.theme!=="all"?" · "+tl(F.theme):""}`;
+ $("list").innerHTML=L.length?L.map((a,i)=>`<article class="row" style="--c:${tc(a.theme)};animation-delay:${Math.min(i,14)*28}ms" data-id="${a.id}" tabindex="0" aria-label="${esc(a.name)}">
+  <span class="bar6"></span>
+  <div><span class="th">${tl(a.theme)}</span><h3>${esc(a.name)}</h3><p>${esc(a.desc)}</p></div>
+  <div class="meta"><div class="mv"><b>${a.min}</b><span>min</span></div><div class="mv"><b>${esc(a.participants)}</b><span>pers.</span></div>
+  <button class="star ${SEL[a.id]?"on":""}" data-star="${a.id}" aria-pressed="${!!SEL[a.id]}" aria-label="${SEL[a.id]?"Retirer de":"Ajouter à"} ma sélection">${starSvg}</button></div></article>`).join("")
+ :`<div class="empty"><b>Aucune animation ne correspond.</b>Essayez un autre mot ou effacez les filtres.</div>`;
+}
+$("list").onclick=e=>{const s=e.target.closest("[data-star]");if(s){e.stopPropagation();toggleSel(+s.dataset.star,s);return}const r=e.target.closest(".row");if(r)openP(+r.dataset.id)};
+$("list").onkeydown=e=>{if(e.key==="Enter"){const r=e.target.closest(".row");if(r)openP(+r.dataset.id)}};
+function toggleSel(id,btn){if(SEL[id]){delete SEL[id];toast("Retirée de ma sélection")}else{SEL[id]={d:"",n:""};toast("Ajoutée à ma sélection")}saveSel();
+ document.querySelectorAll(`[data-star="${id}"]`).forEach(b=>{b.classList.toggle("on",!!SEL[id]);b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");b.setAttribute("aria-pressed",!!SEL[id])});
+ const ps=$("pStar");if(ps&&+ps.dataset.id===id)ps.textContent=SEL[id]?"Retirer de ma sélection":"Ajouter à ma sélection";
+ if(!$("v-sel").hidden)renderSel()}
+
+// ---------- fiche ----------
+let cur=null,lastFocus=null;
+const BASE=/onrender\.com$/.test(location.hostname)?location.origin+location.pathname:"https://simulateur-appel-src.onrender.com/animations/";
+function openP(id){const a=ANIMS.find(x=>x.id===id);if(!a)return;cur=id;lastFocus=document.activeElement;
+ const L=visible(),i=L.findIndex(x=>x.id===id);const c=tc(a.theme);
+ $("panel").innerHTML=`<div class="ph" style="--c2:${c==="#0B1D40"?"#FFCE00":lighten(c)}"><button class="x" id="pX" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <span class="th">${tl(a.theme)}</span><h2 id="pTitle">${esc(a.name)}</h2>
+  <div class="k"><div><b>${a.min}</b><span>minutes</span></div><div><b>${esc(a.participants)}</b><span>participants</span></div></div></div>
+  <div class="pb"><div><h5>Le principe</h5><p>${esc(a.desc)}</p></div>
+  <div class="dot"><h5>Exemple de dotation</h5><p>${esc(a.recompenses)}</p><small>À valider avec votre manager avant de l'annoncer.</small></div>
+  <div class="pacts"><button class="btn n" id="pStar" data-id="${a.id}">${SEL[a.id]?"Retirer de ma sélection":"Ajouter à ma sélection"}</button><button class="btn l" id="pPrint">Imprimer la fiche</button><button class="btn l" id="pLink">Copier le lien</button></div>
+  <div class="cpybox" id="pBox" hidden><input id="pIn" readonly aria-label="Lien de la fiche"></div></div>
+  <div class="pnav"><button id="pPrev" ${i>0?"":"disabled"}>Précédente</button><span style="color:var(--mut);font-size:13px;align-self:center">${i>=0?(i+1)+" / "+L.length:""}</span><button id="pNext" ${i>=0&&i<L.length-1?"":"disabled"}>Suivante</button></div>`;
+ $("panel").classList.add("on");$("ov").classList.add("on");$("panel").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+ $("pX").onclick=closeP;$("pX").focus({preventScroll:true});
+ $("pStar").onclick=()=>toggleSel(a.id);
+ $("pPrint").onclick=()=>printFiche(a);
+ $("pLink").onclick=()=>{const u=BASE+"?a="+a.id;$("pBox").hidden=false;$("pIn").value=u;try{navigator.clipboard.writeText(u).then(()=>toast("Lien copié"),()=>{$("pIn").select();toast("Faites Ctrl+C pour copier")})}catch(e){$("pIn").select()}};
+ $("pPrev").onclick=()=>i>0&&openP(L[i-1].id);$("pNext").onclick=()=>i<L.length-1&&openP(L[i+1].id);
+}
+function lighten(h){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.round(r+(255-r)*.55);g=Math.round(g+(255-g)*.55);b=Math.round(b+(255-b)*.55);return`rgb(${r},${g},${b})`}
+function closeP(){$("panel").classList.remove("on");$("ov").classList.remove("on");$("panel").setAttribute("aria-hidden","true");document.body.style.overflow="";cur=null;if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+$("ov").onclick=closeP;
+addEventListener("keydown",e=>{if(e.key==="Escape"){if($("draw").classList.contains("on"))closeDraw();else if(cur)closeP()}
+ if(cur&&(e.key==="ArrowRight"||e.key==="ArrowLeft")&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){const b=$(e.key==="ArrowRight"?"pNext":"pPrev");if(b&&!b.disabled)b.click()}});
+function printFiche(a){$("pfiche").innerHTML=`<span class="th" style="color:${tc(a.theme)}">${tl(a.theme)}</span><h1>${esc(a.name)}</h1>
+ <div class="k"><div><b>${a.min} min</b>durée</div><div><b>${esc(a.participants)}</b>participants</div></div>
+ <h5>Le principe</h5><p>${esc(a.desc)}</p><h5>Exemple de dotation (à valider)</h5><p>${esc(a.recompenses)}</p>
+ <h5>Préparation</h5><table><tr><th>Date</th><td>${SEL[a.id]&&SEL[a.id].d?new Date(SEL[a.id].d).toLocaleDateString("fr-FR"):"............................"}</td></tr><tr><th>Animateur</th><td>............................</td></tr><tr><th>Matériel</th><td>&nbsp;</td></tr><tr><th>Notes</th><td>${SEL[a.id]&&SEL[a.id].n?esc(SEL[a.id].n):"&nbsp;"}</td></tr></table>
+ <p class="foot">Espace ADC · CNMR Clermont-Ferrand · La Banque Postale</p>`;try{window.print()}catch(e){}}
+
+// ---------- tirage ----------
+let spinning=false,pick=null;
+function openDraw(pool,label){if(!pool.length){toast("Aucune animation avec ces filtres");return}
+ $("draw").classList.add("on");$("draw").setAttribute("aria-hidden","false");$("dHand").textContent=label||"Et l'animation du jour est...";spin(pool)}
+function spin(pool){if(spinning)return;spinning=true;$("dActs").classList.remove("on");$("dMeta").textContent="";
+ pick=pool[Math.floor(Math.random()*pool.length)];
+ const seq=[];for(let i=0;i<22;i++)seq.push(pool[Math.floor(Math.random()*pool.length)].name);seq.push(pick.name);
+ const reel=$("reel");reel.innerHTML=seq.map(n=>`<div>${esc(n)}</div>`).join("");reel.style.transition="none";reel.style.transform="translateY(0)";void reel.offsetWidth;
+ const done=()=>{spinning=false;$("dMeta").textContent=`${tl(pick.theme)} · ${pick.min} min · ${pick.participants} participants`;$("dActs").classList.add("on");confetti()};
+ if(RM){reel.style.transform=`translateY(-${(seq.length-1)*120}px)`;done();return}
+ reel.style.transition="transform 2.6s cubic-bezier(.12,.7,.18,1)";reel.style.transform=`translateY(-${(seq.length-1)*120}px)`;setTimeout(done,2650)}
+function closeDraw(){$("draw").classList.remove("on");$("draw").setAttribute("aria-hidden","true")}
+$("drawBtn").onclick=()=>openDraw(visible(),F.theme!=="all"||F.dur!=="all"||F.grp!=="all"||F.q?"Parmi vos filtres, on part sur...":null);
+$("quickBtn").onclick=()=>openDraw(ANIMS.filter(a=>a.min<=15),"En 15 minutes chrono...");
+$("dAgain").onclick=()=>spin(visible().length?visible():ANIMS);
+$("dClose").onclick=closeDraw;
+$("dOpen").onclick=()=>{closeDraw();if(pick)openP(pick.id)};
+let confOn=0;function confetti(){if(RM)return;const id=++confOn;const cv=$("conf"),ctx=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
+ const cols=["#FFCE00","#ffffff","#7FB2FF","#FFE680"],P=[...Array(120)].map(()=>({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*16,vy:Math.random()*-14-4,r:Math.random()*6+3,c:cols[Math.floor(Math.random()*cols.length)],a:Math.random()*6,s:(Math.random()-.5)*.3}));
+ let t0=performance.now();const st=t=>{const k=(t-t0)/1000;ctx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.a+=p.s;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.globalAlpha=Math.max(0,1-k/2.2);ctx.fillStyle=p.c;ctx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);ctx.restore()});if(k<2.2&&id===confOn&&$("draw").classList.contains("on"))requestAnimationFrame(st);else ctx.clearRect(0,0,cv.width,cv.height)};requestAnimationFrame(st)}
+
+// ---------- sélection ----------
+function renderSel(){const ids=Object.keys(SEL).map(Number).filter(id=>ANIMS.some(a=>a.id===id));
+ if(!ids.length){$("selList").innerHTML=`<div class="empty"><b>Votre sélection est vide.</b>Cliquez sur l'étoile d'une animation pour la garder ici.</div>`;return}
+ const L=ids.map(id=>({a:ANIMS.find(x=>x.id===id),s:SEL[id]})).sort((x,y)=>(x.s.d||"9999")<(y.s.d||"9999")?-1:(x.s.d||"9999")>(y.s.d||"9999")?1:x.a.name.localeCompare(y.a.name,"fr"));
+ let h="",last=null;L.forEach(({a,s},i)=>{const m=s.d?new Date(s.d+"T12:00").toLocaleDateString("fr-FR",{month:"long",year:"numeric"}):"Sans date";
+  if(m!==last){h+=`<div class="month">${m}</div>`;last=m}
+  h+=`<div class="sel" style="--c:${tc(a.theme)}"><span class="bar6"></span><input type="date" value="${s.d||""}" data-d="${a.id}" aria-label="Date prévue pour ${esc(a.name)}">
+  <div><h3 data-open="${a.id}">${esc(a.name)}</h3><input class="note" placeholder="Note (équipe, lieu, matériel...)" value="${esc(s.n||"")}" data-n="${a.id}"></div>
+  <button class="rm" data-rm="${a.id}">Retirer</button></div>`});
+ $("selList").innerHTML=h}
+$("selList").onchange=e=>{const d=e.target.dataset.d;if(d){SEL[d].d=e.target.value;saveSel();renderSel()}};
+$("selList").oninput=e=>{const n=e.target.dataset.n;if(n){SEL[n].n=e.target.value;saveSel()}};
+$("selList").onclick=e=>{const o=e.target.closest("[data-open]");if(o){openP(+o.dataset.open);return}const r=e.target.closest("[data-rm]");if(r){delete SEL[r.dataset.rm];saveSel();renderSel();render();toast("Retirée de ma sélection")}};
+$("selClear").onclick=()=>{if(!Object.keys(SEL).length)return;const b=$("selClear");if(b.dataset.ok){SEL={};saveSel();renderSel();render();b.textContent="Tout retirer";delete b.dataset.ok;return}b.dataset.ok=1;b.textContent="Confirmer : tout retirer";setTimeout(()=>{b.textContent="Tout retirer";delete b.dataset.ok},3000)};
+$("selPrint").onclick=()=>{const ids=Object.keys(SEL).map(Number);if(!ids.length){toast("Votre sélection est vide");return}
+ const L=ids.map(id=>({a:ANIMS.find(x=>x.id===id),s:SEL[id]})).filter(x=>x.a).sort((x,y)=>(x.s.d||"9999").localeCompare(y.s.d||"9999"));
+ $("pfiche").innerHTML=`<h1>Planning des animations</h1><table><tr><th>Date</th><th>Animation</th><th>Thème</th><th>Durée</th><th>Participants</th><th>Note</th></tr>${L.map(({a,s})=>`<tr><td>${s.d?new Date(s.d+"T12:00").toLocaleDateString("fr-FR"):"-"}</td><td><b>${esc(a.name)}</b></td><td>${tl(a.theme)}</td><td>${a.min} min</td><td>${esc(a.participants)}</td><td>${esc(s.n||"")}</td></tr>`).join("")}</table><p class="foot">Espace ADC · CNMR Clermont-Ferrand · La Banque Postale</p>`;try{window.print()}catch(e){}};
+
+// ---------- ressources & équipe ----------
+function renderRes(){const g={};RES.forEach(r=>{(g[r.cat]=g[r.cat]||[]).push(r)});
+ $("resList").innerHTML=Object.entries(g).sort((a,b)=>b[1].length-a[1].length).map(([c,L])=>`<div class="rg"><h3>${esc(c)}</h3>${L.map(r=>`<div class="ri"><b>${esc(r.title)}</b><p>${esc(r.desc)}</p>${r.url?`<a class="lk" href="${esc(r.url)}" target="_blank" rel="noopener">Ouvrir le document</a>`:`<span class="nolk">Lien à ajouter</span>`}</div>`).join("")}</div>`).join("")}
+function renderTeam(){$("teamList").innerHTML=Object.entries(GROUPS).map(([k,l])=>`<div><h3>${esc(l)}</h3>${TEAM.filter(m=>m.group===k).map(m=>`<div class="mem"><span class="av" style="background:${m.c}">${esc(m.initials)}</span><div><b>${esc(m.name)}</b><span>${esc(m.role)}</span></div></div>`).join("")}</div>`).join("")}
+
+// ---------- navigation ----------
+function show(v){document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.v===v));
+ ["anim","sel","res","team"].forEach(x=>$("v-"+x).hidden=x!==v);$("hero").hidden=v!=="anim";
+ if(v==="sel")renderSel();scrollTo({top:0,behavior:RM?"auto":"smooth"})}
+document.querySelector(".tabs").onclick=e=>{const t=e.target.closest(".tab");if(t)show(t.dataset.v)};
+
+kpis();render();renderRes();renderTeam();updSelCnt();
+const qa=+new URLSearchParams(location.search).get("a");if(qa&&ANIMS.some(a=>a.id===qa))setTimeout(()=>openP(qa),300);
+</script>
+</body>
+</html>
